@@ -1,6 +1,6 @@
 ---
 name: devdroid-blog-publisher
-description: Research, draft, review, and publish sourced bilingual articles for the devdroid.club blog. Use when Codex needs to monitor technology sources, propose blog topics, prepare Russian-first EN/RU posts, verify claims and dates, connect a post to a d.d.c. service, add or edit BLOG_POSTS in index.html, validate a blog change, or prepare publication through GitHub Pages.
+description: Research, draft, review, and prepare sourced bilingual articles for a DevDroidClub blog. Use for topic discovery, Russian-first EN/RU drafts, claim verification, publication planning, or an explicitly approved blog implementation.
 ---
 
 # Devdroid Blog Publisher
@@ -12,13 +12,13 @@ Create useful editorial analysis for d.d.c., not a generic news feed. Treat Russ
 Before blog work, read:
 
 1. `design.md` for the locked design system and blog variant.
-2. `index.html` around `BLOG_POSTS`, blog rendering, routing, and i18n.
-3. `llms.txt` and `sitemap.xml` when publication or information architecture may change.
+2. The relevant `index.html` routing/content slice to confirm whether a blog implementation currently exists. Do not assume historical `BLOG_POSTS` is present.
+3. `sitemap.xml` when an approved publication may change information architecture. `llms.txt` is currently stale and is not an architecture source.
 4. [references/editorial-policy.md](references/editorial-policy.md) for topic selection and quality gates.
 5. [references/sources.md](references/sources.md) when discovering or verifying a topic.
 6. [references/post-schema.md](references/post-schema.md) when drafting or editing a post.
 
-Use Hallmark as well when changing blog UI or layout. Do not redesign during a content-only task.
+For blog UI or layout changes, follow `design.md` and use the shared DDC `$design-director` when available. Do not redesign during a content-only task.
 
 ## Choose the operation
 
@@ -63,7 +63,7 @@ Use Hallmark as well when changing blog UI or layout. Do not redesign during a c
 For a prepared content change:
 
 1. Check the embedded JavaScript syntax.
-2. Check slug uniqueness and valid `#/blog/<slug>` routing.
+2. If an approved blog route exists, check slug uniqueness and its actual routing contract.
 3. Check that RU and EN fields are complete and source URLs use HTTPS.
 4. Check claims against the cited sources.
 5. Open the blog index and post on desktop and mobile when browser control is available.
@@ -81,4 +81,4 @@ scheduled discovery -> scored candidates -> RU draft -> source check
 -> EN adaptation -> validation -> preview/PR -> human approval -> merge -> Pages
 ```
 
-The first implementation may keep `BLOG_POSTS` in `index.html`. For reliable recurring automation, recommend moving post data to a dedicated structured file, then later generating crawlable `/blog/<slug>/` pages with per-post metadata. Do not make either migration implicitly.
+Current production has no confirmed blog route or post schema. Adding one is a separate architecture task requiring explicit approval. For recurring automation, prefer structured post data and crawlable per-post pages, but do not introduce either implicitly.

@@ -9,6 +9,19 @@
 !.claude/agents/
 .claude/agents/*
 !.claude/agents/devdroid-blog-editor.md
+!.claude/agents/site-designer.md
+!.claude/agents/site-developer.md
+
+# Claude Code project memory is shared; local agent memory stays private.
+!.claude/agent-memory/
+.claude/agent-memory/*
+!.claude/agent-memory/devdroid-blog-editor/
+!.claude/agent-memory/devdroid-blog-editor/**
+!.claude/agent-memory/site-designer/
+!.claude/agent-memory/site-designer/**
+!.claude/agent-memory/site-developer/
+!.claude/agent-memory/site-developer/**
+.claude/agent-memory-local/
 
 !.agents/
 .agents/*

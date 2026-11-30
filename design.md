@@ -95,6 +95,8 @@ appear ad hoc outside the token block.
 - Contact uses a full bleed signal-orange field, icon-only Email and Telegram
   actions with accessible names, and a paper-coloured brief. Email and consent
   are required; other fields are optional and do not carry optional badges.
+  The brief posts asynchronously to Formgong and replaces itself with a
+  paper-coloured success state that offers Telegram and a clean reset.
 
 ## Motion
 
@@ -138,6 +140,13 @@ appear ad hoc outside the token block.
   contact and privacy as plain links.
 - Form consent is a separate required checkbox. It must not be folded into the
   submit button label or treated as implied by submission.
+- Formgong is the processor for website briefs. It stores submissions in the
+  EU for up to 30 days under the current setting and delivers them to the
+  owner's verified email and Telegram chat. The public Formgong access key is
+  not a secret; bot tokens and private API tokens must never enter the frontend.
+- The hosted form is restricted to `devdroidclub.site`. The site uses no
+  in-browser Telegram token, separate application backend or local submission
+  database.
 - Yandex Metrika counter `110906380` is optional. Its script, Webvisor and
   clickmap must not load until the visitor explicitly allows analytics.
 - Closing the first-visit notice means "necessary settings only". Store the
@@ -191,13 +200,14 @@ the current sections above take precedence.
 - Hero groups, section headings, content groups and footer columns reuse a once-per-element 12px settle + opacity reveal, 450ms with the existing easing token. Short 50–100ms group staggering indicates reading order. Focused content becomes visible immediately.
 - Reduced motion removes transforms/delays and also disables smooth hash navigation. Preference changes are handled at runtime. No new assets or dependencies were introduced.
 
-### Contact form — Isadora reference adaptation, 13 October 2026
+### Contact form origin — Isadora reference adaptation, 13 October 2026
 
 - Contact keeps the paper-and-ink palette and native form controls. Inputs, selects and textarea use open surfaces with bottom rules and persistent labels; visible focus outlines are retained.
 - Three fieldsets separate personal contact details, project parameters and task description. Desktop uses two columns within field groups; mobile reads in one column. A fine divider separates the introductory copy from the form on desktop.
 - Direct Email and Telegram links have visible destination text. The email field is labelled Email because its native type is email; Telegram remains a separate direct channel.
 - Required fields and consent remain required. Selects start with explicit empty prompts. Language changes preserve selected indices and typed text; consent wording and form delivery help are translated RU/EN.
-- Submit action is labelled Prepare email and explains that it opens a draft in the visitor's mail app. No server submission, file upload, budget selector or tracking changes were introduced.
+- The original interaction opened a prepared email draft. This was superseded
+  on 30 November 2026 by the hosted form-delivery flow below.
 - Reference: `https://isadoradigitalagency.com/contact`, reached through the supplied `/i` page's Let's Talk link because `/i` displayed 404. The adopted elements are the open fields and clear form grouping, adapted to DDC branding.
 
 ## Product Dossier origin — created 21 October, promoted 30 November 2026
@@ -215,9 +225,9 @@ the current sections above take precedence.
   composition and restrained motion. No reference imagery, layout or brand
   asset is reproduced. Typographic dossiers are supplemented with approved
   monochrome project captures rather than simulated UI proof.
-- The alternative preserves RU/EN switching, keyboard/Escape menu behaviour,
-  reduced motion, the client-side email draft, privacy policy and opt-in
-  analytics. At 360–1920px there is no horizontal overflow.
+- The homepage preserves RU/EN switching, keyboard/Escape menu behaviour,
+  reduced motion, privacy policy and opt-in analytics. At 360–1920px there is
+  no horizontal overflow.
 - The Product Dossier uses the original 25-symbol DDC icon system in
   `assets/ddc-icons.svg`. The system is built on a 32-unit,
   4-unit-aligned canvas with a 1.6 primary stroke, 1.1 detail stroke, square
@@ -238,8 +248,7 @@ the current sections above take precedence.
   assistive technology and sits below all content. The former decorative `AI`
   background letter has been removed.
 - Contact form content fields are optional; email and personal-data consent are
-  required. The decorative `PDF / 01` label is removed. The form still prepares
-  a local email draft and stores no form submission.
+  required. The decorative `PDF / 01` label is removed.
 - Russian locale uses Russian interface labels and explanatory copy throughout;
   only names, acronyms and technology terms remain in Latin. Hero service chips
   are rendered as a plain metadata line rather than button-like boxes. The
@@ -314,6 +323,28 @@ the current sections above take precedence.
 - Story groups and article body sections use the shared once-only reveal observer with 55ms sequential delays capped after eight items. Related cards link to the other published articles. Reduced motion removes transforms and all delays.
 - Canonical and Open Graph URLs point to the `/journal/` release routes. Journal and article pages include JSON-LD; `robots.txt`, `sitemap.xml` and `llms.txt` describe the public Journal surface.
 
+## Hosted contact form — 30 November 2026
+
+- The contact brief posts to Formgong at `https://formgong.com/submit`. The
+  public `fk_…` access key is safe to expose; Telegram credentials and private
+  provider tokens stay in the hosted dashboard.
+- The form keeps native HTML validation, requires email and personal-data
+  consent, uses a visually hidden `botcheck` honeypot, submits with `fetch`,
+  blocks duplicate clicks while sending and keeps the non-JavaScript form action
+  as a fallback.
+- A successful response replaces the brief with an inline success card and
+  focuses that state for assistive technology. A failed request keeps the
+  entered data, shows a localized error and re-enables the submit action.
+  “Send another request” returns to a clean form.
+- Formgong is configured to send each accepted brief to the owner's verified
+  email and connected Telegram chat. Only `devdroidclub.site` is an allowed
+  form origin. The current retention setting is 30 days.
+- Local Chromium tests covered empty and invalid submissions, a mocked success,
+  a mocked server error, reset, RU/EN, desktop and 390px mobile layout, focus
+  management and the submitted payload. A real Formgong request returned
+  `success: true`, and the delivered test message was visually confirmed in
+  Telegram.
+
 ## Root promotion verification — 30 November 2026
 
 - The approved `/alternative/` source replaced the stale root `index.html`.
@@ -337,5 +368,5 @@ the current sections above take precedence.
   Journal section and three articles were accepted into the Yandex Webmaster
   reindex queue. Yandex Metrika `110906380` returned successful tag and hit
   responses after explicit consent.
-- Safari, Firefox, a real mail-client handoff and completed indexation remain
-  unverified. Queue acceptance does not prove that Yandex has indexed the pages.
+- Safari, Firefox and completed indexation remain unverified. Queue acceptance
+  does not prove that Yandex has indexed the pages.

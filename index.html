@@ -882,13 +882,8 @@
       background: var(--paper);
       color: var(--ink);
     }
-    .form-heading {
-      display: flex;
-      gap: 24px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line-strong);
-    }
-    .form-heading p { font: 500 10px/1.6 var(--mono); text-transform: uppercase; }
+    .contact-form[hidden],
+    .form-success[hidden] { display: none; }
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
     .field { display: grid; gap: 6px; min-width: 0; }
     .field--full { grid-column: 1 / -1; }
@@ -935,9 +930,64 @@
       font: inherit;
       cursor: pointer;
     }
-    .form-footer { display: flex; align-items: center; justify-content: space-between; gap: 22px; flex-wrap: wrap; }
-    .form-note { max-width: 38ch; color: var(--muted); font-size: 12px; }
-    .form-status { min-height: 1.5em; color: var(--signal-dark); font-size: 13px; }
+    .form-honeypot {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .form-honeypot input { width: 1px; height: 1px; padding: 0; }
+    .form-footer {
+      display: grid;
+      grid-template-columns: auto minmax(180px, 1fr);
+      align-items: center;
+      gap: 22px;
+    }
+    .form-note { max-width: 38ch; color: var(--muted); font-size: 13px; }
+    .contact-form .button { min-width: 206px; }
+    .contact-form .button[disabled] { cursor: wait; opacity: .68; }
+    .form-status {
+      min-height: 0;
+      margin: -10px 0 0;
+      padding: 12px 14px;
+      border-left: 3px solid var(--signal-dark);
+      background: rgb(240 91 42 / 9%);
+      color: var(--signal-dark);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .form-status:empty { display: none; }
+    .form-success {
+      min-height: 520px;
+      padding: clamp(30px, 5vw, 68px);
+      background: var(--paper);
+      color: var(--ink);
+      display: grid;
+      align-content: center;
+      gap: 24px;
+    }
+    .form-success-mark {
+      display: grid;
+      width: 72px;
+      height: 72px;
+      place-items: center;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 34px;
+      line-height: 1;
+    }
+    .form-success h3 {
+      max-width: 12ch;
+      font-size: clamp(35px, 4vw, 62px);
+      font-weight: 500;
+      line-height: .98;
+      letter-spacing: -.055em;
+    }
+    .form-success-copy { max-width: 48ch; color: var(--muted); font-size: 17px; }
+    .form-success-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 
     .footer {
       padding-block: 56px 24px;
@@ -1239,7 +1289,7 @@
       .contact-form { padding: 22px; }
       .form-grid { grid-template-columns: 1fr; }
       .field--full { grid-column: auto; }
-      .form-footer { align-items: stretch; flex-direction: column; }
+      .form-footer { grid-template-columns: 1fr; align-items: stretch; }
       .form-footer .button { width: 100%; }
       .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .footer-column:last-child { grid-column: 1 / -1; }
@@ -1491,10 +1541,12 @@
           </div>
         </div>
 
-        <form class="contact-form" id="contactForm" novalidate>
-          <div class="form-heading">
-            <p data-i18n="form.heading">Короткий бриф</p>
-          </div>
+        <form class="contact-form" id="contactForm" action="https://formgong.com/submit" method="POST" accept-charset="UTF-8">
+          <input type="hidden" name="access_key" value="fk_SSbMeSn5w9BKW5oZz2udsyFF">
+          <input id="formLanguage" type="hidden" name="_lang" value="ru">
+          <input id="formSubject" type="hidden" name="subject" value="DDC — новая заявка">
+          <input id="formPageUrl" type="hidden" name="page_url" value="">
+          <input type="hidden" name="from_name" value="DDC website">
           <div class="form-grid">
             <div class="field">
               <label for="name"><span data-i18n="form.name">Имя</span></label>
@@ -1529,12 +1581,28 @@
               <span class="field-required" data-i18n="form.requiredMark">обязательно</span>
             </span>
           </label>
-          <div class="form-footer">
-            <button class="button" type="submit" data-i18n="form.submit">Подготовить письмо</button>
-            <p class="form-note" data-i18n="form.note">Откроется черновик письма в вашем почтовом приложении. Его можно проверить перед отправкой.</p>
+          <div class="form-honeypot" aria-hidden="true">
+            <label>Leave this field empty
+              <input type="text" name="botcheck" tabindex="-1" autocomplete="off">
+            </label>
           </div>
-          <p class="form-status" id="formStatus" aria-live="polite"></p>
+          <div class="form-footer">
+            <button class="button" id="formSubmit" type="submit" data-i18n="form.submit">Отправить заявку</button>
+            <p class="form-note" data-i18n="form.note">Заявка уйдёт напрямую. Для срочного вопроса пишите в Telegram.</p>
+          </div>
+          <p class="form-status" id="formStatus" role="alert" aria-live="assertive" tabindex="-1"></p>
         </form>
+
+        <section class="form-success" id="formSuccess" hidden tabindex="-1" aria-labelledby="formSuccessTitle" aria-live="polite">
+          <div class="form-success-mark" aria-hidden="true">✓</div>
+          <p class="eyebrow" data-i18n="form.successEyebrow">Заявка принята</p>
+          <h3 id="formSuccessTitle" data-i18n="form.successTitle">Спасибо. Задача у меня.</h3>
+          <p class="form-success-copy" data-i18n="form.successBody">Свяжусь по указанной почте, чтобы уточнить контекст и следующий шаг.</p>
+          <div class="form-success-actions">
+            <a class="button" href="https://t.me/stasivstas" target="_blank" rel="noopener" data-i18n="form.successTelegram">Написать в Telegram</a>
+            <button class="text-link" id="formReset" type="button" data-i18n="form.successAgain">Отправить ещё одну</button>
+          </div>
+        </section>
       </div>
     </section>
   </main>
@@ -1592,12 +1660,12 @@
     </div>
     <article class="privacy-document">
       <h2 id="privacyTitle">Политика обработки персональных данных</h2>
-      <p class="legal-meta">Редакция от 21 июля 2026 года · devdroidclub.site</p>
+      <p class="legal-meta">Редакция от 30 ноября 2026 года · devdroidclub.site</p>
       <section><h3>1. Общие положения</h3><p>Настоящая политика определяет порядок обработки и защиты персональных данных посетителей сайта devdroidclub.site. Оператор: Стасив С.В.; место нахождения: Москва; email для обращений: <a href="mailto:stas.stasiv@gmail.com">stas.stasiv@gmail.com</a>. Политика подготовлена с учётом Федерального закона № 152-ФЗ «О персональных данных».</p></section>
       <section><h3>2. Какие данные обрабатываются</h3><ul><li>данные из формы: имя, email, компания (если указана), выбранные параметры проекта и текст обращения;</li><li>при отдельном согласии на аналитику: IP-адрес, сведения о браузере и устройстве, источник перехода, просмотренные страницы, действия на сайте и идентификаторы браузера, используемые Яндекс Метрикой.</li></ul><p>Сайт не предназначен для обработки специальных категорий и биометрических персональных данных. Просим не указывать их в свободном поле формы.</p></section>
       <section><h3>3. Цели и основания обработки</h3><ul><li>обработка обращения, обратная связь и подготовка предложения — на основании согласия, выраженного отдельной отметкой под формой;</li><li>оценка посещаемости и улучшение сайта — только после отдельного разрешения аналитики в плашке настроек.</li></ul></section>
       <section><h3>4. Порядок обработки и срок хранения</h3><p>Оператор может осуществлять сбор, запись, систематизацию, хранение, уточнение, использование, передачу в необходимых для заявленной цели случаях, блокирование и удаление данных с применением автоматизированных средств или без них. Данные хранятся не дольше, чем требуется для цели обработки, исполнения требований закона или разрешения возможных споров, после чего удаляются или обезличиваются.</p></section>
-      <section><h3>5. Форма и сторонние сервисы</h3><p>После отправки форма формирует письмо в почтовом приложении пользователя; отдельная база заявок на сайте не создаётся. Доставка письма осуществляется выбранным пользователем почтовым сервисом, а получение — сервисом Gmail/Google. Такие сервисы обрабатывают данные по собственным условиям.</p><p>После согласия подключается Яндекс Метрика, счётчик № 110906380, включая Вебвизор и карту кликов. Сервис может использовать cookie и локальное хранилище браузера. До согласия код Метрики не загружается.</p></section>
+      <section><h3>5. Форма и сторонние сервисы</h3><p>После отправки форма передаёт указанные пользователем данные сервису обработки форм Formgong. Сервис сохраняет заявку и направляет уведомление оператору в Telegram; при подключённой резервной доставке уведомление также может быть отправлено на служебную почту оператора. Данные заявок размещаются сервисом в ЕС. Собственной базы заявок на сайте нет. Formgong и Telegram обрабатывают данные по собственным условиям.</p><p>После согласия подключается Яндекс Метрика, счётчик № 110906380, включая Вебвизор и карту кликов. Сервис может использовать cookie и локальное хранилище браузера. До согласия код Метрики не загружается.</p></section>
       <section><h3>6. Cookie и настройки аналитики</h3><p>Сайт локально сохраняет выбранный язык и решение об аналитике. Эти записи нужны для работы настроек сайта. Разрешение аналитики можно отозвать, удалив данные сайта в настройках браузера; при следующем визите сайт снова запросит выбор.</p></section>
       <section><h3>7. Защита и права пользователя</h3><p>Оператор принимает разумные правовые, организационные и технические меры для защиты данных, ограничивает доступ к ним и использует защищённое соединение сайта. Пользователь вправе запросить сведения об обработке, уточнение, блокирование или удаление данных, а также отозвать согласие. Для этого направьте письмо на <a href="mailto:stas.stasiv@gmail.com">stas.stasiv@gmail.com</a> с информацией, достаточной для идентификации обращения.</p></section>
       <section><h3>8. Изменение политики</h3><p>Политика может обновляться при изменении сайта, состава сервисов или законодательства. Актуальная редакция всегда доступна по ссылке в подвале сайта.</p></section>
@@ -1690,23 +1758,29 @@
             intro: "Не обязательно приходить с готовым ТЗ. Коротко расскажите, что хотите запустить, улучшить или автоматизировать. Задачу разбираем от контекста и ограничений до следующего шага."
           },
           form: {
-            heading: "Короткий бриф",
             name: "Имя",
             company: "Компания",
             email: "Почта",
             need: "Что вам нужно?",
             stage: "Стадия проекта",
             description: "Расскажите о задаче",
-            submit: "Подготовить письмо",
-            note: "Откроется черновик письма в вашем почтовом приложении. Его можно проверить перед отправкой.",
+            submit: "Отправить заявку",
+            submitting: "Отправляем…",
+            note: "Заявка уйдёт напрямую. Для срочного вопроса пишите в Telegram.",
             consent: "Даю согласие на обработку персональных данных в соответствии с",
             policy: "политикой",
-                        requiredMark: "обязательно",
+            requiredMark: "обязательно",
             selectNeed: "Выберите направление",
             selectStage: "Выберите стадию",
             emailMissing: "Укажите почту для обратной связи.",
             emailInvalid: "Проверьте адрес почты: например, name@example.com.",
-            invalid: "Подтвердите согласие на обработку персональных данных."
+            invalid: "Проверьте обязательные поля и подтвердите согласие.",
+            error: "Не удалось отправить заявку. Попробуйте ещё раз или напишите в Telegram.",
+            successEyebrow: "Заявка принята",
+            successTitle: "Спасибо. Задача у меня.",
+            successBody: "Свяжусь по указанной почте, чтобы уточнить контекст и следующий шаг.",
+            successTelegram: "Написать в Telegram",
+            successAgain: "Отправить ещё одну"
           },
           footer: {
             navigation: "Навигация",
@@ -1788,23 +1862,29 @@
             intro: "A finished brief is not required. Tell us briefly what you want to launch, improve or automate. We review the task from context and constraints to the next step."
           },
           form: {
-            heading: "Short brief",
             name: "Name",
             company: "Company",
             email: "Email",
             need: "What do you need?",
             stage: "Project stage",
             description: "Tell us about the task",
-            submit: "Prepare email",
-            note: "This form prepares a draft in your email app. You can review it before sending.",
+            submit: "Send request",
+            submitting: "Sending…",
+            note: "Your request goes directly to DDC. For anything urgent, message us on Telegram.",
             consent: "I consent to the processing of personal data in accordance with the",
             policy: "privacy policy",
-                        requiredMark: "required",
+            requiredMark: "required",
             selectNeed: "Select a service",
             selectStage: "Select a stage",
             emailMissing: "Enter your email so we can reply.",
             emailInvalid: "Check your email address: for example, name@example.com.",
-            invalid: "Confirm consent to personal data processing."
+            invalid: "Check the required fields and confirm consent.",
+            error: "The request could not be sent. Try again or message us on Telegram.",
+            successEyebrow: "Request received",
+            successTitle: "Thank you. I have your task.",
+            successBody: "I’ll use the email address you provided to clarify the context and the next step.",
+            successTelegram: "Message on Telegram",
+            successAgain: "Send another request"
           },
           footer: {
             navigation: "Navigation",
@@ -2129,6 +2209,12 @@
         $("#menuButton").setAttribute("aria-expanded", String(open));
       }
 
+      function updateFormMetadata() {
+        $("#formLanguage").value = lang;
+        $("#formSubject").value = lang === "ru" ? "DDC — новая заявка" : "DDC — new project request";
+        $("#formPageUrl").value = location.href;
+      }
+
       function setLanguage(next) {
         lang = next === "en" ? "en" : "ru";
         localStorage.setItem("ddc-language", lang);
@@ -2150,6 +2236,7 @@
         $$("[data-lang]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.lang === lang)));
         $("#privacyClose").setAttribute("aria-label", lang === "ru" ? "Закрыть" : "Close");
         renderContent();
+        updateFormMetadata();
         updateMenuButton();
         initializeReveal();
       }
@@ -2210,9 +2297,33 @@
       function initializeForm() {
         const form = $("#contactForm");
         const status = $("#formStatus");
-        form.addEventListener("submit", (event) => {
+        const submitButton = $("#formSubmit");
+        const successPanel = $("#formSuccess");
+        const resetButton = $("#formReset");
+
+        updateFormMetadata();
+
+        form.addEventListener("input", (event) => {
+          status.textContent = "";
+          event.target.removeAttribute("aria-invalid");
+        });
+
+        form.addEventListener("invalid", (event) => {
+          event.target.setAttribute("aria-invalid", "true");
+          const email = form.elements.email;
+          status.textContent = email.validity.valueMissing
+            ? copy[lang].form.emailMissing
+            : !email.validity.valid
+              ? copy[lang].form.emailInvalid
+              : copy[lang].form.invalid;
+        }, true);
+
+        form.addEventListener("submit", async (event) => {
           event.preventDefault();
-          if (!form.reportValidity()) {
+          status.textContent = "";
+
+          if (!form.checkValidity()) {
+            form.reportValidity();
             const email = form.elements.email;
             status.textContent = email.validity.valueMissing
               ? copy[lang].form.emailMissing
@@ -2221,20 +2332,54 @@
                 : copy[lang].form.invalid;
             return;
           }
-          const data = new FormData(form);
-          const subject = encodeURIComponent(lang === "ru" ? "DDC — новая задача" : "DDC — new task");
-          const body = encodeURIComponent([
-            `${copy[lang].form.name}: ${data.get("name") || ""}`,
-            `${copy[lang].form.company}: ${data.get("company") || ""}`,
-            `${copy[lang].form.email}: ${data.get("email") || ""}`,
-            `${copy[lang].form.need}: ${data.get("need") || ""}`,
-            `${copy[lang].form.stage}: ${data.get("stage") || ""}`,
-            "",
-            `${copy[lang].form.description}:`,
-            data.get("description") || ""
-          ].join("\n"));
+
+          if (form.elements.botcheck.value) return;
+
+          const controller = new AbortController();
+          const timeout = window.setTimeout(() => controller.abort(), 15000);
+          form.setAttribute("aria-busy", "true");
+          submitButton.disabled = true;
+          submitButton.textContent = copy[lang].form.submitting;
+
+          try {
+            const response = await fetch(form.action, {
+              method: "POST",
+              headers: { Accept: "application/json" },
+              body: new FormData(form),
+              signal: controller.signal
+            });
+            const result = await response.json().catch(() => ({}));
+
+            if (!response.ok || result.success !== true) {
+              throw new Error(copy[lang].form.error);
+            }
+
+            form.reset();
+            form.hidden = true;
+            successPanel.hidden = false;
+            successPanel.focus({ preventScroll: true });
+            successPanel.scrollIntoView({ block: "center", behavior: "smooth" });
+          } catch (error) {
+            status.textContent =
+              error.name === "AbortError" || !error.message
+                ? copy[lang].form.error
+                : error.message;
+            status.focus();
+          } finally {
+            window.clearTimeout(timeout);
+            form.removeAttribute("aria-busy");
+            submitButton.disabled = false;
+            submitButton.textContent = copy[lang].form.submit;
+            updateFormMetadata();
+          }
+        });
+
+        resetButton.addEventListener("click", () => {
+          form.hidden = false;
+          successPanel.hidden = true;
           status.textContent = "";
-          window.location.href = `mailto:stas.stasiv@gmail.com?subject=${subject}&body=${body}`;
+          updateFormMetadata();
+          form.elements.name.focus();
         });
       }
 

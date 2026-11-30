@@ -14,10 +14,10 @@ Follow the DDC global rules at `/Users/stasivstas/Documents/DDC/AGENTS.md`, then
 ## Architecture
 
 - `index.html` is the implementation source of truth: one static long-form document with semantic HTML, inline CSS, and vanilla JavaScript.
-- There is no package manager, framework, backend, or build step.
+- There is no package manager, framework, owned application backend, or build step. The public form uses the hosted Formgong service.
 - Main flow: hero → approach → selected work and partners → capabilities → AI approach → operating model → process → engagement formats → principles → Journal → contact → footer, followed by privacy dialog and analytics consent.
 - RU/EN copy and repeated cards are rendered from JavaScript objects in `index.html`.
-- Navigation uses same-page hash routes and links to the canonical `/journal/`. `/alternative/` is a noindex compatibility redirect to `/`, so the approved editorial Product Dossier is the only current homepage. The contact form validates in the browser and opens a prepared `mailto:` draft; there is no confirmed server-side form backend.
+- Navigation uses same-page hash routes and links to the canonical `/journal/`. `/alternative/` is a noindex compatibility redirect to `/`, so the approved editorial Product Dossier is the only current homepage. The contact form uses HTML5 validation, a honeypot, an asynchronous `POST` to Formgong and a native inline success state; a no-JavaScript form submission remains as fallback. The public Formgong access key is safe for frontend use, while Telegram and email delivery are configured in the hosted dashboard.
 - `assets/` contains the canonical wordmark, favicon, the original DDC icon sprite and approved monochrome project hover imagery. `assets/ddc-wordmark.svg` is the only Mincho rendering of the d.d.c. mark.
 - `design.md` is the source of truth for visual language, responsive behavior, content constraints, accessibility, and privacy decisions.
 - `llms.txt` summarizes the public site and Journal for LLM discovery; page-level metadata and canonical HTML remain the factual source.
@@ -40,7 +40,8 @@ Follow the DDC global rules at `/Users/stasivstas/Documents/DDC/AGENTS.md`, then
 
 - Yandex Metrika counter `110906380` loads only after explicit analytics opt-in.
 - Necessary local storage is limited to language and analytics choices.
-- Form consent is a separate required checkbox. If form delivery or analytics changes, update policy and consent copy in the same release.
+- Form consent is a separate required checkbox. Formgong receives the submitted contact and project fields, stores submissions in the EU for up to 30 days under the current setting, and forwards them to the owner's verified email and Telegram chat. The Formgong access key is public by design and may remain in `index.html`; no Telegram bot token or private Formgong API token may be placed in the repository or frontend.
+- The Formgong form is restricted to the `devdroidclub.site` origin and has Telegram connected. If form delivery, retention or analytics changes, update the policy and verification documentation in the same release.
 - Do not invent metrics, clients, testimonials, awards, team size, outcomes, deadlines, or promises.
 
 ## Development and deployment

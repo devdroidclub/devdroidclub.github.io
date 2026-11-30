@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "rubrics": [
+    {
+      "id": "business-ai",
+      "ru": {
+        "title": "Практика бизнеса и ИИ",
+        "description": "Прикладные разборы о том, как ИИ, автоматизация и цифровые продукты меняют процессы, сервис и решения бизнеса."
+      },
+      "en": {
+        "title": "Business & AI in Practice",
+        "description": "Practical analysis of how AI, automation, and digital products change business operations, services, and decisions."
+      }
+    },
+    {
+      "id": "product-development",
+      "ru": {
+        "title": "Продукт и разработка",
+        "description": "Решения о продукте, приоритетах, пользовательском опыте и переходе от идеи до рабочей версии."
+      },
+      "en": {
+        "title": "Product & Development",
+        "description": "Decisions about product, priorities, user experience, and the path from an idea to a working version."
+      }
+    },
+    {
+      "id": "knowledge-data",
+      "ru": {
+        "title": "Знания и данные",
+        "description": "Документы, поиск, базы знаний, аналитика и данные, которые помогают принимать решения."
+      },
+      "en": {
+        "title": "Knowledge & Data",
+        "description": "Documents, search, knowledge tools, analytics, and data used for decisions."
+      }
+    }
+  ]
+}

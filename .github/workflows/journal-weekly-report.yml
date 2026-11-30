@@ -1,0 +1,45 @@
+name: DDC Journal weekly report
+
+on:
+  schedule:
+    # Monday, 10:00 Moscow time (UTC+3 year-round).
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+    inputs:
+      send_to_telegram:
+        description: Send the generated report to Telegram
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ddc-journal-weekly-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-5.4-mini' }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      SEND_TO_TELEGRAM: ${{ github.event_name == 'schedule' || inputs.send_to_telegram == true }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate module
+        run: node --test automation/journal-report/tests/*.test.mjs
+
+      - name: Generate weekly editorial report
+        run: node automation/journal-report/run.mjs

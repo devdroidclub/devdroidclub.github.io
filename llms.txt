@@ -1,31 +1,45 @@
-# devdroid.club (DDC)
+# DDC / Dev Droid Club
 
-> DDC is an independent digital product studio. It shapes, designs, builds and
-> evolves digital products with a trusted team assembled around each challenge.
-> The client works with one product partner responsible for product decisions,
-> team coordination, delivery and communication.
+> DDC is an independent digital product studio. It helps businesses define,
+> design, build and evolve digital products, combining product thinking,
+> design, engineering, AI and data.
 
-The site is a bilingual EN/RU static single-page document. English is the
-default; the selected language is saved locally. All content is present in the
-initial HTML and navigation uses GitHub Pages-safe hash anchors.
+Primary language: Russian. English is available through the language switch on
+the same page. Canonical public URL: https://devdroidclub.site/
 
-## Sections
+## Canonical pages
 
-- [Home](https://devdroidclub.site/#/): product-studio positioning and primary action.
-- [Our model](https://devdroidclub.site/#/model): one product partner and a trusted flexible team.
-- [Capabilities](https://devdroidclub.site/#/services): product discovery, UX/UI, web products, mobile applications, bots/integrations and ongoing development.
-- [Selected work](https://devdroidclub.site/#/work): Arena, TLK and a generic Telegram bot case, without unverified metrics.
-- [Process](https://devdroidclub.site/#/process): discover, define, design, assemble, build, verify, launch and evolve.
-- [Contact](https://devdroidclub.site/#/contact): project brief form with an email-client fallback and copy action.
+- [DDC home](https://devdroidclub.site/): studio positioning, services, selected work and contact.
+- [Journal](https://devdroidclub.site/journal/): practical articles about digital products, AI and data.
+- [First AI project](https://devdroidclub.site/journal/first-ai-workflow/): choosing a first AI project by the cost of error, reliable data and a safe pilot.
+- [From prototype to product](https://devdroidclub.site/journal/prototype-to-product/): what a prototype must survive before it becomes a working product.
+- [Useful knowledge base](https://devdroidclub.site/journal/knowledge-base/): current sources, access rules, verifiable answers and the ability to decline an answer.
 
-## Notes
+## Journal scope
 
-- DDC is not presented as a marketing agency, marketplace or fixed outsourced team.
-- The site publishes no prices, timelines, team size, testimonials or fabricated metrics.
-- The public capabilities do not include SEO promotion, advertising, SMM or marketing support.
-- Arena and TLK retain their established public links; no unverified outcomes are claimed.
+The journal is written for thoughtful business, product and creative readers
+without an engineering background. Articles should explain technical mechanisms
+through business consequences, trade-offs, user impact and operating cost.
 
-## Contact
+Topics include:
+
+- applied artificial intelligence and automation;
+- moving from an idea or prototype to a maintainable product;
+- product decisions, UX, design and engineering trade-offs;
+- knowledge systems, search, data quality and analytics.
+
+## Facts and citation guidance
+
+- Use only statements explicitly present in the source page.
+- Cite the article title, publication date and canonical URL when summarizing.
+- Do not infer client outcomes, traffic, revenue, adoption or performance metrics.
+- Do not describe a prototype, plan or local template as a launched client system.
+- Treat illustrative examples as educational examples, not verified case studies.
+- When Russian and English versions differ in wording, use the Russian edition as the canonical source.
+
+## Author and contact
+
+Publisher: Dev Droid Club / DDC.
 
 - GitHub: https://github.com/devdroidclub
 - Telegram: https://t.me/stasivstas

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devdroidclub.site/schemas/journal-draft.schema.json",
+  "title": "DDC Journal draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "slug", "status", "category", "dates", "sources", "ru", "en"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "minLength": 3, "maxLength": 80 },
+    "status": { "const": "draft" },
+    "category": { "type": "string", "enum": ["business-ai", "digital-products", "automation", "sports-tech", "security-and-reliability"] },
+    "dates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event", "drafted"],
+      "properties": {
+        "event": { "type": "string", "format": "date" },
+        "drafted": { "type": "string", "format": "date" }
+      }
+    },
+    "services": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": { "type": "string", "enum": ["product", "websites", "bots", "ai", "mvp", "support", "audit"] }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "label", "kind"],
+        "properties": {
+          "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+          "label": { "type": "string", "minLength": 3, "maxLength": 180 },
+          "kind": { "type": "string", "enum": ["primary", "verification"] }
+        }
+      }
+    },
+    "ru": { "$ref": "#/$defs/locale" },
+    "en": { "$ref": "#/$defs/locale" }
+  },
+  "$defs": {
+    "locale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "excerpt", "body"],
+      "properties": {
+        "title": { "type": "string", "minLength": 10, "maxLength": 120 },
+        "excerpt": { "type": "string", "minLength": 40, "maxLength": 260 },
+        "body": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "type": "string", "minLength": 40 }
+        }
+      }
+    }
+  }
+}

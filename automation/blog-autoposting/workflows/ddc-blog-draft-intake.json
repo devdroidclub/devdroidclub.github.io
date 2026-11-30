@@ -1,0 +1,75 @@
+{
+  "id": "DdcBlogDraftIntake01",
+  "name": "DDC Journal — Draft Intake",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "55e578f0-8ec6-4de7-8a04-4bb512c56ca1",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-620, 160]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "49d3cf22-4fe7-4c09-9409-cb6d3c5ce970",
+              "name": "candidate",
+              "value": "={{ { sourceUrl: 'https://example.com/replace-with-primary-source', sourceLabel: 'Replace with a primary source', eventDate: $now.toISODate(), titleHint: 'Replace with a verified topic' } }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a98dc88a-45dd-4a36-950a-8cc5b0a411b1",
+      "name": "Candidate input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-380, 160]
+    },
+    {
+      "parameters": {
+        "jsCode": "const c = $json.candidate ?? {};\nconst required = ['sourceUrl', 'sourceLabel', 'eventDate', 'titleHint'];\nfor (const key of required) {\n  if (typeof c[key] !== 'string' || !c[key].trim()) throw new Error(`candidate.${key} is required`);\n}\nconst source = new URL(c.sourceUrl);\nif (source.protocol !== 'https:') throw new Error('Only HTTPS sources are allowed');\nif (!/^\\d{4}-\\d{2}-\\d{2}$/.test(c.eventDate)) throw new Error('eventDate must use YYYY-MM-DD');\nreturn [{ json: { candidate: c, editorial: { section: 'journal', category: 'business-ai', categoryRu: 'Практика бизнеса и ИИ', status: 'draft', primaryLanguage: 'ru', publicationPolicy: 'human-approved-pr' } } }];"
+      },
+      "id": "1627eb9a-359c-4338-a6ad-f3addd40ae42",
+      "name": "Validate candidate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-120, 160]
+    },
+    {
+      "parameters": {
+        "content": "## DDC Journal draft intake\n\n1. Replace **Candidate input** with a schedule, Telegram command, RSS, or another trusted source.\n2. Add source verification before any AI node.\n3. Load `prompts/editor.ru.md` into your AI node and require JSON matching `schemas/draft.schema.json`.\n4. Save output only as a draft in a separate branch/PR. Never push scheduled output directly to `main`.\n5. Keep credentials in n8n Credentials, not in this export.",
+        "height": 420,
+        "width": 520,
+        "color": 5
+      },
+      "id": "13c0e782-842d-4a32-914f-42dc84ef5fa6",
+      "name": "Setup notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, -80]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Run manually": {
+      "main": [[{ "node": "Candidate input", "type": "main", "index": 0 }]]
+    },
+    "Candidate input": {
+      "main": [[{ "node": "Validate candidate", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a950433f-c75d-4bb6-b0c4-e60d61ee0bf9",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "id": "article-journal-contract-example",
+  "slug": "journal-contract-example",
+  "status": "draft",
+  "rubric": "business-ai",
+  "dates": {
+    "eventAt": "2026-08-24",
+    "createdAt": "2026-08-24",
+    "updatedAt": "2026-08-24"
+  },
+  "services": ["product", "ai"],
+  "sources": [
+    {
+      "url": "https://example.com/primary-source",
+      "title": "Структурный пример первичного источника",
+      "type": "primary",
+      "usedFor": "Демонстрация обязательного provenance в контракте статьи без фактических утверждений."
+    }
+  ],
+  "ru": {
+    "title": "Как устроен управляемый контракт публикации DDC Journal",
+    "excerpt": "Структурный пример показывает границу между редакционным материалом, проверкой данных и публичным рендерингом статьи.",
+    "seo": {
+      "title": "Контракт публикации DDC Journal",
+      "description": "Структурный пример модели статьи DDC Journal: рубрика, источники, редакционные состояния и безопасный preview до публикации."
+    },
+    "body": [
+      { "type": "heading", "level": 2, "text": "Проблема" },
+      { "type": "paragraph", "text": "Если генерация, проверка и публикация связаны в одном workflow, источник материала начинает влиять на правила всего редакционного процесса." },
+      { "type": "heading", "level": 2, "text": "Подход" },
+      { "type": "paragraph", "text": "Единый контракт статьи отделяет данные Journal от n8n, конкретной AI-модели, Telegram и будущего GitHub publishing adapter." },
+      { "type": "heading", "level": 2, "text": "Ограничение" },
+      { "type": "paragraph", "text": "Это демонстрационная fixture без внешних фактов: она существует только для проверки схемы, preview и фильтрации непубличных состояний." }
+    ]
+  },
+  "en": {
+    "title": "How the controlled DDC Journal publishing contract works",
+    "excerpt": "This structural example shows the boundary between editorial content, data validation, and public article rendering.",
+    "seo": {
+      "title": "The DDC Journal publishing contract",
+      "description": "A structural DDC Journal article example covering rubrics, sources, editorial states, and safe previews before publication."
+    },
+    "body": [
+      { "type": "heading", "level": 2, "text": "The problem" },
+      { "type": "paragraph", "text": "When generation, validation, and publication live in one workflow, the source starts influencing rules across the entire editorial process." },
+      { "type": "heading", "level": 2, "text": "The approach" },
+      { "type": "paragraph", "text": "A shared article contract separates Journal data from n8n, a specific AI model, Telegram, and a future GitHub publishing adapter." },
+      { "type": "heading", "level": 2, "text": "The limitation" },
+      { "type": "paragraph", "text": "This fixture contains no external factual claims; it exists only to test the schema, preview, and filtering of non-public states." }
+    ]
+  }
+}

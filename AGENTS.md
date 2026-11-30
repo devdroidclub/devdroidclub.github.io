@@ -9,26 +9,32 @@ Follow the DDC global rules at `/Users/stasivstas/Documents/DDC/AGENTS.md`, then
 - Production: <https://devdroidclub.site/>.
 - Development mode: incremental improvement of an existing production site.
 - Russian is the default language; a saved English selection is respected.
+- Primary audience: thoughtful business and creative readers without an engineering background. Product and technical depth should stay concrete, while jargon and unnecessary anglicisms are reduced.
 
 ## Architecture
 
 - `index.html` is the implementation source of truth: one static long-form document with semantic HTML, inline CSS, and vanilla JavaScript.
 - There is no package manager, framework, backend, or build step.
-- Main flow: hero → model → services → operating model → selected work → process → engagement → principles → contact → footer, followed by privacy dialog and analytics consent.
+- Main flow: hero → approach → selected work and partners → capabilities → AI approach → operating model → process → engagement formats → principles → Journal → contact → footer, followed by privacy dialog and analytics consent.
 - RU/EN copy and repeated cards are rendered from JavaScript objects in `index.html`.
-- Navigation uses hash routes and compatibility aliases. The contact form validates in the browser and opens a prepared `mailto:` draft; there is no confirmed server-side form backend.
-- `assets/` contains the canonical wordmark and favicon. `assets/ddc-wordmark.svg` is the only Mincho rendering of the d.d.c. mark.
+- Navigation uses same-page hash routes and links to the canonical `/journal/`. `/alternative/` is a noindex compatibility redirect to `/`, so the approved editorial Product Dossier is the only current homepage. The contact form validates in the browser and opens a prepared `mailto:` draft; there is no confirmed server-side form backend.
+- `assets/` contains the canonical wordmark, favicon, the original DDC icon sprite and approved monochrome project hover imagery. `assets/ddc-wordmark.svg` is the only Mincho rendering of the d.d.c. mark.
 - `design.md` is the source of truth for visual language, responsive behavior, content constraints, accessibility, and privacy decisions.
-- `llms.txt` contains stale architecture details and is not a source of truth until separately updated.
+- `llms.txt` summarizes the public site and Journal for LLM discovery; page-level metadata and canonical HTML remain the factual source.
+- `automation/blog-autoposting/` is the source-controlled draft pipeline for the future Journal. Its primary category is `business-ai` / «Практика бизнеса и ИИ»; automation must keep output in `draft` and require human-approved pull requests.
+- `automation/journal-report/` is an independent scheduled research-and-delivery adapter. GitHub Actions runs it on Mondays at 10:00 Moscow time; it sends a review report to Telegram but cannot modify content, publish the site, or bypass human approval.
+- Canonical Journal pages live in `/journal/`: an editorial section index plus three released article pages (`first-ai-workflow`, `prototype-to-product`, `knowledge-base`). Shared `journal.css` and `journal.js` provide the design system, RU/EN switching, staggered scroll reveal, canonical metadata and article structured data. `/alternative/journal/` and the legacy `/journal/business-ai/` path contain compatibility redirects to the canonical pages. The static pages are not yet generated from the Journal JSON renderer.
+- `.agents/skills/chief-editor/` is the DDC Journal editorial workflow for topic shaping, Russian-first drafting, expert-level rewriting, fact/claim review and final editorial acceptance. Its primary audience is thoughtful business and creative readers without an engineering background, so technical depth must be expressed in clear Russian; English jargon is used only when necessary. It complements, but does not replace, the publication safety rules in `devdroid-blog-publisher`.
 
 ## Design and interaction language
 
-- Modern-minimal terminal/editorial system: warm paper, near-black ink, strict rules, no gradients, shadows, glass effects, or decorative rounding.
-- Helvetica Neue/Arial/system sans is used for display and body; Hack/monospace for navigation, metadata, states, and buttons.
+- Editorial product-dossier system: warm paper, near-black ink, one signal-orange accent, asymmetric grids, dark technical bands, strict rules, no gradients, shadows, glass effects, or decorative rounding.
+- Helvetica Neue/Arial/system sans is used for display, body and controls; SFMono-Regular/Consolas monospace is limited to navigation, metadata, states and technical labels.
 - Cards are structural groups formed by rules, not floating surfaces.
-- Motion is limited to short reveal/settling behavior and is disabled appropriately for reduced motion.
+- Icons use the original 32-unit DDC sprite at role-specific 22–56 px sizes with non-scaling strokes.
+- Motion uses a 650 ms clipped heading reveal and a 500 ms fade/settle for grouped content. Project captures become visible on hover or keyboard focus. Reduced motion removes transforms, clipping, delays and smooth scrolling.
 - Preserve semantic landmarks, one H1, skip link, visible focus, keyboard/Escape behavior, mobile menu scroll lock, and readable content measure.
-- Responsive reference widths are 360, 390, 768, 1024, 1440, and 1920 px, plus short laptop viewports. Headings must not split words to preserve a composition.
+- Responsive reference widths are 320, 360, 390, 768, 1024, 1440, and 1920 px, plus short laptop viewports. Headings must not split words to preserve a composition.
 
 ## Privacy and integrations
 
@@ -45,6 +51,8 @@ Follow the DDC global rules at `/Users/stasivstas/Documents/DDC/AGENTS.md`, then
 - Production is published by GitHub Pages from `main`; `CNAME` binds `devdroidclub.site`.
 - Commit, push, deployment, and production changes require explicit authorization in the current task.
 - For blog research and publication, follow `.agents/skills/devdroid-blog-publisher/SKILL.md`; a content task does not authorize a redesign.
+- Blog automation assets are managed from VS Code in `automation/blog-autoposting/`. n8n credentials and API keys must remain in n8n's credential store and must never be exported into the repository.
+- Scheduled report credentials live only in GitHub Actions secrets (`OPENAI_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`). Never log or commit their values.
 
 ## Progressive discovery
 
@@ -55,9 +63,25 @@ Use: DDC global rules → this file → files directly around the task → imple
 - 18 July 2026: initial one-page site, content and social links, early design system/mobile work, custom-domain experiments, portfolio and blog work.
 - 19–20 July: production fixes, services/product-studio repositioning, continuous-scroll redesign, canonical wordmark, RU-first typography, desktop/mobile navigation, and GitHub Pages domain configuration.
 - 21 July: custom domain reconnection/HTTPS work, Yandex Metrika with consent/privacy UI, form/contact polish, favicon, and typography experiments that were deliberately reverted to the established system.
+- 30 November 2026: promoted the approved editorial Product Dossier from `/alternative/` to `/`, connected it to the canonical Journal, added root SEO/structured data, moved canonical icons and project captures into shared assets, and retained `/alternative/` as a compatibility redirect.
 
 ## Migration notes and known follow-ups
 
 The obsolete `ddc-claude-setup` was removed because it described an English-first two-page architecture that conflicts with the current single-file RU-default implementation. Shared Claude role memory lives only in `.claude/agent-memory/<agent-name>/`; private local notes belong in ignored `.claude/agent-memory-local/`.
 
-`index.html` contains explicit TODO comments for adding approved screenshots and verified outcomes to selected-work entries. Treat them as unapproved content placeholders, not permission to invent case results.
+Do not add case outcomes, metrics or client quotes without owner verification. The current monochrome project captures are visual evidence, not proof of unstated results.
+
+## Product context
+
+Before making changes to positioning, copy, homepage structure,
+services, cases, CTA, Journal, or other product-facing content, read:
+
+- `docs/product/DDC_PROJECT_MEMORY.md`
+- `docs/product/DDC_CONTENT_ARCHITECTURE_V2.md`
+
+`DDC_PROJECT_MEMORY.md` contains persistent product context and positioning rules.
+`DDC_CONTENT_ARCHITECTURE_V2.md` is the current homepage content specification.
+
+Do not invent case metrics, client results, partner roles, or portfolio claims.
+If implementation conflicts with these documents, stop and report the conflict
+before changing product meaning.

@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#f2f0e9">
+  <title>Журнал DDC — практика бизнеса и ИИ</title>
+  <link rel="canonical" href="https://devdroidclub.site/journal/">
+  <meta name="description" content="Практические статьи DDC о цифровых продуктах, ИИ и данных для предпринимателей, руководителей и креативных команд.">
+  <meta property="og:url" content="https://devdroidclub.site/journal/">
+  <meta property="og:site_name" content="DDC">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Журнал DDC — практика бизнеса и ИИ">
+  <meta property="og:description" content="Практические статьи DDC о цифровых продуктах, ИИ и данных для предпринимателей, руководителей и креативных команд.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Журнал DDC — практика бизнеса и ИИ">
+  <meta name="twitter:description" content="Практические статьи DDC о цифровых продуктах, ИИ и данных для предпринимателей, руководителей и креативных команд.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="journal.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://devdroidclub.site/journal/#page",
+      "url": "https://devdroidclub.site/journal/",
+      "name": "Журнал DDC — практика бизнеса и ИИ",
+      "description": "Практические статьи DDC о цифровых продуктах, ИИ и данных для предпринимателей, руководителей и креативных команд.",
+      "inLanguage": "ru-RU",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "DDC",
+        "url": "https://devdroidclub.site/"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://devdroidclub.site/journal/#articles",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://devdroidclub.site/journal/first-ai-workflow/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://devdroidclub.site/journal/prototype-to-product/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://devdroidclub.site/journal/knowledge-base/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" data-i18n="skip">Перейти к содержанию</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../" aria-label="DDC — на главную">
+        <img src="../assets/ddc-wordmark.svg" alt="d.d.c." width="112" height="40">
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="../#work" data-i18n="nav.work">Проекты</a></li>
+          <li><a href="./" aria-current="page" data-i18n="nav.journal">Журнал</a></li>
+          <li><a href="../#contact" data-i18n="nav.contact">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="top-actions">
+        <div class="language" aria-label="Язык">
+          <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+          <span>/</span>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="button button--signal" href="../#contact" data-i18n="cta.short">Обсудить задачу</a>
+        <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav" data-i18n="menu.open">Меню</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="journal-hero container">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow signal" data-i18n="hero.kicker">Журнал DDC</p>
+          <h1 data-i18n-html="hero.title">Практика бизнеса<br>и <em>ИИ.</em></h1>
+          <p class="hero-lead" data-i18n="hero.lead">Разбираем, как цифровые продукты, искусственный интеллект и данные меняют решения, работу команд и опыт клиентов.</p>
+        </div>
+        <aside class="issue-panel inverse reveal" aria-label="Темы выпуска">
+          <p class="meta" data-i18n="issue.label">Темы журнала</p>
+          <ul>
+            <li data-i18n="issue.ai">ИИ в рабочих процессах</li>
+            <li data-i18n="issue.product">От идеи к рабочему продукту</li>
+            <li data-i18n="issue.knowledge">Документы, знания и данные</li>
+          </ul>
+          <p class="meta" data-i18n="issue.note">Материалы созданы редакцией DDC.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="stories container" aria-labelledby="featured-title">
+      <article class="featured-story reveal">
+        <div class="featured-visual inverse">
+          <svg class="icon" aria-hidden="true"><use href="../assets/ddc-icons.svg#i-ai"></use></svg>
+          <strong data-i18n-html="feature.visual">Цена<br>ошибки</strong>
+        </div>
+        <div class="featured-copy">
+          <div>
+            <p class="story-type signal" data-i18n="feature.type">Практический разбор</p>
+            <a class="story-link" href="first-ai-workflow/">
+              <h2 id="featured-title" data-i18n="feature.title">Первый проект с ИИ: выбирайте по цене ошибки</h2>
+            </a>
+          </div>
+          <p class="lead" data-i18n="feature.excerpt">Красивая демонстрация показывает возможности. Рабочий проект начинается с вопроса, что случится при ошибке и сколько будет стоить исправление.</p>
+          <a class="text-link" href="first-ai-workflow/" data-i18n="feature.link">Открыть статью</a>
+        </div>
+      </article>
+
+      <div class="story-grid reveal-group">
+        <article class="story-card">
+          <p class="story-type" data-i18n="card.production.type">Продукт и разработка</p>
+          <h3 data-i18n="card.production.title">Когда прототип пора превращать в рабочий продукт</h3>
+          <p data-i18n="card.production.excerpt">Ошибки связи, повторные отправки, потерянный доступ и данные, которые изменились в самый неудобный момент.</p>
+          <a class="text-link" href="prototype-to-product/" data-i18n="card.link">Открыть статью</a>
+        </article>
+        <article class="story-card">
+          <p class="story-type" data-i18n="card.knowledge.type">Знания и данные</p>
+          <h3 data-i18n="card.knowledge.title">Что делает базу знаний полезной для сотрудников</h3>
+          <p data-i18n="card.knowledge.excerpt">Поиск находит документ. Полезная система помогает решить задачу и показывает надёжное основание ответа.</p>
+          <a class="text-link" href="knowledge-base/" data-i18n="card.link">Открыть статью</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="topics inverse" aria-labelledby="topics-title">
+      <div class="container topics-grid">
+        <div class="topics-copy reveal">
+          <p class="meta" data-i18n="topics.label">О чём пишем</p>
+          <h2 id="topics-title" data-i18n-html="topics.title">Темы, в которых<br>есть практика.</h2>
+        </div>
+        <div class="topic-list reveal-group">
+          <div class="topic">
+            <strong data-i18n="topics.ai.title">ИИ и автоматизация</strong>
+            <span data-i18n="topics.ai.body">Задачи, качество результата, интеграции и цена ошибки.</span>
+          </div>
+          <div class="topic">
+            <strong data-i18n="topics.product.title">Продукт и разработка</strong>
+            <span data-i18n="topics.product.body">Решения до кода, приоритеты и путь от идеи до рабочей версии.</span>
+          </div>
+          <div class="topic">
+            <strong data-i18n="topics.data.title">Знания и данные</strong>
+            <span data-i18n="topics.data.body">Документы, поиск, базы знаний, аналитика и решения.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-standard" aria-labelledby="standard-title">
+      <div class="container standard-grid">
+        <div class="standard-copy reveal">
+          <p class="eyebrow signal" data-i18n="standard.label">Редакционный принцип</p>
+          <h2 id="standard-title" data-i18n-html="standard.title">Не новости,<br>а рабочие выводы.</h2>
+        </div>
+        <div class="standard-body reveal">
+          <p data-i18n="standard.p1">Мы не гонимся за новостной повесткой. Нам важнее понять, что меняется для бизнеса, команды и клиента, когда появляется новый инструмент или подход.</p>
+          <p data-i18n="standard.p2">В основе каждой статьи лежит конкретное решение: что хотели получить, какие ограничения были у команды, где могла возникнуть ошибка и как проверить результат.</p>
+          <p data-i18n="standard.p3">Если в решении нет проверяемого результата, мы не выдаём его за успешный кейс и не скрываем ограничения.</p>
+          <div class="standard-list">
+            <div><strong data-i18n="standard.item1.title">Понятный результат</strong><span data-i18n="standard.item1.body">Что меняется в работе людей и бизнеса.</span></div>
+            <div><strong data-i18n="standard.item2.title">Проверяемое основание</strong><span data-i18n="standard.item2.body">Откуда взят вывод и что остаётся допущением.</span></div>
+            <div><strong data-i18n="standard.item3.title">Цена решения</strong><span data-i18n="standard.item3.body">Какие компромиссы и ограничения появляются вместе с ним.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="journal-cta">
+      <div class="container cta-grid reveal">
+        <h2 data-i18n-html="cta.title">Есть задача,<br>которую стоит разобрать?</h2>
+        <a class="button" href="../#contact" data-i18n="cta.contact">Обсудить задачу</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer inverse">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../assets/ddc-wordmark.svg" alt="d.d.c." width="132" height="47">
+          <p data-i18n="footer.description">Студия цифровых продуктов</p>
+        </div>
+        <nav class="footer-links" aria-label="Навигация в подвале">
+          <a href="../#work" data-i18n="nav.work">Проекты</a>
+          <a href="./" data-i18n="nav.journal">Журнал</a>
+          <a href="../#contact" data-i18n="nav.contact">Контакты</a>
+          <a href="../#ai" data-i18n="nav.ai">ИИ и данные</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer.note">Журнал DDC о продуктах, ИИ и данных</span>
+        <span>© 2026 Dev Droid Club</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/json" id="journal-copy">
+{
+  "ru": {
+    "title": "Журнал DDC — практика бизнеса и ИИ",
+    "description": "Практические статьи DDC о цифровых продуктах, ИИ и данных для предпринимателей, руководителей и креативных команд.",
+    "skip": "Перейти к содержанию",
+    "nav": {
+      "work": "Проекты",
+      "journal": "Журнал",
+      "contact": "Контакты",
+      "ai": "ИИ и данные"
+    },
+    "cta": {
+      "short": "Обсудить задачу",
+      "title": "Есть задача,<br>которую стоит разобрать?",
+      "contact": "Обсудить задачу"
+    },
+    "menu": {
+      "open": "Меню",
+      "close": "Закрыть"
+    },
+    "hero": {
+      "kicker": "Журнал DDC",
+      "title": "Практика бизнеса<br>и <em>ИИ.</em>",
+      "lead": "Разбираем, как цифровые продукты, искусственный интеллект и данные меняют решения, работу команд и опыт клиентов."
+    },
+    "issue": {
+      "label": "Темы журнала",
+      "ai": "ИИ в рабочих процессах",
+      "product": "От идеи к рабочему продукту",
+      "knowledge": "Документы, знания и данные",
+      "note": "Материалы созданы редакцией DDC."
+    },
+    "feature": {
+      "visual": "Цена<br>ошибки",
+      "type": "Практический разбор",
+      "title": "Первый проект с ИИ: выбирайте по цене ошибки",
+      "excerpt": "Красивая демонстрация показывает возможности. Рабочий проект начинается с вопроса, что случится при ошибке и сколько будет стоить исправление.",
+      "link": "Открыть статью"
+    },
+    "card": {
+      "link": "Открыть статью",
+      "production": {
+        "type": "Продукт и разработка",
+        "title": "Когда прототип пора превращать в рабочий продукт",
+        "excerpt": "Ошибки связи, повторные отправки, потерянный доступ и данные, которые изменились в самый неудобный момент."
+      },
+      "knowledge": {
+        "type": "Знания и данные",
+        "title": "Что делает базу знаний полезной для сотрудников",
+        "excerpt": "Поиск находит документ. Полезная система помогает решить задачу и показывает надёжное основание ответа."
+      }
+    },
+    "topics": {
+      "label": "О чём пишем",
+      "title": "Темы, в которых<br>есть практика.",
+      "ai": {
+        "title": "ИИ и автоматизация",
+        "body": "Задачи, качество результата, интеграции и цена ошибки."
+      },
+      "product": {
+        "title": "Продукт и разработка",
+        "body": "Решения до кода, приоритеты и путь от идеи до рабочей версии."
+      },
+      "data": {
+        "title": "Знания и данные",
+        "body": "Документы, поиск, базы знаний, аналитика и решения."
+      }
+    },
+    "standard": {
+      "label": "Редакционный принцип",
+      "title": "Не новости,<br>а рабочие выводы.",
+      "p1": "Мы не гонимся за новостной повесткой. Нам важнее понять, что меняется для бизнеса, команды и клиента, когда появляется новый инструмент или подход.",
+      "p2": "В основе каждой статьи лежит конкретное решение: что хотели получить, какие ограничения были у команды, где могла возникнуть ошибка и как проверить результат.",
+      "p3": "Если в решении нет проверяемого результата, мы не выдаём его за успешный кейс и не скрываем ограничения.",
+      "item1": {
+        "title": "Понятный результат",
+        "body": "Что меняется в работе людей и бизнеса."
+      },
+      "item2": {
+        "title": "Проверяемое основание",
+        "body": "Откуда взят вывод и что остаётся допущением."
+      },
+      "item3": {
+        "title": "Цена решения",
+        "body": "Какие компромиссы и ограничения появляются вместе с ним."
+      }
+    },
+    "footer": {
+      "description": "Студия цифровых продуктов",
+      "note": "Журнал DDC о продуктах, ИИ и данных"
+    }
+  },
+  "en": {
+    "title": "DDC Journal — business and AI in practice",
+    "description": "Practical DDC articles on digital products, AI and data for business leaders, founders and creative teams.",
+    "skip": "Skip to content",
+    "nav": {
+      "work": "Work",
+      "journal": "Journal",
+      "contact": "Contact",
+      "ai": "AI & Data"
+    },
+    "cta": {
+      "short": "Discuss a task",
+      "title": "Have a task<br>worth examining?",
+      "contact": "Discuss a task"
+    },
+    "menu": {
+      "open": "Menu",
+      "close": "Close"
+    },
+    "hero": {
+      "kicker": "DDC Journal",
+      "title": "Business and AI<br><em>in practice.</em>",
+      "lead": "How digital products, artificial intelligence and data change decisions, team workflows and customer experience."
+    },
+    "issue": {
+      "label": "Journal topics",
+      "ai": "AI in daily work",
+      "product": "From idea to a working product",
+      "knowledge": "Documents, knowledge and data",
+      "note": "Articles by the DDC editorial team."
+    },
+    "feature": {
+      "visual": "Cost of<br>error",
+      "type": "Practical analysis",
+      "title": "Your first AI project should be chosen by the cost of error",
+      "excerpt": "A polished demo shows possibility. A working project starts with what happens when it is wrong and how much the correction costs.",
+      "link": "Read article"
+    },
+    "card": {
+      "link": "Read article",
+      "production": {
+        "type": "Product and development",
+        "title": "When a prototype should become a working product",
+        "excerpt": "Connection errors, repeated submissions, lost access and data that changes at the worst possible moment."
+      },
+      "knowledge": {
+        "type": "Knowledge and data",
+        "title": "What makes a knowledge base useful to employees",
+        "excerpt": "Search finds a document. A useful system helps solve the task and shows reliable evidence for its answer."
+      }
+    },
+    "topics": {
+      "label": "What we cover",
+      "title": "Topics grounded<br>in practice.",
+      "ai": {
+        "title": "AI and automation",
+        "body": "Tasks, result quality, integrations and the cost of error."
+      },
+      "product": {
+        "title": "Product and development",
+        "body": "Decisions before code, priorities and the path from idea to a working version."
+      },
+      "data": {
+        "title": "Knowledge and data",
+        "body": "Documents, search, knowledge tools, analytics and decisions."
+      }
+    },
+    "standard": {
+      "label": "Editorial principle",
+      "title": "Not news,<br>but practical conclusions.",
+      "p1": "We are less interested in news cycles than in what a new tool or approach changes for a business, a team and a customer.",
+      "p2": "Every article starts with a decision: the intended result, the team's constraints, the likely failure and the way to validate the outcome.",
+      "p3": "If a solution has no verifiable result, we do not present it as a successful case and we do not hide its limitations.",
+      "item1": {
+        "title": "A clear result",
+        "body": "What changes in the work of people and the business."
+      },
+      "item2": {
+        "title": "Verifiable evidence",
+        "body": "Where the conclusion comes from and what remains an assumption."
+      },
+      "item3": {
+        "title": "The cost of the solution",
+        "body": "Which trade-offs and constraints arrive with it."
+      }
+    },
+    "footer": {
+      "description": "Digital product studio",
+      "note": "DDC Journal on products, AI and data"
+    }
+  }
+}
+  </script>
+  <script src="journal.js"></script>
+</body>
+</html>

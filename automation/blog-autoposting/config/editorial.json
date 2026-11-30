@@ -1,0 +1,25 @@
+{
+  "section": {
+    "ru": "Журнал",
+    "en": "Journal"
+  },
+  "primaryCategory": {
+    "id": "business-ai",
+    "ru": "Практика бизнеса и ИИ",
+    "en": "Business & AI in Practice",
+    "descriptionRu": "Прикладные разборы о том, как ИИ, автоматизация и цифровые продукты меняют процессы, сервис и решения бизнеса.",
+    "descriptionEn": "Practical analysis of how AI, automation, and digital products change business operations, services, and decisions."
+  },
+  "allowedCategories": [
+    "business-ai",
+    "digital-products",
+    "automation",
+    "sports-tech",
+    "security-and-reliability"
+  ],
+  "defaultStatus": "draft",
+  "defaultLanguage": "ru",
+  "publicationPolicy": "human-approved-pr",
+  "minimumSourceCount": 1,
+  "sensitiveClaimSourceCount": 2
+}

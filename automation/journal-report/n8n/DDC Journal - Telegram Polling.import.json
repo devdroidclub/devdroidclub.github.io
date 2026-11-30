@@ -1,0 +1,1152 @@
+{
+  "name": "DDC Journal - Telegram Polling",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -144,
+        -160
+      ],
+      "id": "361c1380-9aa0-44a7-825f-e31e5f3b8f4a",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "const staticData = $getWorkflowStaticData('global');\n\nreturn [\n  {\n    json: {\n      offset: staticData.lastUpdateId ? staticData.lastUpdateId + 1 : 0,\n    },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        48,
+        -160
+      ],
+      "id": "ee7e4ba2-ae17-481a-b284-4003c58f03f2",
+      "name": "Prepare offset"
+    },
+    {
+      "parameters": {
+        "jsCode": "const staticData = $getWorkflowStaticData('global');\n\nconst updates = $json.result || [];\nconst output = [];\n\nfor (const update of updates) {\n  if (!staticData.lastUpdateId || update.update_id > staticData.lastUpdateId) {\n    staticData.lastUpdateId = update.update_id;\n  }\n\n  if (update.message && update.message.text) {\n    output.push({\n      json: {\n        update_id: update.update_id,\n        chat_id: update.message.chat.id,\n        username: update.message.from.username || null,\n        first_name: update.message.from.first_name || null,\n        text: update.message.text,\n        date: update.message.date,\n        created_at: new Date(update.message.date * 1000).toISOString(),\n      },\n    });\n  }\n}\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        368,
+        144
+      ],
+      "id": "92f7406f-a7b4-4c29-8d5e-732b889c9b98",
+      "name": "Filter new messages"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\n\nconst filePath = '/home/node/.n8n/content-inbox.jsonl';\n\nconst rows = [];\n\nfor (const item of $input.all()) {\n  const text = String(item.json.text || item.json.message_text || '').trim();\n\n  // Команды не сохраняем в контент-очередь\n  if (text.startsWith('/')) {\n    return [];\n  }\n\n  // Пустые сообщения не сохраняем\n  if (!text) {\n    return [];\n  }\n\n  const row = {\n    created_at: item.json.created_at || new Date().toISOString(),\n    update_id: item.json.update_id,\n    chat_id: item.json.chat_id,\n    username: item.json.username || null,\n    first_name: item.json.first_name || null,\n    message_text: text,\n    content_type: item.json.content_type || 'unknown',\n    category: item.json.category || 'other',\n    angle: item.json.angle || 'general_observation',\n    priority: item.json.priority || 'normal',\n    status: item.json.status || 'new',\n    source: 'telegram',\n  };\n\n  fs.appendFileSync(filePath, JSON.stringify(row) + '\\n', 'utf8');\n\n  rows.push({\n    json: {\n      ...item.json,\n      angle: row.angle,\n      saved: true,\n      saved_to: filePath,\n      saved_row: row,\n    },\n  });\n}\n\nreturn rows;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2624,
+        2144
+      ],
+      "id": "26483deb-4a97-455a-b2da-39837b68831c",
+      "name": "Save to local inbox"
+    },
+    {
+      "parameters": {
+        "jsCode": "const inputItems = $input.all();\n\nif (inputItems.length === 0) {\n  return [];\n}\n\nconst nonCommandItems = inputItems.filter((item) => {\n  const text = String(item.json.text || '').trim();\n  return text && !text.startsWith('/');\n});\n\nif (nonCommandItems.length === 0) {\n  return [];\n}\n\nfunction classifyType(text) {\n  const value = String(text || '').trim();\n\n  if (/^\\/\\w+/.test(value)) return 'command';\n  if (/https?:\\/\\/\\S+/i.test(value)) return 'link';\n  if (value.length < 20) return 'short_note';\n\n  return 'idea';\n}\n\nfunction scoreKeywords(value, keywords) {\n  let score = 0;\n\n  for (const keyword of keywords) {\n    if (value.includes(keyword.toLowerCase())) {\n      score += 1;\n    }\n  }\n\n  return score;\n}\n\nfunction classifyCategory(text) {\n  const value = String(text || '').toLowerCase();\n\n  const categories = [\n    {\n      category: 'ai',\n      keywords: [\n        'ai',\n        'ии',\n        'искусственный интеллект',\n        'нейросеть',\n        'нейронка',\n        'openai',\n        'chatgpt',\n        'gpt',\n        'claude',\n        'gemini',\n        'llm',\n        'agent',\n        'агент',\n        'автоматизация',\n        'технологии',\n        'tech',\n        'future',\n        'будущее',\n      ],\n    },\n    {\n      category: 'auto',\n      keywords: [\n        'авто',\n        'автомобиль',\n        'машина',\n        'тачка',\n        'car',\n        'cars',\n        'porsche',\n        'ferrari',\n        'bmw',\n        'mercedes',\n        'audi',\n        'lexus',\n        'toyota',\n        'mitsubishi',\n        'pajero',\n        'range rover',\n        'rolls-royce',\n        'bentley',\n        'двигатель',\n        'диски',\n        'гараж',\n        'v6',\n        'v8',\n        'suv',\n        '911',\n      ],\n    },\n    {\n      category: 'style',\n      keywords: [\n        'old money',\n        'стиль',\n        'style',\n        'luxury',\n        'люкс',\n        'премиум',\n        'premium',\n        'часы',\n        'костюм',\n        'мода',\n        'бренд',\n        'эстетика',\n        'aesthetic',\n        'деньги',\n        'капитал',\n        'богатство',\n        'quiet luxury',\n        'taste',\n        'вкус',\n      ],\n    },\n    {\n      category: 'art',\n      keywords: [\n        'арт',\n        'искусство',\n        'картина',\n        'галерея',\n        'музей',\n        'дизайн',\n        'архитектура',\n        'визуал',\n        'фото',\n        'cinema',\n        'кино',\n        'poster',\n        'постер',\n        'обложка',\n        'visual',\n      ],\n    },\n    {\n      category: 'humor',\n      keywords: [\n        'мем',\n        'юмор',\n        'смешно',\n        'ирония',\n        'угар',\n        'лол',\n        'прикол',\n        'кринж',\n        'cringe',\n        'meme',\n        'funny',\n      ],\n    },\n    {\n      category: 'people_aesthetic',\n      keywords: [\n        'девушка',\n        'девушки',\n        'женщина',\n        'модель',\n        'муза',\n        'people',\n        'fashion girl',\n        'girl',\n        'portrait',\n        'портрет',\n        'fashion',\n      ],\n    },\n  ];\n\n  let bestCategory = 'other';\n  let bestScore = 0;\n\n  for (const item of categories) {\n    const score = scoreKeywords(value, item.keywords);\n\n    if (score > bestScore) {\n      bestScore = score;\n      bestCategory = item.category;\n    }\n  }\n\n  // Приоритетные уточнения для смешанных тем\n  const hasAuto = scoreKeywords(value, [\n    'porsche',\n    'ferrari',\n    'bmw',\n    'mercedes',\n    'авто',\n    'машина',\n    'тачка',\n    'car',\n    '911',\n  ]) > 0;\n\n  const hasStyle = scoreKeywords(value, [\n    'old money',\n    'luxury',\n    'люкс',\n    'премиум',\n    'стиль',\n    'эстетика',\n    'quiet luxury',\n  ]) > 0;\n\n  const hasAi = scoreKeywords(value, [\n    'ai',\n    'ии',\n    'искусственный интеллект',\n    'нейросеть',\n    'gpt',\n    'chatgpt',\n    'openai',\n    'llm',\n  ]) > 0;\n\n  // Если авто + old money/luxury, основная рубрика пусть будет auto,\n  // а смысловой угол ниже уточнит стиль.\n  if (hasAuto && hasStyle) {\n    return 'auto';\n  }\n\n  // Если luxury tech без авто — лучше style.\n  if (hasStyle && hasAi && !hasAuto) {\n    return 'style';\n  }\n\n  return bestCategory;\n}\n\nfunction classifyAngle(text, category) {\n  const value = String(text || '').toLowerCase();\n\n  const hasAuto = scoreKeywords(value, [\n    'porsche',\n    'ferrari',\n    'bmw',\n    'mercedes',\n    'авто',\n    'автомобиль',\n    'машина',\n    'тачка',\n    'car',\n    '911',\n  ]) > 0;\n\n  const hasAi = scoreKeywords(value, [\n    'ai',\n    'ии',\n    'искусственный интеллект',\n    'нейросеть',\n    'openai',\n    'chatgpt',\n    'gpt',\n    'llm',\n    'агент',\n    'автоматизация',\n  ]) > 0;\n\n  const hasOldMoney = scoreKeywords(value, [\n    'old money',\n    'quiet luxury',\n    'тихая роскошь',\n    'статус',\n    'наследие',\n    'классика',\n  ]) > 0;\n\n  const hasLuxury = scoreKeywords(value, [\n    'luxury',\n    'люкс',\n    'премиум',\n    'premium',\n    'богатство',\n    'капитал',\n    'дорогой',\n    'дорого',\n  ]) > 0;\n\n  const hasDesign = scoreKeywords(value, [\n    'дизайн',\n    'визуал',\n    'эстетика',\n    'aesthetic',\n    'архитектура',\n    'арт',\n    'искусство',\n    'стиль',\n    'обложка',\n    'фото',\n  ]) > 0;\n\n  const hasHumor = scoreKeywords(value, [\n    'мем',\n    'юмор',\n    'ирония',\n    'прикол',\n    'кринж',\n    'смешно',\n  ]) > 0;\n\n  const hasProduct = scoreKeywords(value, [\n    'продукт',\n    'product',\n    'продакт',\n    'стартап',\n    'startup',\n    'работа',\n    'офис',\n    'бизнес',\n    'менеджер',\n  ]) > 0;\n\n  if (hasAuto && hasOldMoney) return 'old_money_auto';\n  if (hasAuto && hasAi && hasLuxury) return 'luxury_tech_auto';\n  if (hasAuto && hasAi) return 'ai_auto_shift';\n  if (hasAuto && hasDesign) return 'automotive_design';\n  if (hasAuto) return 'automotive_culture';\n\n  if (hasAi && hasLuxury) return 'luxury_tech';\n  if (hasAi && hasDesign) return 'ai_design_shift';\n  if (hasAi) return 'ai_shift';\n\n  if (hasOldMoney || hasLuxury) return 'quiet_luxury';\n  if (hasDesign) return 'design_aesthetic';\n  if (hasHumor && hasProduct) return 'humor_productivity';\n  if (hasHumor) return 'humor_observation';\n\n  if (category === 'art') return 'design_aesthetic';\n  if (category === 'style') return 'quiet_luxury';\n  if (category === 'auto') return 'automotive_culture';\n  if (category === 'ai') return 'ai_shift';\n\n  return 'general_observation';\n}\n\nfunction detectPriority(text, type, category, angle) {\n  const value = String(text || '').toLowerCase();\n\n  if (\n    value.includes('срочно') ||\n    value.includes('важно') ||\n    value.includes('🔥') ||\n    value.includes('must') ||\n    value.includes('urgent')\n  ) {\n    return 'high';\n  }\n\n  if (type === 'link' && ['ai', 'auto', 'style'].includes(category)) {\n    return 'high';\n  }\n\n  if (['luxury_tech', 'old_money_auto', 'luxury_tech_auto', 'ai_auto_shift'].includes(angle)) {\n    return 'high';\n  }\n\n  return 'normal';\n}\n\nfunction normalizeText(text) {\n  return String(text || '')\n    .replace(/\\s+/g, ' ')\n    .trim();\n}\n\nconst output = [];\n\nfor (const item of nonCommandItems) {\n  const text = normalizeText(item.json.text || '');\n\n  const contentType = classifyType(text);\n  const category = classifyCategory(text);\n  const angle = classifyAngle(text, category);\n  const priority = detectPriority(text, contentType, category, angle);\n\n  output.push({\n    json: {\n      ...item.json,\n      text,\n      content_type: contentType,\n      category,\n      angle,\n      priority,\n      status: 'new',\n    },\n  });\n}\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2368,
+        2144
+      ],
+      "id": "16762cf6-ef69-42da-b7a2-33839570e1eb",
+      "name": "Classify content"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\n\nconst filePath = '/home/node/.n8n/content-inbox.jsonl';\n\nlet responseText = '';\n\nif (!fs.existsSync(filePath)) {\n  responseText = 'Очередь пока пустая.';\n} else {\n  const lines = fs\n    .readFileSync(filePath, 'utf8')\n    .split('\\n')\n    .filter(Boolean);\n\n  if (lines.length === 0) {\n    responseText = 'Очередь пока пустая.';\n  } else {\n    const lastItems = lines\n      .slice(-5)\n      .map((line) => {\n        try {\n          return JSON.parse(line);\n        } catch (error) {\n          return null;\n        }\n      })\n      .filter(Boolean)\n      .reverse();\n\n    responseText = 'Последние идеи в очереди:\\n\\n' + lastItems\n      .map((item, index) => {\n        const category = item.category || 'other';\n        const type = item.content_type || 'unknown';\n        const priority = item.priority || 'normal';\n        const text = item.message_text || '';\n\n        return `${index + 1}. [${category} / ${type} / ${priority}]\\n${text}`;\n      })\n      .join('\\n\\n');\n  }\n}\n\nreturn [\n  {\n    json: {\n      ...$json,\n      response_text: responseText,\n    },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1392,
+        0
+      ],
+      "id": "045a7bce-2301-49c4-8bd1-ddecec80d6ab",
+      "name": "Read inbox"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.response_text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2096,
+        0
+      ],
+      "id": "48656485-fdb3-4c9e-96b5-ff3dd1e05414",
+      "name": "Send inbox message",
+      "webhookId": "d64e2ed5-3820-434c-bf2f-886853b6b69c",
+      "credentials": {
+        "telegramApi": {
+          "id": "kpqtneU8QJaU8Ibb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "=Agent Mulder записал в очередь.\n\nТип: {{ $json.content_type }}\nРубрика: {{ $json.category }}\nУгол: {{ $json.angle }}\nПриоритет: {{ $json.priority }}\n\nТекст: {{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2896,
+        2144
+      ],
+      "id": "c73d9274-a13c-4927-a8c0-85425d32d1d1",
+      "name": "Send confirmation",
+      "webhookId": "db36fd8a-1a82-4b20-a6ac-5648bd1bcd3b",
+      "credentials": {
+        "telegramApi": {
+          "id": "kpqtneU8QJaU8Ibb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "bf754260-ff89-47a4-b699-1ab7385f7f33",
+              "leftValue": "={{ $json.text }}",
+              "rightValue": "/stats",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        784,
+        288
+      ],
+      "id": "c3e9fda3-55ee-4388-a50c-804a8c60e6c8",
+      "name": "Is /stats command"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\n\nconst filePath = '/home/node/.n8n/content-inbox.jsonl';\n\nif (!fs.existsSync(filePath)) {\n  return [\n    {\n      json: {\n        ...$json,\n        response_text: 'Очередь пока пустая. Статистики нет.',\n      },\n    },\n  ];\n}\n\nconst lines = fs\n  .readFileSync(filePath, 'utf8')\n  .split('\\n')\n  .filter(Boolean);\n\nconst items = lines\n  .map((line) => {\n    try {\n      return JSON.parse(line);\n    } catch (error) {\n      return null;\n    }\n  })\n  .filter(Boolean);\n\nif (items.length === 0) {\n  return [\n    {\n      json: {\n        ...$json,\n        response_text: 'Очередь пока пустая. Статистики нет.',\n      },\n    },\n  ];\n}\n\nconst byCategory = {};\nconst byType = {};\nconst byPriority = {};\n\nfor (const item of items) {\n  const category = item.category || 'other';\n  const type = item.content_type || 'unknown';\n  const priority = item.priority || 'normal';\n\n  byCategory[category] = (byCategory[category] || 0) + 1;\n  byType[type] = (byType[type] || 0) + 1;\n  byPriority[priority] = (byPriority[priority] || 0) + 1;\n}\n\nfunction formatObject(title, obj) {\n  const rows = Object.entries(obj)\n    .sort((a, b) => b[1] - a[1])\n    .map(([key, value]) => `- ${key}: ${value}`)\n    .join('\\n');\n\n  return `${title}\\n${rows || '- нет данных'}`;\n}\n\nconst responseText = [\n  `Статистика контент-очереди`,\n  ``,\n  `Всего записей: ${items.length}`,\n  ``,\n  formatObject('По рубрикам:', byCategory),\n  ``,\n  formatObject('По типам:', byType),\n  ``,\n  formatObject('По приоритету:', byPriority),\n].join('\\n');\n\nreturn [\n  {\n    json: {\n      ...$json,\n      response_text: responseText,\n    },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1584,
+        224
+      ],
+      "id": "d1a1e10e-d156-4133-8a5f-0cdc6aae7ba3",
+      "name": "Read stats"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.response_text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2096,
+        240
+      ],
+      "id": "5556ab42-0592-40a3-b980-fa39fd6d0648",
+      "name": "Send stats message",
+      "webhookId": "8be2137b-d781-4890-ba0c-70b5dacdebc7",
+      "credentials": {
+        "telegramApi": {
+          "id": "kpqtneU8QJaU8Ibb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://api.telegram.org/bot__USE_TELEGRAM_CREDENTIAL__/getUpdates",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $json.offset }}"
+            },
+            {
+              "name": "limit",
+              "value": "10"
+            },
+            {
+              "name": "timeout",
+              "value": "5"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        -16
+      ],
+      "id": "e5a71b00-5a86-45a9-b209-62b3bee87872",
+      "name": "Telegram getUpdates"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "69830917-cbef-44e9-9cdf-40986d7e64bd",
+              "leftValue": "={{ $json.text.trim() }}",
+              "rightValue": "/inbox",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        560,
+        160
+      ],
+      "id": "8b8fa08c-0695-4629-8dbc-5a31c759dee3",
+      "name": " Is /inbox command"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "16b048d0-4c64-463d-8e60-081c156bf8e1",
+              "leftValue": "={{ $json.text }}",
+              "rightValue": "/help",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        928,
+        560
+      ],
+      "id": "a4e7df54-a00f-4c18-8148-f3de4d9d4cca",
+      "name": "Is /help command"
+    },
+    {
+      "parameters": {
+        "jsCode": "const helpText = [\n  'Agent Mulder v1.5 — локальный Telegram content-agent + News Radar.',\n  '',\n  'Что я умею:',\n  '— принимать идеи, ссылки и заметки',\n  '— классифицировать их по рубрике, углу и приоритету',\n  '— сохранять всё в локальную очередь',\n  '— делать редакторские черновики',\n  '— делать чистовые посты для канала DDC Journal',\n  '— собирать инфоповоды из News Radar',\n  '— делать чистовые посты по новостям из /radar',\n  '— экспортировать, архивировать, удалять и восстанавливать идеи',\n  '',\n  'Основные команды:',\n  '',\n  '/help — показать эту справку',\n  '/inbox — показать последние 5 идей',\n  '/stats — статистика контент-очереди',\n  '/export — выгрузить текущий inbox в CSV',\n  '/archive — перенести весь inbox в архив и очистить очередь',\n  '',\n  'Редакторские черновики:',\n  '/draft — черновик по последней идее',\n  '/draft 1 — черновик по идее №1 из /inbox',\n  '/draft 1 short — короткий черновик',\n  '/draft 1 long — развернутый черновик',\n  '/draft 1 irony — ироничный черновик',\n  '/draft 1 premium — premium / old money / luxury tech черновик',\n  '',\n  'Чистовые посты по идеям:',\n  '/post — чистовой пост по последней идее',\n  '/post 1 — чистовой пост по идее №1 из /inbox',\n  '/post 1 short — короткий пост',\n  '/post 1 long — развернутый пост',\n  '/post 1 irony — ироничный пост',\n  '/post 1 premium — premium-пост для канала',\n  '',\n  'News Radar:',\n  '/radar — показать последние инфоповоды из News Radar',\n  '/draft 1 — чистовой пост по новости №1 из /radar',\n  '/draft 1 short — короткий пост по новости',\n  '/draft 1 long — развернутый пост по новости',\n  '/draft 1 irony — ироничный пост по новости',\n  '/draft 1 premium — premium-пост по новости',\n  '',\n  'Управление очередью:',\n  '/delete 1 — удалить идею №1 из inbox и сохранить её в deleted-лог',\n  '/restore 1 — восстановить последнюю удалённую идею обратно в inbox',\n  '',\n  'Рубрики:',\n  '- ai — ИИ, агенты, автоматизация, технологии',\n  '- auto — автомобили, гаражная культура, спорткары, SUV',\n  '- style — old money, luxury, quiet luxury, эстетика',\n  '- art — искусство, дизайн, архитектура, визуальная культура',\n  '- humor — мемы, ирония, кринж',\n  '- people_aesthetic — fashion / people / muse vibe',\n  '- other — всё остальное',\n  '',\n  'Смысловые углы:',\n  '- old_money_auto',\n  '- luxury_tech_auto',\n  '- ai_auto_shift',\n  '- automotive_design',\n  '- automotive_culture',\n  '- luxury_tech',\n  '- quiet_luxury',\n  '- ai_shift',\n  '- ai_design_shift',\n  '- design_aesthetic',\n  '- humor_productivity',\n  '- general_observation',\n  '',\n  'Рабочий процесс с идеями:',\n  '1. Отправь мне идею или ссылку.',\n  '2. Я сохраню её в очередь и определю рубрику / угол / приоритет.',\n  '3. Посмотри очередь через /inbox.',\n  '4. Сделай редакторский вариант через /draft 1 premium.',\n  '5. Сделай чистовой пост через /post 1 premium.',\n  '6. Скопируй лучший вариант в канал DDC Journal.',\n  '7. Ненужное удаляй через /delete 1, случайное восстанавливай через /restore 1.',\n  '',\n  'Рабочий процесс с новостями:',\n  '1. Запусти workflow Agent Mulder — News Radar.',\n  '2. Посмотри найденные инфоповоды через /radar.',\n  '3. Выбери номер новости.',\n  '4. Сделай чистовой пост через /draft 1 premium.',\n  '5. Скопируй лучший вариант в канал DDC Journal.',\n  '',\n  'Локальные файлы:',\n  'content-inbox.jsonl — текущая очередь идей',\n  'content-drafts.jsonl — история редакторских черновиков',\n  'content-posts.jsonl — история чистовых постов по идеям',\n  'content-news-posts.jsonl — история чистовых постов по новостям',\n  'content-radar.jsonl — сохранённые инфоповоды News Radar',\n  'content-radar-seen.jsonl — seen-лог для дедупликации radar-новостей',\n  'content-deleted.jsonl — удалённые идеи',\n  'content-archive.jsonl — архив',\n  'content-export.csv — CSV-экспорт',\n  '',\n  'Важно:',\n  '— /draft должен проверяться раньше /post в workflow',\n  '— /post берёт идеи из content-inbox.jsonl',\n  '— /draft берёт новости из content-radar.jsonl',\n  '— /radar показывает последние сохранённые инфоповоды',\n].join('\\n');\n\nreturn [\n  {\n    json: {\n      ...$json,\n      response_text: helpText,\n    },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        592
+      ],
+      "id": "a4bd9ae6-eceb-4a11-9f5b-bcb995d68c5d",
+      "name": "Prepare help"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.response_text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2368,
+        608
+      ],
+      "id": "80839c26-ad96-48a3-aadc-804e363c8871",
+      "name": "Send help message",
+      "webhookId": "d74d8782-44e5-403e-972a-567572278e8b",
+      "credentials": {
+        "telegramApi": {
+          "id": "kpqtneU8QJaU8Ibb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "51c42561-9c49-47a1-ba75-bf95e55c3f5c",
+              "leftValue": "={{ $json.text.trim() }}",
+              "rightValue": "/draft",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        976,
+        832
+      ],
+      "id": "ecc83e42-d0fc-4774-aeee-a74752f52318",
+      "name": "Is /draft command"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst radarPath = '/home/node/.n8n/content-radar.jsonl';\nconst command = String($json.text || '').trim();\nconst match = command.match(/^\\/draft\\s+(\\d+)/i);\nconst number = match ? Number(match[1]) : 1;\n\nif (!fs.existsSync(radarPath)) {\n  return [{ json: { ...$json, response_text: 'DDC Journal пока не содержит тем. Сначала запусти радар.' } }];\n}\n\nconst records = fs.readFileSync(radarPath, 'utf8')\n  .split('\\n')\n  .filter(Boolean)\n  .map((line) => { try { return JSON.parse(line); } catch { return null; } })\n  .filter(Boolean)\n  .filter((item) => item.journal_status === 'draft' || item.journal_status === 'backlog');\n\nconst candidates = records.slice(-3).reverse();\nconst item = candidates[number - 1];\n\nif (!item) {\n  return [{ json: { ...$json, response_text: 'Тема с таким номером не найдена. Сначала выполни /topics.' } }];\n}\n\nconst responseText = [\n  'DDC JOURNAL / DRAFT',\n  '',\n  item.title,\n  '',\n  'Статус: draft',\n  `Оценка: ${item.journal_score || 0}/15`,\n  `Редакционный угол: ${item.journal_angle || 'digital product'}`,\n  '',\n  'Материал нужно подготовить по структуре:',\n  '1. Что произошло',\n  '2. Почему это важно бизнесу или продуктовой команде',\n  '3. Практический вывод',\n  '4. Ограничение или риск',\n  '',\n  `Источник: ${item.source || 'Unknown source'}`,\n  item.url,\n  '',\n  'Автоматическая публикация отключена. Это только черновик для проверки.'\n].join('\\n');\n\nreturn [{\n  json: {\n    ...$json,\n    chat_id: $json.chat_id || 320210790,\n    response_text: responseText,\n    journal_status: 'draft',\n    journal_candidate: item,\n  },\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1824,
+        832
+      ],
+      "id": "a91a07a8-b895-4d6f-9dac-89b0f541f39b",
+      "name": "Prepare draft"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.response_text }}",
+        "additionalFields": {
+          "reply_markup": "{\"keyboard\":[[{\"text\":\"/topics\"},{\"text\":\"/status\"}],[{\"text\":\"/draft 1\"},{\"text\":\"/draft 2\"},{\"text\":\"/draft 3\"}]],\"resize_keyboard\":true,\"one_time_keyboard\":false,\"is_persistent\":true}"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2384,
+        768
+      ],
+      "id": "88a9936f-0681-4955-8919-26edc64e4ae4",
+      "name": "Send draft message",
+      "webhookId": "b3bcfa09-5b7f-4ed7-b4ef-c850751f2fd4",
+      "credentials": {
+        "telegramApi": {
+          "id": "kpqtneU8QJaU8Ibb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "fb8c6484-d46a-4c21-93c5-cf275413f643",
+              "leftValue": "={{ $json.text }}",
+              "rightValue": "/archive",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1504,
+        1712
+      ],
+      "id": "708867d8-c243-4fdc-bd08-fb3c92c101b6",
+      "name": "/archive command"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\n\nconst inboxPath = '/home/node/.n8n/content-inbox.jsonl';\nconst archivePath = '/home/node/.n8n/content-archive.jsonl';\n\nfunction nowIso() {\n  return new Date().toISOString();\n}\n\nif (!fs.existsSync(inboxPath)) {\n  return [\n    {\n      json: {\n        ...$json,\n        archived_count: 0,\n        response_text: 'Очередь уже пустая. Архивировать нечего.',\n      },\n    },\n  ];\n}\n\nconst raw = fs.readFileSync(inboxPath, 'utf8');\nconst lines = raw.split('\\n').filter(Boolean);\n\nif (lines.length === 0) {\n  return [\n    {\n      json: {\n        ...$json,\n        archived_count: 0,\n        response_text: 'Очередь уже пустая. Архивировать нечего.',\n      },\n    },\n  ];\n}\n\nconst archivedAt = nowIso();\n\nconst archiveLines = lines.map((line) => {\n  try {\n    const item = JSON.parse(line);\n    return JSON.stringify({\n      ...item,\n      archived_at: archivedAt,\n      archived_by: 'telegram_command',\n    });\n  } catch (error) {\n    return JSON.stringify({\n      archived_at: archivedAt,\n      archived_by: 'telegram_command',\n      parse_error: true,\n      raw_line: line,\n    });\n  }\n});\n\nfs.appendFileSync(archivePath, archiveLines.join('\\n') + '\\n', 'utf8');\nfs.writeFileSync(inboxPath, '', 'utf8');\n\nreturn [\n  {\n    json: {\n      ...$json,\n      archived_count: lines.length,\n      response_text: `Архивировал очередь.\\n\\nПеренесено записей: ${lines.length}\\nФайл архива: content-archive.jsonl\\nТекущий inbox очищен.`,\n    },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2096,
+        1552
+      ],
+      "id": "30462568-4e72-4ee1-8abe-199acdf51a78",
+      "name": "Archive inbox"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.response_text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2864,
+        1408
+      ],
+      "id": "7d6c7e48-33f0-4b97-b7f8-2f2ec5e42cd1",
+      "name": "Send a text message",
+      "webhookId": "9d8049a0-86f5-4fa8-b1c9-5231c25411c1",
+      "credentials": {
+        "telegramApi": {
+          "id": "kpqtneU8QJaU8Ibb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "4ad50db1-7ddb-481c-918b-6294d8f5c925",
+              "leftValue": "={{ $json.text }}",
+              "rightValue": "/export",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1712,
+        1856
+      ],
+      "id": "f9b66e38-a218-44ff-bcd9-cef24d190f2a",
+      "name": "Is /export command"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\n\nconst inboxPath = '/home/node/.n8n/content-inbox.jsonl';\nconst exportPath = '/home/node/.n8n/content-export.csv';\n\nfunction csvEscape(value) {\n  if (value === null || value === undefined) return '';\n  const str = String(value);\n  return `\"${str.replace(/\"/g, '\"\"')}\"`;\n}\n\nif (!fs.existsSync(inboxPath)) {\n  return [\n    {\n      json: {\n        ...$json,\n        response_text: 'Inbox пустой. Экспортировать нечего.',\n      },\n    },\n  ];\n}\n\nconst lines = fs\n  .readFileSync(inboxPath, 'utf8')\n  .split('\\n')\n  .filter(Boolean);\n\nconst items = lines\n  .map((line) => {\n    try {\n      return JSON.parse(line);\n    } catch (error) {\n      return null;\n    }\n  })\n  .filter(Boolean);\n\nif (items.length === 0) {\n  return [\n    {\n      json: {\n        ...$json,\n        response_text: 'Inbox пустой. Экспортировать нечего.',\n      },\n    },\n  ];\n}\n\nconst headers = [\n  'created_at',\n  'update_id',\n  'chat_id',\n  'username',\n  'first_name',\n  'message_text',\n  'content_type',\n  'category',\n  'priority',\n  'status',\n  'source',\n];\n\nconst csv = [\n  headers.join(','),\n  ...items.map((item) =>\n    headers.map((header) => csvEscape(item[header])).join(',')\n  ),\n].join('\\n');\n\nfs.writeFileSync(exportPath, csv + '\\n', 'utf8');\n\nreturn [\n  {\n    json: {\n      ...$json,\n      exported_count: items.length,\n      export_path: exportPath,\n      response_text: [\n        'Экспорт готов.',\n        '',\n        `Записей: ${items.length}`,\n        'Файл внутри Docker:',\n        exportPath,\n        '',\n        'Файл на Mac:',\n        '~/agent-mulder/n8n/n8n_data/content-export.csv',\n      ].join('\\n'),\n    },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2576,
+        1600
+      ],
+      "id": "9538f48b-f189-4eab-93d9-1e840dc93736",
+      "name": "Export inbox"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.response_text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2880,
+        1600
+      ],
+      "id": "d0ca8bde-b62e-4d3e-900f-96af1afede55",
+      "name": "Send export message",
+      "webhookId": "1a72faa5-a72f-42f4-aa1b-858b4b13be5b",
+      "credentials": {
+        "telegramApi": {
+          "id": "kpqtneU8QJaU8Ibb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9dc1ab9a-8718-4f8d-8a22-44abfa76ef68",
+              "leftValue": "={{ $json.text.trim() }}",
+              "rightValue": "/delete",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1920,
+        1952
+      ],
+      "id": "f9f4c7fb-43cf-4eef-b020-3cf44a019dc2",
+      "name": "Is /delete command"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\n\nconst filePath = '/home/node/.n8n/content-inbox.jsonl';\n\nconst commandText = String($json.text || '').trim();\nconst parts = commandText.split(/\\s+/);\nconst requestedNumber = parts[1] ? Number(parts[1]) : null;\n\nif (!requestedNumber || !Number.isInteger(requestedNumber) || requestedNumber <= 0) {\n  return [\n    {\n      json: {\n        ...$json,\n        response_text: 'Укажи номер идеи: /delete 1',\n      },\n    },\n  ];\n}\n\nif (!fs.existsSync(filePath)) {\n  return [\n    {\n      json: {\n        ...$json,\n        response_text: 'Очередь пустая. Удалять нечего.',\n      },\n    },\n  ];\n}\n\nconst lines = fs\n  .readFileSync(filePath, 'utf8')\n  .split('\\n')\n  .filter(Boolean);\n\nconst items = lines\n  .map((line) => {\n    try {\n      return JSON.parse(line);\n    } catch (error) {\n      return null;\n    }\n  })\n  .filter(Boolean);\n\nif (items.length === 0) {\n  return [\n    {\n      json: {\n        ...$json,\n        response_text: 'Очередь пустая. Удалять нечего.',\n      },\n    },\n  ];\n}\n\n// /inbox показывает последние идеи в обратном порядке: 1 = самая свежая\nconst reversedIndex = requestedNumber - 1;\nconst originalIndex = items.length - 1 - reversedIndex;\n\nif (originalIndex < 0 || originalIndex >= items.length) {\n  return [\n    {\n      json: {\n        ...$json,\n        response_text: `Идея #${requestedNumber} не найдена. Используй /inbox, чтобы посмотреть доступные номера.`,\n      },\n    },\n  ];\n}\n\nconst deletedItem = items[originalIndex];\nconst deletedPath = '/home/node/.n8n/content-deleted.jsonl';\n\nfs.appendFileSync(\n  deletedPath,\n  JSON.stringify({\n    ...deletedItem,\n    deleted_at: new Date().toISOString(),\n    deleted_by: 'telegram_command',\n    delete_command: commandText,\n  }) + '\\n',\n  'utf8'\n);\nitems.splice(originalIndex, 1);\n\nconst newContent = items.map((item) => JSON.stringify(item)).join('\\n');\nfs.writeFileSync(filePath, newContent ? newContent + '\\n' : '', 'utf8');\n\nreturn [\n  {\n    json: {\n      ...$json,\n      deleted_item: deletedItem,\n      response_text: [\n        `Удалил идею #${requestedNumber} из очереди.`,\n        '',\n        `Текст: ${deletedItem.message_text || ''}`,\n      ].join('\\n'),\n    },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2592,
+        1776
+      ],
+      "id": "eebdac0e-fcc2-4fb9-b7c7-e9a22c36c795",
+      "name": "Delete inbox item"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.response_text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2880,
+        1776
+      ],
+      "id": "2f003e1b-6743-496b-bd38-83a82ab21eda",
+      "name": "Send delete message",
+      "webhookId": "f0178b37-760c-44da-a9ac-1b1f261bd443",
+      "credentials": {
+        "telegramApi": {
+          "id": "kpqtneU8QJaU8Ibb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "57c63841-a1d5-46fa-8fde-d1b3fed4b755",
+              "leftValue": "={{ $json.text.trim() }}",
+              "rightValue": "/restore",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2144,
+        2080
+      ],
+      "id": "276f6f00-4e39-45bf-b2cf-6169b05858d1",
+      "name": " Is /restore command"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\n\nconst inboxPath = '/home/node/.n8n/content-inbox.jsonl';\nconst deletedPath = '/home/node/.n8n/content-deleted.jsonl';\n\nconst commandText = String($json.text || '').trim();\nconst parts = commandText.split(/\\s+/);\nconst requestedNumber = parts[1] ? Number(parts[1]) : null;\n\nif (!requestedNumber || !Number.isInteger(requestedNumber) || requestedNumber <= 0) {\n  return [\n    {\n      json: {\n        ...$json,\n        response_text: 'Укажи номер удалённой идеи: /restore 1',\n      },\n    },\n  ];\n}\n\nif (!fs.existsSync(deletedPath)) {\n  return [\n    {\n      json: {\n        ...$json,\n        response_text: 'Файл удалённых идей пустой. Восстанавливать нечего.',\n      },\n    },\n  ];\n}\n\nconst lines = fs\n  .readFileSync(deletedPath, 'utf8')\n  .split('\\n')\n  .filter(Boolean);\n\nconst deletedItems = lines\n  .map((line) => {\n    try {\n      return JSON.parse(line);\n    } catch (error) {\n      return null;\n    }\n  })\n  .filter(Boolean);\n\nif (deletedItems.length === 0) {\n  return [\n    {\n      json: {\n        ...$json,\n        response_text: 'Список удалённых идей пустой. Восстанавливать нечего.',\n      },\n    },\n  ];\n}\n\n// 1 = самая последняя удалённая запись\nconst reversedIndex = requestedNumber - 1;\nconst originalIndex = deletedItems.length - 1 - reversedIndex;\n\nif (originalIndex < 0 || originalIndex >= deletedItems.length) {\n  return [\n    {\n      json: {\n        ...$json,\n        response_text: `Удалённая идея #${requestedNumber} не найдена.`,\n      },\n    },\n  ];\n}\n\nconst restoredItem = deletedItems[originalIndex];\n\n// Убираем служебные поля удаления\nconst {\n  deleted_at,\n  deleted_by,\n  delete_command,\n  ...cleanItem\n} = restoredItem;\n\nconst restoredRow = {\n  ...cleanItem,\n  restored_at: new Date().toISOString(),\n  restored_by: 'telegram_command',\n  restore_command: commandText,\n  status: 'new',\n};\n\nfs.appendFileSync(inboxPath, JSON.stringify(restoredRow) + '\\n', 'utf8');\n\n// Удаляем восстановленную запись из deleted-файла, чтобы не восстанавливать её повторно\ndeletedItems.splice(originalIndex, 1);\n\nconst newDeletedContent = deletedItems.map((item) => JSON.stringify(item)).join('\\n');\nfs.writeFileSync(deletedPath, newDeletedContent ? newDeletedContent + '\\n' : '', 'utf8');\n\nreturn [\n  {\n    json: {\n      ...$json,\n      restored_item: restoredRow,\n      response_text: [\n        `Восстановил идею #${requestedNumber} в очередь.`,\n        '',\n        `Текст: ${restoredRow.message_text || ''}`,\n      ].join('\\n'),\n    },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2608,
+        1968
+      ],
+      "id": "4ac369a3-1062-4453-b58f-fe7bef9012a2",
+      "name": "Restore deleted item"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.response_text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2896,
+        1968
+      ],
+      "id": "762b438f-7401-479c-8137-e084905b13b9",
+      "name": "Send restore message",
+      "webhookId": "fc73f0c3-7140-42c6-b037-a4f5efe4912f",
+      "credentials": {
+        "telegramApi": {
+          "id": "kpqtneU8QJaU8Ibb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "788ff588-5dcc-4d6b-a811-7478f4d20265",
+              "leftValue": "={{ $json.text.trim() }}",
+              "rightValue": "/radar",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1520,
+        1520
+      ],
+      "id": "b14bcae4-573e-4713-bc6a-0b34e8d0a4be",
+      "name": "Is /radar command"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst path = '/home/node/.n8n/content-radar.jsonl';\nif (!fs.existsSync(path)) return [{ json: { ...$json, response_text: 'DDC Journal Radar пока пуст.' } }];\nconst rows = fs.readFileSync(path, 'utf8').split('\\n').filter(Boolean).map(line => { try { return JSON.parse(line); } catch { return null; } }).filter(Boolean).filter(item => item.journal_status !== 'reject').slice(-7).reverse();\nconst text = ['DDC JOURNAL RADAR', '', `Сохранённых тем: ${rows.length}`, '', ...rows.map((item, index) => [`${index + 1}. ${item.title || 'Без заголовка'}`, `Статус: ${item.journal_status || 'backlog'}`, `Оценка: ${item.journal_score || 0}/15`, `Источник: ${item.source || 'Unknown'}`, item.url].join('\\n')), '', 'Кнопки доступны в меню бота.'].join('\\n\\n');\nreturn [{ json: { ...$json, response_text: text } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1952,
+        1392
+      ],
+      "id": "c8bbcb00-1d07-4670-ac34-16eb538aaab5",
+      "name": "Read radar"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.response_text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2864,
+        1248
+      ],
+      "id": "0fe515b7-08ec-4cc1-b56b-90c7373a0df5",
+      "name": "Send radar message",
+      "webhookId": "07faea2e-0324-4c35-89c9-b9b1474d9406",
+      "credentials": {
+        "telegramApi": {
+          "id": "kpqtneU8QJaU8Ibb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:11434/api/chat",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { model: \"qwen3:8b\", stream: false, think: false, format: \"json\", options: { temperature: 0.35 }, messages: [ { role: \"system\", content: \"Ты — редактор DDC Journal. Напиши оригинальный русскоязычный черновик на 900–2200 знаков по теме ниже. Структура: конкретный заголовок; что произошло; почему это важно бизнесу или продуктовой команде; практический вывод; ограничение или риск; источники. Не выдумывай факты и не превращай reportedly/may/appears в подтверждённый факт. Не используй Neural Garage, premium, automotive culture, luxury, taste, future culture, рекламные клише и хэштеги. Верни только JSON: {title, excerpt, body, risk, sources, status}. status всегда draft.\" }, { role: \"user\", content: \"Тема: \" + String($json.journal_candidate.title || \"\") + \"\\n\\nОписание: \" + String($json.journal_candidate.summary || \"\") + \"\\n\\nИсточник: \" + String($json.journal_candidate.source || \"\") + \"\\n\\nURL: \" + String($json.journal_candidate.url || \"\") } ] } }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2050,
+        832
+      ],
+      "id": "ddc-qwen-draft-writer-20260908",
+      "name": "Qwen Journal draft writer"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const result = [];\nfor (const item of $input.all()) {\n  const original = item.json || {};\n  const raw = original.message?.content || original.response || '';\n  let draft;\n  try {\n    const text = String(raw).replace(/^\\s*\\x60\\x60\\x60json\\s*/i, '').replace(/\\s*\\x60\\x60\\x60\\s*$/i, '').trim();\n    draft = JSON.parse(text);\n  } catch (error) {\n    result.push({ json: { ...original, response_text: 'Qwen вернул некорректный JSON. Черновик не сохранён.', draft_error: error.message } });\n    continue;\n  }\n  const sources = Array.isArray(draft.sources) ? draft.sources : [original.journal_candidate?.url].filter(Boolean);\n  const responseText = ['DDC JOURNAL / DRAFT', '', draft.title || original.journal_candidate?.title || 'Без заголовка', '', draft.excerpt || '', '', draft.body || '', '', draft.risk ? 'Ограничение или риск:\\n' + draft.risk : null, '', 'Источники:', ...sources, '', 'Статус: draft', 'Автоматическая публикация отключена.'].filter(Boolean).join('\\n');\n  result.push({ json: { ...original, response_text: responseText, journal_status: 'draft', journal_draft: draft, journal_sources: sources } });\n}\nreturn result;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2260,
+        832
+      ],
+      "id": "ddc-parse-journal-draft-20260908",
+      "name": "Parse Journal draft"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Prepare offset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare offset": {
+      "main": [
+        [
+          {
+            "node": "Telegram getUpdates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter new messages": {
+      "main": [
+        [
+          {
+            "node": " Is /inbox command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to local inbox": {
+      "main": [
+        [
+          {
+            "node": "Send confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify content": {
+      "main": [
+        [
+          {
+            "node": "Save to local inbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read inbox": {
+      "main": [
+        [
+          {
+            "node": "Send inbox message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send inbox message": {
+      "main": [
+        []
+      ]
+    },
+    "Send confirmation": {
+      "main": [
+        []
+      ]
+    },
+    "Is /stats command": {
+      "main": [
+        [
+          {
+            "node": "Read stats",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Is /help command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read stats": {
+      "main": [
+        [
+          {
+            "node": "Send stats message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram getUpdates": {
+      "main": [
+        [
+          {
+            "node": "Filter new messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    " Is /inbox command": {
+      "main": [
+        [
+          {
+            "node": "Read inbox",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Is /stats command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is /help command": {
+      "main": [
+        [
+          {
+            "node": "Prepare help",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Is /draft command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare help": {
+      "main": [
+        [
+          {
+            "node": "Send help message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is /draft command": {
+      "main": [
+        [
+          {
+            "node": "Prepare draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Prepare draft": {
+      "main": [
+        [
+          {
+            "node": "Qwen Journal draft writer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "/archive command": {
+      "main": [
+        [
+          {
+            "node": "Archive inbox",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Is /export command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Archive inbox": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is /export command": {
+      "main": [
+        [
+          {
+            "node": "Export inbox",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Is /delete command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Export inbox": {
+      "main": [
+        [
+          {
+            "node": "Send export message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is /delete command": {
+      "main": [
+        [
+          {
+            "node": "Delete inbox item",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": " Is /restore command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete inbox item": {
+      "main": [
+        [
+          {
+            "node": "Send delete message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    " Is /restore command": {
+      "main": [
+        [
+          {
+            "node": "Restore deleted item",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Classify content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore deleted item": {
+      "main": [
+        [
+          {
+            "node": "Send restore message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is /radar command": {
+      "main": [
+        [
+          {
+            "node": "Read radar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "/archive command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read radar": {
+      "main": [
+        [
+          {
+            "node": "Send radar message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qwen Journal draft writer": {
+      "main": [
+        [
+          {
+            "node": "Parse Journal draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Journal draft": {
+      "main": [
+        [
+          {
+            "node": "Send draft message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e92f3084-000a-466c-8ce5-3ccfe50465ca",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e1eb95729e360c6978373d163d7183a7d4368b07f5c7d20bc081ae483d8541f2"
+  },
+  "id": "Ta0oy3xmWKLH5CiX",
+  "tags": []
+}

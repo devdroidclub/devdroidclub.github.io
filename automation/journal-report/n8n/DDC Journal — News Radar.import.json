@@ -1,0 +1,393 @@
+{
+  "name": "DDC Journal — News Radar",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        112
+      ],
+      "id": "01bb5fa4-d2c8-493a-853d-1c9e6d55af52",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        192,
+        112
+      ],
+      "id": "08a95ddc-2fba-4ee9-80b7-11446b623030",
+      "name": "RSS The Verge AI"
+    },
+    {
+      "parameters": {
+        "url": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        192,
+        -32
+      ],
+      "id": "64fb3d00-a865-49cb-aa3b-337c32d1deb9",
+      "name": "RSS MIT AI"
+    },
+    {
+      "parameters": {
+        "url": "https://www.dezeen.com/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        192,
+        -176
+      ],
+      "id": "252ae2da-0d45-48e4-a541-fd8c7aab499f",
+      "name": "RSS Dezeen"
+    },
+    {
+      "parameters": {
+        "url": "https://feeds.feedburner.com/motorauthority2",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        192,
+        272
+      ],
+      "id": "4fa3c3df-8626-4314-90b6-b5a5f20f240a",
+      "name": "Motor Authority News"
+    },
+    {
+      "parameters": {
+        "url": "https://www.autoexpress.co.uk/feed/all",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        192,
+        448
+      ],
+      "id": "bb5c263d-7f62-4983-a114-2a46cd86c279",
+      "name": "RSS Auto Express"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        448,
+        -48
+      ],
+      "id": "b554637b-7f36-40ce-9340-91b7118da3b8",
+      "name": "Merge"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        576,
+        112
+      ],
+      "id": "31118d1c-a91c-46ab-b670-7f50905f94e3",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        672,
+        288
+      ],
+      "id": "e125cb2a-d2e5-49e1-902f-9c53eca57469",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        768,
+        464
+      ],
+      "id": "57423e1d-b963-4c4b-934f-ad3520e2a07f",
+      "name": "Merge all RSS"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nfunction cleanText(value) {\n  return String(value || '')\n    .replace(/<[^>]*>/g, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim();\n}\n\nfunction detectSource(url, title) {\n  const value = `${url || ''} ${title || ''}`.toLowerCase();\n\n  if (value.includes('mit.edu')) return 'MIT News';\n  if (value.includes('theverge.com')) return 'The Verge';\n  if (value.includes('dezeen.com')) return 'Dezeen';\n  if (value.includes('motor1.com')) return 'Motor1';\n  if (value.includes('motorauthority.com')) return 'Motor Authority';\n\n  return 'Unknown source';\n}\n\nfunction getUrl(json) {\n  return json.link || json.guid || json.url || '';\n}\n\nfunction getTitle(json) {\n  return cleanText(json.title || '');\n}\n\nfunction getSummary(json) {\n  return cleanText(\n    json.contentSnippet ||\n    json.content ||\n    json.description ||\n    json.summary ||\n    ''\n  );\n}\n\nfunction getPublishedAt(json) {\n  const value =\n    json.isoDate ||\n    json.pubDate ||\n    json.published ||\n    json.date ||\n    null;\n\n  if (!value) return null;\n\n  const date = new Date(value);\n\n  if (Number.isNaN(date.getTime())) {\n    return null;\n  }\n\n  return date.toISOString();\n}\n\nconst output = [];\n\nfor (const item of items) {\n  const json = item.json || {};\n\n  const title = getTitle(json);\n  const url = getUrl(json);\n  const summary = getSummary(json);\n  const published_at = getPublishedAt(json);\n\n  if (!title || !url) {\n    continue;\n  }\n\n  const source = detectSource(url, title);\n\n  output.push({\n    json: {\n      created_at: new Date().toISOString(),\n      source,\n      title,\n      url,\n      summary,\n      published_at,\n      status: 'new',\n      raw_source: json,\n    },\n  });\n}\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        912,
+        576
+      ],
+      "id": "61094333-5e1c-4764-acff-7732a86679e2",
+      "name": "Normalize radar items"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst include = ['artificial intelligence','machine learning','generative ai','llm','openai','anthropic','gemini','chatgpt','agent','agents','rag','mcp','automation','workflow','rpa','bot','integration','api','data','analytics','business intelligence','database','dashboard','search','knowledge base','digital product','software','saas','platform','application','developer','engineering','product management','user experience','ux','release','repository'];\nconst exclude = ['promotion:','sponsored','advertisement','shopping guide','supercar','suv','architecture award','furniture','fashion','interior design','school show','footwear','cafe interior'];\nfunction classify(item) { const text = String(item.title || '') + ' ' + String(item.summary || '') + ' ' + String(item.source || ''); const value = text.toLowerCase(); const age = item.published_at ? (Date.now() - new Date(item.published_at).getTime()) / 86400000 : null; const matches = include.filter(word => value.includes(word)).length; const blocked = exclude.find(word => value.includes(word)); if (blocked || matches < 2) return null; if (age !== null && age > 14) return { ...item, journal_status: 'backlog', journal_score: Math.min(9, matches + 3), journal_angle: 'evergreen-analysis', journal_reason: 'Старше 14 дней: только evergreen-разбор.' }; return { ...item, journal_status: matches >= 4 ? 'draft' : 'backlog', journal_score: Math.min(15, matches * 2 + 5), journal_angle: value.includes('agent') || value.includes('automation') ? 'ai-and-automation-in-practice' : value.includes('data') || value.includes('analytics') ? 'data-and-decision-making' : 'digital-product-engineering', journal_reason: 'Связано с практической задачей цифрового продукта, AI, автоматизации или данных.' }; }\nconst seen = new Set(); const result = []; for (const input of items) { const item = classify(input.json || {}); if (!item || !item.url || seen.has(item.url)) continue; seen.add(item.url); result.push({ json: item }); } result.sort((a,b) => (b.json.journal_score || 0) - (a.json.journal_score || 0)); return result.slice(0, 3);"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1104,
+        672
+      ],
+      "id": "3d566617-999e-424f-ba9b-aaadbcaaeadb",
+      "name": "Filter + classify radar items"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\n\nconst radarPath = '/home/node/.n8n/content-radar.jsonl';\nconst seenPath = '/home/node/.n8n/content-radar-seen.jsonl';\n\nconst inputItems = $input.all();\n\nfunction readSeenUrls() {\n  if (!fs.existsSync(seenPath)) {\n    return new Set();\n  }\n\n  return new Set(\n    fs\n      .readFileSync(seenPath, 'utf8')\n      .split('\\n')\n      .filter(Boolean)\n      .map((line) => {\n        try {\n          return JSON.parse(line).url;\n        } catch {\n          return null;\n        }\n      })\n      .filter(Boolean),\n  );\n}\n\nconst seenUrls = readSeenUrls();\nconst now = new Date().toISOString();\n\nconst outputItems = [];\n\nfor (const item of inputItems) {\n  const json = item.json || {};\n  const url = json.url || '';\n\n  if (!url) {\n    continue;\n  }\n\n  const alreadySeen = seenUrls.has(url);\n\n  const row = {\n    created_at: now,\n    source: json.source || 'Unknown source',\n    title: json.title || '',\n    url,\n    summary: json.summary || '',\n    published_at: json.published_at || null,\n\n    // Новые DDC Journal поля\n    journal_status: json.journal_status || 'backlog',\n    journal_score: json.journal_score || 0,\n    journal_categories: json.journal_categories || [],\n    journal_angle: json.journal_angle || '',\n    journal_reason: json.journal_reason || '',\n\n    // Совместимость со старым radar\n    category: json.category || 'journal',\n    angle: json.angle || json.journal_angle || 'journal',\n    priority: json.priority || 'normal',\n    relevance_score: json.relevance_score || json.journal_score || 0,\n    radar_status: json.radar_status || 'new',\n\n    already_seen: alreadySeen,\n  };\n\n  // В архив сохраняем только новые URL\n  if (!alreadySeen) {\n    fs.appendFileSync(\n      radarPath,\n      `${JSON.stringify(row)}\\n`,\n      'utf8',\n    );\n\n    fs.appendFileSync(\n      seenPath,\n      `${JSON.stringify({\n        seen_at: now,\n        url,\n        title: row.title,\n        source: row.source,\n      })}\\n`,\n      'utf8',\n    );\n\n    seenUrls.add(url);\n  }\n\n  // В digest передаём и новые, и уже сохранённые темы\n  outputItems.push({\n    json: {\n      ...json,\n      ...row,\n      saved: !alreadySeen,\n      duplicate: alreadySeen,\n    },\n  });\n}\n\nreturn outputItems;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1312,
+        704
+      ],
+      "id": "eb385847-b0ce-4033-810c-536b21d70092",
+      "name": "Save radar items"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nfunction cut(value, n = 300) { const text = String(value || '').trim(); return text.length > n ? text.slice(0, n - 1).trim() + '…' : text; }\nfunction format(item, index) { const x = item.json || {}; return [`${index + 1}. ${x.title || 'Без заголовка'}`, `Решение: ${x.journal_status === 'draft' ? 'ГОТОВИТЬ ЧЕРНОВИК' : 'В БЭКЛОГ'}`, `Оценка DDC: ${x.journal_score || 0}/15`, `Угол: ${x.journal_angle || 'digital-product-engineering'}`, `Почему подходит: ${x.journal_reason || ''}`, cut(x.summary) ? `Кратко: ${cut(x.summary)}` : null, `Источник: ${x.source || 'Неизвестен'}`, x.url ? `Ссылка: ${x.url}` : null].filter(Boolean).join('\\n'); }\nconst text = ['DDC JOURNAL RADAR', '', `Кандидатов: ${items.length}`, '', ...items.map(format), '', 'Дальше:', '/draft 1 — подготовить черновик темы №1', '/draft 2 — подготовить черновик темы №2', '/draft 3 — подготовить черновик темы №3'].join('\\n\\n');\nreturn [{ json: { chat_id: 320210790, response_text: text, radar_count: items.length, journal_candidates: items.map(item => item.json) } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1520,
+        704
+      ],
+      "id": "a06c2e8e-3a8f-4487-a02a-201ecf4ed25b",
+      "name": "Prepare radar digest"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.response_text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1728,
+        704
+      ],
+      "id": "6e16fcb9-6641-45ca-a9fe-b900548ad9e1",
+      "name": "Send radar digest",
+      "webhookId": "e24666b1-8149-426a-b160-831d43fa6c6b",
+      "credentials": {
+        "telegramApi": {
+          "id": "kpqtneU8QJaU8Ibb",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "RSS Dezeen",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Motor Authority News",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS MIT AI",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS The Verge AI",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Auto Express",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS MIT AI": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "RSS Dezeen": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS The Verge AI": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Motor Authority News": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Merge all RSS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Auto Express": {
+      "main": [
+        [
+          {
+            "node": "Merge all RSS",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge all RSS": {
+      "main": [
+        [
+          {
+            "node": "Normalize radar items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize radar items": {
+      "main": [
+        [
+          {
+            "node": "Filter + classify radar items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter + classify radar items": {
+      "main": [
+        [
+          {
+            "node": "Save radar items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save radar items": {
+      "main": [
+        [
+          {
+            "node": "Prepare radar digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare radar digest": {
+      "main": [
+        [
+          {
+            "node": "Send radar digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d294e7bf-7827-4a3a-9343-ae63704b1ae6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e1eb95729e360c6978373d163d7183a7d4368b07f5c7d20bc081ae483d8541f2"
+  },
+  "id": "bRhnE9yOjPEXsjdk",
+  "tags": []
+}

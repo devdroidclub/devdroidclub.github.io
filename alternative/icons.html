@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f2f0e9">
+  <title>DDC — Icon System</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --canvas: #f2f0e9;
+      --paper: #faf9f5;
+      --ink: #11110f;
+      --muted: #6b6961;
+      --line: rgb(17 17 15 / 15%);
+      --signal: #f05b2a;
+      --signal-text: #bd3d15;
+      --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --gutter: clamp(20px, 4vw, 68px);
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--canvas); color: var(--ink); }
+    body {
+      margin: 0;
+      font: 16px/1.55 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--signal-text); outline-offset: 4px; }
+    .wrap { width: min(100% - (var(--gutter) * 2), 1560px); margin-inline: auto; }
+    header {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; min-height: 44px; align-items: center; }
+    .brand img { display: block; width: 112px; height: auto; }
+    .back {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid currentColor;
+      font: 500 11px/1 var(--mono);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(140px, .28fr) minmax(0, 1fr);
+      gap: clamp(30px, 5vw, 80px);
+      padding-block: clamp(60px, 8vw, 130px);
+      border-bottom: 1px solid var(--line);
+    }
+    .meta {
+      color: var(--muted);
+      font: 500 10px/1.6 var(--mono);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .intro-main { display: grid; gap: 30px; }
+    h1 {
+      max-width: 12ch;
+      margin: 0;
+      font-size: clamp(52px, 7.8vw, 124px);
+      font-weight: 500;
+      line-height: .92;
+      letter-spacing: -.07em;
+    }
+    .intro p { max-width: 68ch; margin: 0; color: var(--muted); font-size: clamp(17px, 1.35vw, 21px); }
+    .rules {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-left: 1px solid var(--line);
+    }
+    .rule {
+      min-height: 170px;
+      padding: 24px;
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .rule span { display: block; margin-bottom: 50px; color: var(--signal-text); font: 600 10px/1 var(--mono); }
+    .rule h2 { margin: 0 0 8px; font-size: 21px; font-weight: 500; letter-spacing: -.025em; }
+    .rule p { margin: 0; color: var(--muted); font-size: 14px; }
+    .section {
+      padding-block: clamp(62px, 8vw, 120px);
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: baseline;
+      margin-bottom: 42px;
+    }
+    .section-head h2 { margin: 0; font-size: clamp(34px, 4vw, 62px); font-weight: 500; letter-spacing: -.05em; }
+    .section-head span { color: var(--muted); font: 500 10px/1 var(--mono); text-transform: uppercase; }
+    .construction {
+      display: grid;
+      grid-template-columns: minmax(260px, .7fr) minmax(0, 1.3fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .grid-sample {
+      position: relative;
+      display: grid;
+      min-height: 330px;
+      place-items: center;
+      overflow: hidden;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .grid-sample::before,
+    .grid-sample::after {
+      content: "";
+      position: absolute;
+      background: var(--signal);
+    }
+    .grid-sample::before { top: 50%; left: 10%; width: 80%; height: 1px; }
+    .grid-sample::after { top: 10%; left: 50%; width: 1px; height: 80%; }
+    .grid-sample .icon { position: relative; z-index: 1; width: 160px; height: 160px; background: var(--paper); }
+    .construction-copy { display: grid; gap: 26px; }
+    .construction-copy p { max-width: 60ch; margin: 0; color: var(--muted); }
+    .spec-list { display: grid; margin: 0; padding: 0; border-top: 1px solid var(--ink); list-style: none; }
+    .spec-list li {
+      display: grid;
+      grid-template-columns: minmax(140px, .45fr) minmax(0, 1fr);
+      gap: 24px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .spec-list span { font: 500 10px/1.6 var(--mono); text-transform: uppercase; }
+    .spec-list strong { font-size: 15px; font-weight: 400; }
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    .icon-cell {
+      display: grid;
+      min-height: 230px;
+      grid-template-rows: 1fr auto;
+      padding: 24px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .icon-cell .icon { width: 48px; height: 48px; align-self: start; }
+    .icon-cell p { margin: 0 0 4px; font-size: 17px; font-weight: 500; }
+    .icon-cell code { color: var(--muted); font: 400 10px/1.5 var(--mono); }
+    .dark-test { background: var(--ink); color: var(--paper); padding: 40px; }
+    .dark-test-top { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 52px; }
+    .dark-test-top span { color: rgb(250 249 245 / 62%); font: 500 10px/1 var(--mono); text-transform: uppercase; }
+    .dark-row { display: flex; flex-wrap: wrap; gap: 34px; }
+    .dark-row .icon { width: 40px; height: 40px; }
+    .scale-test {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    .scale-cell {
+      display: grid;
+      min-height: 190px;
+      place-items: center;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .scale-cell:nth-child(4) { background: var(--ink); color: var(--paper); }
+    .scale-cell code { align-self: end; padding-bottom: 20px; color: var(--muted); font: 400 10px/1.5 var(--mono); }
+    .scale-cell:nth-child(4) code { color: rgb(250 249 245 / 62%); }
+    .scale-cell .icon { align-self: center; }
+    .icon { display: block; flex: 0 0 auto; }
+    footer { padding-block: 44px 28px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 24px; color: var(--muted); font: 500 10px/1.6 var(--mono); text-transform: uppercase; }
+    @media (max-width: 900px) {
+      .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .icon-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .construction { grid-template-columns: 1fr; }
+      .scale-test { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .intro { grid-template-columns: 1fr; gap: 20px; }
+      h1 { font-size: clamp(44px, 14vw, 64px); }
+      .rules { grid-template-columns: 1fr; }
+      .icon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .icon-cell { min-height: 190px; padding: 18px; }
+      .dark-test { padding: 24px; }
+      .dark-row { gap: 22px; }
+      .footer-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="./" aria-label="Вернуться на сайт"><img src="../assets/ddc-wordmark.svg" alt="d.d.c." width="112" height="39"></a>
+    <a class="back" href="./">← К сайту</a>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <p class="meta">DDC / Visual system<br>Icon pack 01</p>
+      <div class="intro-main">
+        <h1>Product<br>system<br>notation.</h1>
+        <p>Иконки описывают не абстрактные «идеи», а состояние продукта: контекст, систему, сборку, запуск и продолжение работы. В основе — та же сетка, что и в dossier-блоке сайта.</p>
+      </div>
+    </section>
+
+    <section class="rules" aria-label="Правила системы">
+      <article class="rule"><span>01</span><h2>32 unit canvas</h2><p>Основная сетка кратна 4. Иконка сохраняет пропорции от 18 до 160 px.</p></article>
+          <article class="rule"><span>02</span><h2>1.6 / 1.1 stroke</h2><p>Основная линия и тонкая служебная деталь держат один оптический вес.</p></article>
+      <article class="rule"><span>03</span><h2>Square terminal</h2><p>Все окончания и соединения острые, как в технической схеме.</p></article>
+      <article class="rule"><span>04</span><h2>System node</h2><p>Точка-узел ссылается на пунктуацию в знаке d.d.c.</p></article>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>Construction</h2><span>DDC / Icons 01</span></div>
+      <div class="construction">
+        <div class="grid-sample">
+          <svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-system"></use></svg>
+        </div>
+        <div class="construction-copy">
+          <p>Каждая пиктограмма — маленькая схема связей. Узлы обозначают точки входа, решения и выпуска. Поэтому набор одинаково работает в тёмных dossier-панелях, списках возможностей и технических метаданных.</p>
+          <ul class="spec-list">
+            <li><span>Canvas</span><strong>32 × 32</strong></li>
+            <li><span>Safe area</span><strong>4 unit inset</strong></li>
+            <li><span>Stroke</span><strong>1.6 primary · 1.1 detail</strong></li>
+            <li><span>Formats</span><strong>SVG symbols + currentColor</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>Optical scale</h2><span>20 / 32 / 64 / inverse</span></div>
+      <div class="scale-test">
+        <div class="scale-cell"><svg class="icon" style="width:20px;height:20px" aria-hidden="true"><use href="assets/ddc-icons.svg#i-scope"></use></svg><code>20 px</code></div>
+        <div class="scale-cell"><svg class="icon" style="width:32px;height:32px" aria-hidden="true"><use href="assets/ddc-icons.svg#i-scope"></use></svg><code>32 px</code></div>
+        <div class="scale-cell"><svg class="icon" style="width:64px;height:64px" aria-hidden="true"><use href="assets/ddc-icons.svg#i-scope"></use></svg><code>64 px</code></div>
+        <div class="scale-cell"><svg class="icon" style="width:40px;height:40px" aria-hidden="true"><use href="assets/ddc-icons.svg#i-scope"></use></svg><code>inverse / 40 px</code></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>Complete set</h2><span>25 icons</span></div>
+      <div class="icon-grid">
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-scope"></use></svg><div><p>Scope</p><code>i-scope</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-system"></use></svg><div><p>System</p><code>i-system</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-release"></use></svg><div><p>Release</p><code>i-release</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-context"></use></svg><div><p>Context</p><code>i-context</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-bridge"></use></svg><div><p>Bridge</p><code>i-bridge</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-continuity"></use></svg><div><p>Continuity</p><code>i-continuity</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-book"></use></svg><div><p>Book</p><code>i-book</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-research"></use></svg><div><p>Research</p><code>i-research</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-design"></use></svg><div><p>Design</p><code>i-design</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-web"></use></svg><div><p>Web</p><code>i-web</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-mobile"></use></svg><div><p>Mobile</p><code>i-mobile</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-ai"></use></svg><div><p>AI layer</p><code>i-ai</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-data"></use></svg><div><p>Data</p><code>i-data</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-support"></use></svg><div><p>Support</p><code>i-support</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-team"></use></svg><div><p>Team</p><code>i-team</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-idea"></use></svg><div><p>Idea</p><code>i-idea</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-module"></use></svg><div><p>Module</p><code>i-module</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-launch"></use></svg><div><p>Launch</p><code>i-launch</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-email"></use></svg><div><p>Email</p><code>i-email</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-telegram"></use></svg><div><p>Telegram</p><code>i-telegram</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-journal"></use></svg><div><p>Journal</p><code>i-journal</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-code"></use></svg><div><p>Code</p><code>i-code</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-brand"></use></svg><div><p>Brand system</p><code>i-brand</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-home"></use></svg><div><p>Home</p><code>i-home</code></div></article>
+        <article class="icon-cell"><svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-expression"></use></svg><div><p>Expression</p><code>i-expression</code></div></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>Inverse</h2><span>CurrentColor</span></div>
+      <div class="dark-test">
+        <div class="dark-test-top"><span>Dark dossier field</span><span>Stroke / 1.5</span></div>
+        <div class="dark-row" aria-label="Примеры иконок на тёмном фоне">
+          <svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-scope"></use></svg>
+          <svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-system"></use></svg>
+          <svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-release"></use></svg>
+          <svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-ai"></use></svg>
+          <svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-data"></use></svg>
+          <svg class="icon" aria-hidden="true"><use href="assets/ddc-icons.svg#i-team"></use></svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-row"><span>Dev Droid Club · 2026</span><span>Icon pack 01 / Local concept</span></div>
+  </footer>
+</body>
+</html>

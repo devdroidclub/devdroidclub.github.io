@@ -1,0 +1,91 @@
+[
+  {
+    "id": "DDCJournalTg2026",
+    "name": "DDC Journal — Telegram Delivery",
+    "active": false,
+    "nodes": [
+      {
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "minutes",
+                "minutesInterval": 1
+              }
+            ]
+          }
+        },
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.3,
+        "position": [-420, -80],
+        "id": "25d3b6be-6bfb-40cf-80a0-105983e2b3b7",
+        "name": "Check journal outbox"
+      },
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [-420, 80],
+        "id": "94778664-163f-4c15-bb9b-f021e98daf74",
+        "name": "Manual delivery"
+      },
+      {
+        "parameters": {
+          "jsCode": "const fs = require('fs');\n\nconst outboxPath = '/home/node/.n8n/ddc-journal-outbox.json';\nconst processingPath = '/home/node/.n8n/ddc-journal-processing.json';\n\nif (!fs.existsSync(outboxPath)) return [];\nif (fs.existsSync(processingPath)) throw new Error('Previous DDC Journal delivery is still pending review');\n\nconst payload = JSON.parse(fs.readFileSync(outboxPath, 'utf8'));\nif (payload.version !== 1 || typeof payload.runId !== 'string' || !Array.isArray(payload.messages)) {\n  throw new Error('Invalid DDC Journal outbox payload');\n}\nif (payload.messages.length < 1 || payload.messages.length > 10) {\n  throw new Error('DDC Journal outbox must contain 1–10 messages');\n}\nfor (const message of payload.messages) {\n  if (typeof message !== 'string' || message.length < 1 || message.length > 4096) {\n    throw new Error('Every Telegram message must contain 1–4096 characters');\n  }\n}\n\nfs.renameSync(outboxPath, processingPath);\nreturn payload.messages.map((text, index) => ({\n  json: {\n    run_id: payload.runId,\n    message_index: index + 1,\n    message_count: payload.messages.length,\n    chat_id: '__DDC_CHAT_ID__',\n    text,\n  },\n}));"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [-160, 0],
+        "id": "3a9714e5-d81c-4c77-aac8-48ba8b948505",
+        "name": "Claim and validate outbox"
+      },
+      {
+        "parameters": {
+          "chatId": "={{ $json.chat_id }}",
+          "text": "={{ $json.text }}",
+          "additionalFields": {
+            "disable_web_page_preview": true
+          }
+        },
+        "type": "n8n-nodes-base.telegram",
+        "typeVersion": 1.2,
+        "position": [80, 0],
+        "id": "9694702f-9a67-4600-9a79-0791830f9321",
+        "name": "Send DDC Journal message",
+        "credentials": {
+          "telegramApi": {
+            "id": "__TELEGRAM_CREDENTIAL_ID__",
+            "name": "__TELEGRAM_CREDENTIAL_NAME__"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsCode": "const fs = require('fs');\n\nconst processingPath = '/home/node/.n8n/ddc-journal-processing.json';\nconst deliveredPath = '/home/node/.n8n/ddc-journal-delivered.json';\n\nif (fs.existsSync(processingPath)) fs.renameSync(processingPath, deliveredPath);\nreturn [{ json: { delivered: true, delivered_at: new Date().toISOString(), telegram_messages: $input.all().length } }];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [320, 0],
+        "id": "21d27893-44bb-469f-b040-87942b734287",
+        "name": "Mark delivery complete"
+      }
+    ],
+    "connections": {
+      "Check journal outbox": {
+        "main": [[{"node": "Claim and validate outbox", "type": "main", "index": 0}]]
+      },
+      "Manual delivery": {
+        "main": [[{"node": "Claim and validate outbox", "type": "main", "index": 0}]]
+      },
+      "Claim and validate outbox": {
+        "main": [[{"node": "Send DDC Journal message", "type": "main", "index": 0}]]
+      },
+      "Send DDC Journal message": {
+        "main": [[{"node": "Mark delivery complete", "type": "main", "index": 0}]]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1"
+    }
+  }
+]

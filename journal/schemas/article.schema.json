@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devdroidclub.site/journal/schemas/article.schema.json",
+  "title": "DDC Journal article",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "slug", "status", "rubric", "dates", "sources", "ru", "en"],
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "minLength": 8, "maxLength": 100 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "minLength": 3, "maxLength": 80 },
+    "status": { "type": "string", "enum": ["draft", "review", "needs_revision", "approved", "published", "rejected"] },
+    "rubric": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "minLength": 2, "maxLength": 60 },
+    "dates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["createdAt", "updatedAt"],
+      "properties": {
+        "eventAt": { "type": "string", "format": "date" },
+        "createdAt": { "type": "string", "format": "date" },
+        "updatedAt": { "type": "string", "format": "date" },
+        "publishedAt": { "type": "string", "format": "date" }
+      }
+    },
+    "services": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": { "type": "string", "enum": ["product", "websites", "bots", "ai", "mvp", "support", "audit"] }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "title", "type", "usedFor"],
+        "properties": {
+          "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+          "title": { "type": "string", "minLength": 3, "maxLength": 180 },
+          "type": { "type": "string", "enum": ["primary", "secondary", "internal", "repository", "research"] },
+          "usedFor": { "type": "string", "minLength": 10, "maxLength": 240 }
+        }
+      }
+    },
+    "ru": { "$ref": "#/$defs/locale" },
+    "en": { "$ref": "#/$defs/locale" }
+  },
+  "$defs": {
+    "locale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "excerpt", "seo", "body"],
+      "properties": {
+        "title": { "type": "string", "minLength": 10, "maxLength": 120 },
+        "excerpt": { "type": "string", "minLength": 40, "maxLength": 260 },
+        "seo": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["title", "description"],
+          "properties": {
+            "title": { "type": "string", "minLength": 10, "maxLength": 65 },
+            "description": { "type": "string", "minLength": 50, "maxLength": 170 }
+          }
+        },
+        "body": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "text"],
+                "properties": {
+                  "type": { "const": "paragraph" },
+                  "text": { "type": "string", "minLength": 40 }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "level", "text"],
+                "properties": {
+                  "type": { "const": "heading" },
+                  "level": { "type": "integer", "enum": [2, 3] },
+                  "text": { "type": "string", "minLength": 3, "maxLength": 120 }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "slug": "example-business-ai-draft",
+  "status": "draft",
+  "category": "business-ai",
+  "dates": {
+    "event": "2026-08-24",
+    "drafted": "2026-08-24"
+  },
+  "services": ["ai", "bots"],
+  "sources": [
+    {
+      "url": "https://example.com/primary-source",
+      "label": "Пример организации — первичный источник",
+      "kind": "primary"
+    }
+  ],
+  "ru": {
+    "title": "Пример черновика о применении ИИ в бизнес-процессах",
+    "excerpt": "Структурированный пример показывает контракт между n8n, редактором и будущим генератором страниц Журнала.",
+    "body": [
+      "Это демонстрационный материал без фактических утверждений: он нужен только для проверки структуры JSON и работы локального валидатора.",
+      "Перед реальной публикацией редактор заменяет пример проверенным событием, фиксирует точную дату и добавляет прямую ссылку на первоисточник.",
+      "Автоматизация сохраняет статус draft, а перевод материала в публикацию выполняется только человеком после проверки русского и английского текстов."
+    ]
+  },
+  "en": {
+    "title": "Example draft about applying AI to business operations",
+    "excerpt": "This structured example defines the contract between n8n, the editor, and the future Journal page generator.",
+    "body": [
+      "This is a structural example without factual claims; it exists only to test the JSON contract and the local validation command.",
+      "Before a real release, the editor replaces the example with a verified event, records the exact date, and adds a direct primary-source link.",
+      "Automation keeps the item in draft status, while a human changes its publication state only after reviewing both language versions."
+    ]
+  }
+}

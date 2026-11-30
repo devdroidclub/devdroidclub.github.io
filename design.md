@@ -332,5 +332,10 @@ the current sections above take precedence.
   84/100. Its only findings were expected localhost limitations: HTTP instead of
   production HTTPS and canonical URLs intentionally pointing to the production
   domain.
-- Safari, Firefox, a real mail-client handoff and post-deployment indexing remain
-  unverified. No commit, push or production deployment was performed.
+- The release was deployed to GitHub Pages on 30 November 2026. Production
+  `http://` now returns a permanent redirect to `https://`, and the root,
+  Journal section and three articles were accepted into the Yandex Webmaster
+  reindex queue. Yandex Metrika `110906380` returned successful tag and hit
+  responses after explicit consent.
+- Safari, Firefox, a real mail-client handoff and completed indexation remain
+  unverified. Queue acceptance does not prove that Yandex has indexed the pages.

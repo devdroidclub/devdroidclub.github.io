@@ -63,7 +63,7 @@ Use: DDC global rules → this file → files directly around the task → imple
 - 18 July 2026: initial one-page site, content and social links, early design system/mobile work, custom-domain experiments, portfolio and blog work.
 - 19–20 July: production fixes, services/product-studio repositioning, continuous-scroll redesign, canonical wordmark, RU-first typography, desktop/mobile navigation, and GitHub Pages domain configuration.
 - 21 July: custom domain reconnection/HTTPS work, Yandex Metrika with consent/privacy UI, form/contact polish, favicon, and typography experiments that were deliberately reverted to the established system.
-- 30 November 2026: promoted the approved editorial Product Dossier from `/alternative/` to `/`, connected it to the canonical Journal, added root SEO/structured data, moved canonical icons and project captures into shared assets, and retained `/alternative/` as a compatibility redirect.
+- 30 November 2026: released the approved editorial Product Dossier from `/alternative/` to production `/`, connected it to the canonical Journal, added root SEO/structured data, moved canonical icons and project captures into shared assets, and retained `/alternative/` as a compatibility redirect. GitHub Pages now enforces HTTPS; Yandex Webmaster ownership was verified and the root, Journal section and three articles were queued for reindexing. Yandex Metrika `110906380` was verified to load only after analytics consent.
 
 ## Migration notes and known follow-ups
 

@@ -422,12 +422,19 @@ site typography alignment below.
 - The public `/dossier/` concept was replaced by `/project/` — «Начать проект».
   It keeps the seven-question guided flow but frames the experience as a service
   intake rather than a project dossier.
-- The result is a “стартовая карта проекта”: intended result, users, current
+- The result is a “предварительный план проекта”: intended result, users, current
   state, constraints, main risk, next step and questions before launch. Project
   scenario identifiers use `P—01` through `P—04`.
 - Header, hero, working panel, review, handoff, success state, FAQ and metadata
   use project language throughout. Scenario results link to the relevant case
   study or the Cases index.
+- The primary headline is «Определите проект до начала разработки». Customer
+  copy avoids “ясная рамка”, “стартовая карта”, “карта уверенности”,
+  “основания” and “сценарий провала”; those concepts are shown as “понятный
+  план”, “что уже известно”, “на чём это основано”, “главный риск” and
+  “следующий шаг”.
+- Keyboard hints are rendered only when the actual interaction has been tested.
+  The unsupported Tab/Space/Enter instruction was removed.
 - `/dossier/` remains only as a noindex compatibility redirect to `/project/`.
   The main site navigation, Journal, Cases and homepage CTAs point to the new
   route, and the sitemap lists only `/project/`.

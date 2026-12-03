@@ -105,7 +105,7 @@
       {
         value: "systems",
         title: "Старые системы и данные",
-        note: "Новые сценарии зависят от текущей инфраструктуры и интеграций.",
+        note: "Новые возможности зависят от текущей инфраструктуры и интеграций.",
         level: "medium"
       },
       {
@@ -135,7 +135,7 @@
         title: "Правильный объём первой версии",
         note: "Слишком широкий первый релиз увеличивает стоимость проверки.",
         risk: "границы первой версии",
-        check: "согласование одного критического результата"
+        check: "согласование одного ключевого результата"
       },
       {
         value: "implementation",
@@ -176,7 +176,7 @@
         value: "scope",
         title: "Проект расползся по объёму",
         note: "В первую версию добавили всё важное, но потеряли проверяемый результат.",
-        action: "Выбрать один критический сценарий и отложить всё, без чего результат всё ещё можно измерить."
+        action: "Выбрать один ключевой сценарий и отложить всё, без чего результат всё ещё можно измерить."
       },
       {
         value: "technology",
@@ -248,7 +248,7 @@
         "Какое действие пользователя станет главным сигналом ценности?"
       ],
       format: "Короткий продуктовый спринт",
-      formatText: "Сначала определить критический сценарий и проверить его до полной разработки.",
+      formatText: "Сначала определить ключевой сценарий и проверить его до полной разработки.",
       deliverables: ["карта пользователей и текущего процесса", "границы первой версии", "проверяемый критерий результата"],
       caseHref: "../cases/vokrug-doma/",
       caseLabel: "Кейс «Вокруг Дома»",
@@ -345,7 +345,7 @@
         },
         {
           value: "ai_interest",
-          title: "Хотим ИИ, но не выбрали сценарий",
+          title: "Хотим ИИ, но не выбрали задачу",
           note: "Пока есть интерес к технологии, а не подтверждённая рабочая задача.",
           level: "low"
         }
@@ -459,7 +459,7 @@
     },
     {
       key: "failure",
-      eyebrow: "Сценарий провала",
+      eyebrow: "Что может пойти не так",
       title: "Проект не дал результата. Что вероятнее всего произошло?",
       hint: "Это не прогноз. Так проект заранее находит слабое место и защищает его.",
       options: common.failure
@@ -602,9 +602,22 @@
     liveEmpty.hidden = false;
     liveContent.hidden = true;
     projectCode.textContent = "P—00";
-    setProgress(0, "Выберите сценарий", "Старт");
+    setProgress(0, "Выберите ситуацию", "Старт");
     requestAnimationFrame(() => $(".scenario-card", scenarioGrid)?.focus({ preventScroll: true }));
     $("#project").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function scrollToQuestionStart() {
+    const siteHeader = $(".site-header");
+    const progress = $(".progress");
+    if (!questionStep || !siteHeader) return;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stickyProgress = window.matchMedia("(max-width: 900px)").matches ? progress?.offsetHeight || 0 : 0;
+    const target = window.scrollY + questionStep.getBoundingClientRect().top - siteHeader.offsetHeight - stickyProgress - 12;
+    window.scrollTo({
+      top: Math.max(0, target),
+      behavior: prefersReducedMotion ? "auto" : "smooth"
+    });
   }
 
   function renderQuestion() {
@@ -629,7 +642,10 @@
       goalInput.placeholder = scenario.goalPlaceholder;
       goalInput.value = state.answers.goal || "";
       updateGoalCount();
-      requestAnimationFrame(() => goalInput.focus({ preventScroll: true }));
+      requestAnimationFrame(() => {
+        scrollToQuestionStart();
+        goalInput.focus({ preventScroll: true });
+      });
       return;
     }
 
@@ -658,7 +674,10 @@
     });
     choiceContinueWrap.hidden = !state.answers[item.key];
 
-    requestAnimationFrame(() => questionTitle.focus({ preventScroll: true }));
+    requestAnimationFrame(() => {
+      scrollToQuestionStart();
+      questionTitle.focus({ preventScroll: true });
+    });
   }
 
   function answerLabel(step) {
@@ -674,11 +693,11 @@
     const labels = [
       "Результат",
       "Пользователь",
-      "Текущая точка",
-      "Основания",
+      "Что уже есть",
+      "На чём основано",
       "Ограничение",
-      "Неизвестное",
-      "Сценарий провала"
+      "Что важно уточнить",
+      "ГЛАВНЫЙ РИСК"
     ];
     reviewList.innerHTML = labels.map((label, step) => `
       <button class="review-item" type="button" data-edit-step="${step}">
@@ -708,7 +727,6 @@
     questionStep.hidden = false;
     toolShell.classList.remove("is-result");
     renderQuestion();
-    questionStep.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function nextQuestion() {
@@ -758,54 +776,54 @@
       unknown: "Не определён"
     };
     const evidenceStatus = {
-      none: "Гипотеза",
+      none: "Предположение",
       observations: "Частично",
-      data: "Подтверждено",
-      prototype: "Подтверждено",
-      operating: "Подтверждено"
+      data: "Есть данные",
+      prototype: "Проверено",
+      operating: "Работает"
     };
     return [
       {
-        label: "Цель",
+        label: "Результат",
         level: goal ? "high" : "low",
-        status: goal ? "Сформулирована" : "Не сформулирована"
+        status: goal ? "Записан" : "Пока не указан"
       },
       {
         label: "Пользователь",
         level: audience?.level || "low",
-        status: audienceStatus[state.answers.audience] || "Не выбран"
+        status: audienceStatus[state.answers.audience] || "Пока не выбран"
       },
       {
-        label: "Текущая точка",
+        label: "Что уже есть",
         level: projectState?.level || "low",
         status:
           projectState?.level === "high"
-            ? "Зафиксирована"
+            ? "Понятно"
             : projectState?.level === "medium"
-              ? "Требует проверки"
-              : "Не ясна"
+              ? "Нужно уточнить"
+              : "Пока не ясно"
       },
       {
-        label: "Основания",
+        label: "На чём основано",
         level: evidence?.level || "low",
-        status: evidenceStatus[state.answers.evidence] || "Не указаны"
+        status: evidenceStatus[state.answers.evidence] || "Пока не указано"
       },
       {
-        label: "Управляемость",
+        label: "Что мешает старту",
         level: constraint?.level || "low",
         status:
           state.answers.constraint === "owner"
-            ? "Нет владельца"
+            ? "Нет ответственного"
             : state.answers.constraint === "adoption"
               ? "Зависит от людей"
               : constraint
-                ? "Ограничение известно"
-                : "Не определена"
+                ? "Ограничение понятно"
+                : "Пока не ясно"
       },
       {
-        label: "Контекст",
+        label: "Тип проекта",
         level: scenario ? "high" : "low",
-        status: scenario ? "Задан" : "Не выбран"
+        status: scenario ? "Выбран" : "Не выбран"
       }
     ];
   }
@@ -843,38 +861,38 @@
     if (scenario === scenarios.launch) {
       if (state.answers.state === "idea" || state.answers.evidence === "none") {
         return {
-          title: "Исследование и проверка решения",
-          text: "Сначала доказать один критический пользовательский сценарий до полной разработки.",
-          deliverables: ["карта пользователей и текущего процесса", "границы первой версии", "проверяемый критерий результата"]
+          title: "Проверить идею на одном сценарии",
+          text: "Сначала проверить один важный пользовательский сценарий до полной разработки.",
+          deliverables: ["описание пользователей и текущего процесса", "границы первой версии", "критерий результата"]
         };
       }
       if (state.answers.state === "brief") {
         return {
           title: "Проверка границ первой версии",
           text: "Проверить, какие решения в брифе подтверждены, а какие можно отложить без потери результата.",
-          deliverables: ["разбор допущений брифа", "минимальный набор функций", "план первого релиза"]
+          deliverables: ["проверка решений в брифе", "минимальный набор функций", "план первой версии"]
         };
       }
       if (state.answers.state === "prototype") {
         return {
           title: "Проверка прототипа",
           text: "Проверить ключевой сценарий на реальных пользователях и определить пробелы перед разработкой.",
-          deliverables: ["план теста", "карта проблемных мест", "решение о готовности к реализации"]
+          deliverables: ["план теста", "список проблемных мест", "решение о готовности к разработке"]
         };
       }
       return {
-        title: "Проверка готовности к реализации",
+        title: "Проверить готовность к разработке",
         text: "Сверить содержание, решения, данные и зависимости перед началом основного этапа.",
-        deliverables: ["карта зависимостей", "критерии приёмки", "план поставки"]
+        deliverables: ["список зависимостей", "критерии приёмки", "план запуска"]
       };
     }
 
     if (scenario === scenarios.evolve) {
       if (state.answers.state === "limits") {
         return {
-          title: "Разбор ограничения и минимальная доработка",
+          title: "Проверить ограничение и сделать небольшую доработку",
           text: "Проверить конкретную зависимость, которая тормозит развитие, и выбрать самую небольшую доработку с измеримым эффектом.",
-          deliverables: ["карта зависимости", "технический эксперимент", "критерий эффекта доработки"]
+          deliverables: ["описание зависимости", "короткий технический тест", "критерий результата доработки"]
         };
       }
       if (
@@ -883,20 +901,20 @@
         state.answers.uncertainty === "behavior"
       ) {
         return {
-          title: "Проверка пути и точек потерь",
+          title: "Понять, где теряется результат",
           text: "Сначала определить, где пользователи прерывают путь или не получают результат, и только затем выбирать изменение интерфейса.",
-          deliverables: ["карта текущего пути", "данные и гипотезы потерь", "тест одного проблемного шага"]
+          deliverables: ["описание текущего пути", "данные и идеи о потерях", "тест одного проблемного шага"]
         };
       }
       if (state.answers.state === "fragmented") {
         return {
-          title: "Карта систем и единого сценария",
+          title: "Связать системы в один сценарий",
           text: "Определить, какие точки разных систем нужно соединить для одного пользовательского результата.",
-          deliverables: ["карта систем и данных", "целевой сквозной сценарий", "приоритетный план интеграции"]
+          deliverables: ["схема систем и данных", "единый пользовательский сценарий", "план интеграции"]
         };
       }
       return {
-        title: "Продуктовая диагностика по данным",
+        title: "Найти проблему по данным",
         text: "Найти участок, где работающий продукт теряет результат, и выбрать изменение с самым быстрым измеримым эффектом.",
         deliverables: ["анализ текущих метрик", "приоритетный список изменений", "критерий следующего релиза"]
       };
@@ -905,50 +923,50 @@
     if (scenario === scenarios.automation) {
       if (state.answers.state === "ai_interest") {
         return {
-          title: "Выбор процесса до выбора ИИ",
+          title: "Сначала выбрать задачу, потом инструмент",
           text: "Найти повторяемую задачу, где технология даёт измеримый эффект, а не начинать с выбора инструмента.",
-          deliverables: ["список процессов-кандидатов", "оценка частоты и цены ошибки", "критерии выбора пилота"]
+          deliverables: ["список подходящих процессов", "частота и цена ошибки", "критерии выбора пилота"]
         };
       }
       if (state.answers.state === "pilot") {
         return {
-          title: "Аудит пилота и критерии расширения",
+          title: "Проверить пилот перед масштабированием",
           text: "Проверить качество, исключения и стоимость проверки до масштабирования пилота.",
-          deliverables: ["карта ошибок", "метрики пилота", "решение о расширении или остановке"]
+          deliverables: ["список ошибок", "метрики пилота", "решение о расширении или остановке"]
         };
       }
       if (state.answers.state === "fragmented") {
         return {
-          title: "Карта процессов и интеграций",
+          title: "Разобраться в процессе и интеграциях",
           text: "Соединить данные и шаги процесса до автоматизации отдельных участков.",
-          deliverables: ["карта источников", "схема обмена данными", "границы первого пилота"]
+          deliverables: ["список источников", "схема обмена данными", "границы первого пилота"]
         };
       }
       return {
-        title: "Пилот одного процесса",
-        text: "Проверить один ограниченный сценарий на реальных данных с обязательной человеческой проверкой результата.",
-        deliverables: ["карта процесса и исключений", "прототип с проверкой качества", "расчёт эффекта пилота"]
+        title: "Запустить пилот одного процесса",
+        text: "Проверить один сценарий на реальных данных. Результат обязательно проверяет человек.",
+        deliverables: ["описание процесса и исключений", "прототип с проверкой качества", "ожидаемый эффект пилота"]
       };
     }
 
     if (state.answers.state === "outdated") {
       return {
-        title: "Аудит актуальности знаний",
+        title: "Проверить, какие знания устарели",
         text: "Определить, какие материалы потеряли доверие и как восстановить правила их обновления.",
-        deliverables: ["карта устаревших источников", "правила актуальности", "план редакционного обновления"]
+        deliverables: ["список устаревших источников", "правила обновления", "план редакционной работы"]
       };
     }
     if (state.answers.state === "scratch") {
       return {
-        title: "Структура знаний первой версии",
+        title: "Собрать первую версию базы знаний",
         text: "Собрать реальные вопросы и источники, затем определить минимальную полезную структуру продукта.",
-        deliverables: ["карта вопросов", "структура первой версии", "план наполнения"]
+        deliverables: ["список реальных вопросов", "структура первой версии", "план наполнения"]
       };
     }
     return {
-      title: "Карта источников и правил ответа",
+      title: "Определить источники и правила ответа",
       text: "Сначала определить, откуда берутся знания, кто отвечает за их актуальность и как проверяется ответ.",
-      deliverables: ["карта источников и владельцев", "правила качества ответа", "границы первой версии"]
+      deliverables: ["список источников и владельцев", "правила качества ответа", "границы первой версии"]
     };
   }
 
@@ -1011,7 +1029,7 @@
       assumptions,
       unknowns,
       questions: scenario.questions,
-      preMortem: `Наиболее правдоподобный сценарий провала — ${failure.title.toLowerCase()}. ${failure.note}`,
+      preMortem: `Главный риск — ${failure.title.toLowerCase()}. ${failure.note}`,
       criticalAction: failure.action,
       formatText: recommendation.text,
       deliverables: recommendation.deliverables,
@@ -1027,7 +1045,7 @@
 
   function resultAsText(result) {
     return [
-      `СТАРТОВАЯ КАРТА ПРОЕКТА DDC / ${result.scenario.title}`,
+      `ПРЕДВАРИТЕЛЬНЫЙ ПЛАН ПРОЕКТА DDC / ${result.scenario.title}`,
       "",
       "ЗАДАЧА",
       result.summary,
@@ -1037,17 +1055,17 @@
       result.formatText,
       `Результаты этапа: ${result.deliverables.join("; ")}.`,
       "",
-      "ЧТО УЖЕ ЕСТЬ",
+      "ЧТО УЖЕ ИЗВЕСТНО",
       ...result.known.map((item) => `— ${item}`),
       "",
       "ЧТО НУЖНО ПРОВЕРИТЬ",
       ...result.unknowns.map((item) => `— ${item}`),
       "",
-      "СЦЕНАРИЙ ПРОВАЛА",
+      "ГЛАВНЫЙ РИСК",
       result.preMortem,
-      `Первый защитный шаг: ${result.criticalAction}`,
+      `Первый шаг, чтобы снизить риск: ${result.criticalAction}`,
       "",
-      "ВОПРОСЫ ДО СТАРТА",
+      "ЧТО ОБСУДИТЬ ДО СТАРТА",
       ...result.questions.map((question, index) => `${index + 1}. ${question}`),
       "",
       `Инструмент: https://devdroidclub.site/project/`
@@ -1061,8 +1079,8 @@
     resultDocument.innerHTML = `
       <header class="result-header">
         <div>
-          <p class="eyebrow">${escapeHTML(result.scenario.eyebrow)} / стартовая карта проекта</p>
-          <h3 id="resultTitle">${escapeHTML(result.scenario.title)}: карта следующего шага</h3>
+          <p class="eyebrow">${escapeHTML(result.scenario.eyebrow)} / предварительный план</p>
+          <h3 id="resultTitle">${escapeHTML(result.scenario.title)}: следующий шаг</h3>
         </div>
         <div class="result-stamp">${escapeHTML(result.scenario.code)}<br>DDC<br>PROJECT</div>
       </header>
@@ -1089,7 +1107,7 @@
       </section>
 
       <section class="result-section">
-        <h4>Что уже есть</h4>
+        <h4>Что уже известно</h4>
         <div class="result-section-content">
           <ul class="result-list">${result.known.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
         </div>
@@ -1118,7 +1136,7 @@
       </section>
 
       <section class="result-section">
-        <h4>Карта уверенности</h4>
+        <h4>Что влияет на следующий шаг</h4>
         <div class="result-grid">
           ${result.confidence.map((row) => `
             <article>
@@ -1130,7 +1148,7 @@
       </section>
 
       <section class="result-section">
-        <h4>Вопросы до старта</h4>
+        <h4>Что обсудить до старта</h4>
         <div class="result-section-content">
           <ul class="result-list result-question">${result.questions.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
         </div>
@@ -1150,7 +1168,7 @@
     reviewStep.hidden = true;
     resultStep.hidden = false;
     toolShell.classList.add("is-result");
-    setProgress(7, "Карта проекта собрана", "Готово");
+    setProgress(7, "План проекта готов", "Готово");
     renderLiveProject();
     projectCode.textContent = result.scenario.code;
     handoffSummary.value = resultAsText(result);
@@ -1270,7 +1288,7 @@
   reviewResultButton.addEventListener("click", returnToResult);
 
   renderScenarios();
-  setProgress(0, "Выберите сценарий", "Старт");
+  setProgress(0, "Выберите ситуацию", "Старт");
   const requestedScenario = new URLSearchParams(location.search).get("scenario");
   if (requestedScenario && scenarios[requestedScenario]) {
     startScenario(requestedScenario);

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#f2f0e9">
+  <title>Вокруг дома — бренд и сайт с нуля — DDC</title>
+  <link rel="canonical" href="https://devdroidclub.site/cases/vokrug-doma/">
+  <meta name="description" content="Кейс DDC для «Вокруг Дома»: путь от знака и визуальных правил до структуры восьми услуг и адаптивного интерфейса сайта.">
+  <meta property="og:url" content="https://devdroidclub.site/cases/vokrug-doma/">
+  <meta property="og:site_name" content="DDC">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Вокруг дома — бренд и сайт с нуля">
+  <meta property="og:description" content="Бренд, структура предложения и адаптивный интерфейс как основа для следующего этапа сайта.">
+  <meta property="og:image" content="https://devdroidclub.site/assets/projects/vokrug-hover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Вокруг дома — бренд и сайт с нуля">
+  <meta name="twitter:description" content="Цифровой старт для производителя конструкций: бренд, структура, UX/UI и прототип сайта.">
+  <meta name="twitter:image" content="https://devdroidclub.site/assets/projects/vokrug-hover.png">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../journal/journal.css">
+  <link rel="stylesheet" href="../cases.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      "@id": "https://devdroidclub.site/cases/vokrug-doma/#case",
+      "url": "https://devdroidclub.site/cases/vokrug-doma/",
+      "name": "Вокруг дома — бренд и сайт с нуля",
+      "description": "Кейс DDC: бренд, структура предложения, UX/UI и адаптивный прототип сайта для производителя конструкций для дома и участка.",
+      "about": "Бренд и цифровой продукт компании «Вокруг Дома»",
+      "creator": {
+        "@type": "Organization",
+        "name": "DDC",
+        "url": "https://devdroidclub.site/"
+      },
+      "inLanguage": "ru-RU"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "DDC", "item": "https://devdroidclub.site/" },
+        { "@type": "ListItem", "position": 2, "name": "Кейсы", "item": "https://devdroidclub.site/cases/" },
+        { "@type": "ListItem", "position": 3, "name": "Вокруг дома" }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" data-i18n="skip">Перейти к содержанию</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../" aria-label="DDC — на главную"><img src="../../assets/ddc-wordmark.svg" alt="d.d.c." width="112" height="40"></a>
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="../" aria-current="page" data-i18n="nav.cases">Кейсы</a></li>
+          <li><a href="../../journal/" data-i18n="nav.journal">Журнал</a></li>
+          <li><a href="../../dossier/" data-i18n="nav.dossier">Досье</a></li>
+          <li><a href="../../#contact" data-i18n="nav.contact">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="top-actions">
+        <div class="language" aria-label="Язык">
+          <button type="button" data-lang="ru" aria-pressed="true">RU</button><span>/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="button button--signal" href="../../#contact" data-i18n="cta.short">Обсудить задачу</a>
+        <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav" data-i18n="menu.open">Меню</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <nav class="breadcrumbs container" aria-label="Хлебные крошки">
+      <ol>
+        <li><a href="../../" data-i18n="breadcrumbs.home">DDC</a></li>
+        <li><a href="../" data-i18n="breadcrumbs.cases">Кейсы</a></li>
+        <li><span data-i18n="breadcrumbs.current">Вокруг дома</span></li>
+      </ol>
+    </nav>
+
+    <header class="case-hero container">
+      <div class="case-heading">
+        <div class="case-title-group reveal">
+          <p class="eyebrow signal" data-i18n="hero.kicker">Бренд / сайт с нуля / прототип</p>
+          <h1 data-i18n-html="hero.title"><span>Вокруг</span><em>дома</em></h1>
+          <p class="case-lead" data-i18n="hero.lead">Собрали основу нового сайта для производителя конструкций для дома и участка: от знака и визуальных правил до восьми направлений, пользовательских сценариев и адаптивного интерфейса.</p>
+        </div>
+        <aside class="case-facts inverse reveal" aria-labelledby="facts-title">
+          <p class="meta" id="facts-title" data-i18n="facts.label">Карточка проекта</p>
+          <dl>
+            <div><dt data-i18n="facts.clientLabel">Клиент</dt><dd data-i18n="facts.client">«Вокруг Дома»</dd></div>
+            <div><dt data-i18n="facts.formatLabel">Формат</dt><dd data-i18n="facts.format">Бренд и сайт полного цикла</dd></div>
+            <div><dt data-i18n="facts.roleLabel">Роль DDC</dt><dd data-i18n="facts.role">Brand / art direction / UX/UI / frontend</dd></div>
+            <div><dt data-i18n="facts.stackLabel">Контур</dt><dd data-i18n="facts.stack">Фирменный стиль · интерфейс · прототип</dd></div>
+            <div><dt data-i18n="facts.statusLabel">Статус</dt><dd data-i18n="facts.status">Контентный прототип; запуск не подтверждён</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </header>
+
+    <figure class="case-cover case-cover--vokrug container reveal">
+      <img src="../../assets/projects/vokrug-hover.png" alt="Первый экран прототипа сайта «Вокруг Дома»" width="1200" height="750" data-i18n-alt="cover.alt">
+      <figcaption><span data-i18n="cover.caption">Контентный прототип / первый экран</span><span data-i18n="cover.status">Concept · 2026</span></figcaption>
+    </figure>
+
+    <section class="case-opening container" aria-labelledby="context-title">
+      <p class="case-section-label" data-i18n="context.label">01 / Контекст</p>
+      <div class="case-opening-copy reveal">
+        <h2 id="context-title" data-i18n-html="context.title">Сайт нужен не вместо производства.<br>А как его продолжение.</h2>
+        <p class="case-lead" data-i18n="context.lead">Компания изготавливает заборы, ворота, навесы и другие конструкции для участка. Пользователю важно понять, что именно ей нужно, как устроен заказ и с чего начать разговор до звонка.</p>
+        <div class="case-summary-grid reveal-group">
+          <article>
+            <strong data-i18n="context.item1.title">Много направлений</strong>
+            <p data-i18n="context.item1.body">Восемь разных категорий, которые должны складываться в одно понятное предложение.</p>
+          </article>
+          <article>
+            <strong data-i18n="context.item2.title">Недоверие к типовым сайтам</strong>
+            <p data-i18n="context.item2.body">Общие обещания, повторяющиеся карточки и неподтверждённые цены не помогают выбрать.</p>
+          </article>
+          <article>
+            <strong data-i18n="context.item3.title">Бренд до интерфейса</strong>
+            <p data-i18n="context.item3.body">Знак, цвета, типографика и фотостиль задают то, как выглядит всё остальное.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="case-section-head reveal">
+          <p class="case-section-label" data-i18n="work.label">02 / Работа</p>
+          <h2 id="work-title" data-i18n-html="work.title">От знака<br>до системы интерфейса.</h2>
+        </header>
+        <div class="case-work-grid reveal-group">
+          <article class="case-work-item">
+            <svg class="icon" aria-hidden="true"><use href="../../assets/ddc-icons.svg#i-brand"></use></svg>
+            <h3 data-i18n="work.item1.title">Бренд и визуальные правила</h3>
+            <p data-i18n="work.item1.body">Визуальная система строится от знака и мотива дома: тёмно-коричневая основа, зелёный акцент, светлые поверхности и понятные правила применения.</p>
+          </article>
+          <article class="case-work-item">
+            <svg class="icon" aria-hidden="true"><use href="../../assets/ddc-icons.svg#i-research"></use></svg>
+            <h3 data-i18n="work.item2.title">Структура предложения</h3>
+            <p data-i18n="work.item2.body">Восемь направлений, факторы выбора, этапы работы, объяснение расчёта и первый полезный шаг для владельца участка.</p>
+          </article>
+          <article class="case-work-item">
+            <svg class="icon" aria-hidden="true"><use href="../../assets/ddc-icons.svg#i-design"></use></svg>
+            <h3 data-i18n="work.item3.title">UX/UI и фотоподача</h3>
+            <p data-i18n="work.item3.body">Адаптивный интерфейс, реальные архивные фотографии с честной маркировкой и акцент на выборе решения.</p>
+          </article>
+          <article class="case-work-item">
+            <svg class="icon" aria-hidden="true"><use href="../../assets/ddc-icons.svg#i-code"></use></svg>
+            <h3 data-i18n="work.item4.title">Frontend-прототип</h3>
+            <p data-i18n="work.item4.body">Семантическая вёрстка, мобильные состояния, форма обращения и технический каркас для следующего этапа.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-light" aria-labelledby="decisions-title">
+      <div class="container">
+        <header class="case-section-head reveal">
+          <p class="case-section-label" data-i18n="decisions.label">03 / Решения</p>
+          <h2 id="decisions-title" data-i18n-html="decisions.title">Смысл раньше<br>декоративной оболочки.</h2>
+        </header>
+        <div class="case-decisions reveal-group">
+          <article class="case-decision">
+            <small data-i18n="decisions.item1.tag">Основа бренда</small>
+            <h3 data-i18n="decisions.item1.title">Сохранить узнаваемость, обновить систему</h3>
+            <p data-i18n="decisions.item1.body">Тёплые цвета, образ дома и название остаются. Цветовые роли, сетка и типографика адаптируются под цифровой продукт.</p>
+          </article>
+          <article class="case-decision">
+            <small data-i18n="decisions.item2.tag">Навигация</small>
+            <h3 data-i18n="decisions.item2.title">Объяснять выбор, а не только перечислять</h3>
+            <p data-i18n="decisions.item2.body">Пользователь понимает назначение направления, исходные параметры и следующий шаг до запроса расчёта.</p>
+          </article>
+          <article class="case-decision">
+            <small data-i18n="decisions.item3.tag">Контент</small>
+            <h3 data-i18n="decisions.item3.title">Показывать только проверенные факты</h3>
+            <p data-i18n="decisions.item3.body">Фотографии архива подписаны. Неподтверждённые цены, сроки, география и гарантии не выдаются за актуальные условия.</p>
+          </article>
+          <article class="case-decision">
+            <small data-i18n="decisions.item4.tag">Продолжение</small>
+            <h3 data-i18n="decisions.item4.title">Прототип как основа следующего релиза</h3>
+            <p data-i18n="decisions.item4.body">После подтверждения услуг, условий, контактов и актуальных съёмок интерфейс можно развивать в публичный сайт.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-flow" aria-labelledby="flow-title">
+      <div class="container">
+        <header class="case-flow-head reveal">
+          <div>
+            <p class="case-section-label" data-i18n="flow.label">04 / Поток</p>
+            <h2 id="flow-title" data-i18n-html="flow.title">От участка<br>до заявки.</h2>
+          </div>
+          <p data-i18n="flow.lead">Интерфейс строится вокруг последовательного выбора, а не вокруг бесконечной фотогалереи.</p>
+        </header>
+        <div class="case-flow-grid reveal-group">
+          <article class="case-flow-step"><span>01</span><strong data-i18n="flow.step1.title">Задача</strong><p data-i18n="flow.step1.body">Оградить участок, обустроить въезд или укрыть автомобиль.</p></article>
+          <article class="case-flow-step"><span>02</span><strong data-i18n="flow.step2.title">Решение</strong><p data-i18n="flow.step2.body">Выбрать конструкцию и понять, от чего зависит внешний вид.</p></article>
+          <article class="case-flow-step"><span>03</span><strong data-i18n="flow.step3.title">Пример</strong><p data-i18n="flow.step3.body">Сопоставить идею с реальными работами из портфолио.</p></article>
+          <article class="case-flow-step"><span>04</span><strong data-i18n="flow.step4.title">Процесс</strong><p data-i18n="flow.step4.body">Понять этапы замера, расчёта, изготовления и монтажа.</p></article>
+          <article class="case-flow-step"><span>05</span><strong data-i18n="flow.step5.title">Заявка</strong><p data-i18n="flow.step5.body">Отправить вводные и начать разговор о своём участке.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-evidence" aria-labelledby="evidence-title">
+      <div class="container">
+        <header class="case-section-head reveal">
+          <p class="case-section-label" data-i18n="evidence.label">05 / Доказательства</p>
+          <h2 id="evidence-title" data-i18n-html="evidence.title">Что уже есть,<br>а что ещё впереди.</h2>
+        </header>
+        <div class="case-evidence-grid reveal-group">
+          <article class="case-evidence-item">
+            <h3 data-i18n="evidence.ready.title">Уже собрано</h3>
+            <ul>
+              <li data-i18n="evidence.ready.item1">Визуальная система и адаптивный первый экран.</li>
+              <li data-i18n="evidence.ready.item2">Структура восьми направлений.</li>
+              <li data-i18n="evidence.ready.item3">Портфолио, процесс работы и блок стоимости.</li>
+              <li data-i18n="evidence.ready.item4">Форма обращения и мобильные действия.</li>
+            </ul>
+          </article>
+          <article class="case-evidence-item">
+            <h3 data-i18n="evidence.confirmed.title">Подтверждено проектом</h3>
+            <ul>
+              <li data-i18n="evidence.confirmed.item1">Собственное производство в Подмосковье.</li>
+              <li data-i18n="evidence.confirmed.item2">Канонический логотип и цвета бренда.</li>
+              <li data-i18n="evidence.confirmed.item3">Реальные фотографии работ из архива.</li>
+              <li data-i18n="evidence.confirmed.item4">Mobile-first подход и доступная структура.</li>
+            </ul>
+          </article>
+          <article class="case-evidence-item">
+            <h3 data-i18n="evidence.pending.title">Ждёт подтверждения</h3>
+            <ul>
+              <li data-i18n="evidence.pending.item1">Запуск сайта на публичном домене.</li>
+              <li data-i18n="evidence.pending.item2">География выезда и работы.</li>
+              <li data-i18n="evidence.pending.item3">Цены, сроки и гарантии.</li>
+              <li data-i18n="evidence.pending.item4">Актуальные съёмки и результаты заявок.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-boundary" aria-labelledby="boundary-title">
+      <div class="container case-boundary-grid">
+        <h2 id="boundary-title" data-i18n-html="boundary.title">Основа собрана.<br>Запуск — следующий шаг.</h2>
+        <div class="case-boundary-copy reveal">
+          <p data-i18n="boundary.p1">Сейчас это контентный прототип, а не запущенный коммерческий сайт. Его ценность — в собранной структуре, визуальном языке и интерфейсе, готовых к следующему этапу.</p>
+          <ul>
+            <li data-i18n="boundary.item1">Визуальный прототип проверялся локально.</li>
+            <li data-i18n="boundary.item2">Публичной production-версии и метрик пока нет.</li>
+            <li data-i18n="boundary.item3">После подтверждения фактов кейс можно расширить исходной задачей и результатом запуска.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-quote inverse">
+      <div class="container case-quote-grid">
+        <svg class="icon" aria-hidden="true"><use href="../../assets/ddc-icons.svg#i-home"></use></svg>
+        <blockquote data-i18n-html="quote.text">Сайт начинается не с первого экрана. Он начинается с <strong>решения, что именно</strong> человеку нужно построить на участке.</blockquote>
+      </div>
+    </section>
+
+    <section class="case-related" aria-labelledby="related-title">
+      <div class="container">
+        <div class="case-related-head reveal">
+          <h2 id="related-title" data-i18n="related.title">Другие кейсы</h2>
+          <p class="meta" data-i18n="related.label">Ещё проекты DDC</p>
+        </div>
+        <div class="case-related-grid reveal-group">
+          <a class="case-related-card" href="../arena/">
+            <p class="meta" data-i18n="related.arena.kicker">Работающий продукт / поддержка</p>
+            <h3 data-i18n="related.arena.title">Arena Солнцево: сайт как рабочий узел</h3>
+            <p data-i18n="related.arena.body">Школы, расписание, заявки, абонементы и развитие в MODX.</p>
+          </a>
+          <a class="case-related-card" href="../tlk/">
+            <p class="meta" data-i18n="related.tlk.kicker">Сайт / знания / графика</p>
+            <h3 data-i18n="related.tlk.title">ТЛК: сайт, презентация и Книга логиста</h3>
+            <p data-i18n="related.tlk.body">Как соединить корпоративный сайт с системой профессиональных знаний.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-cta">
+      <div class="container case-cta-grid reveal">
+        <h2 data-i18n-html="cta.title">Начинаете новый<br>продукт с нуля?</h2>
+        <div class="case-cta-actions">
+          <a class="button" href="../../#contact" data-i18n="cta.contact">Обсудить задачу</a>
+          <a class="text-link" href="../../dossier/" data-i18n="cta.dossier">Собрать продуктовое досье</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer inverse">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><img src="../../assets/ddc-wordmark.svg" alt="d.d.c." width="132" height="47"><p data-i18n="footer.description">Студия цифровых продуктов</p></div>
+        <nav class="footer-links" aria-label="Навигация в подвале">
+          <a href="../" data-i18n="nav.cases">Кейсы</a>
+          <a href="../../journal/" data-i18n="nav.journal">Журнал</a>
+          <a href="../../dossier/" data-i18n="nav.dossier">Досье</a>
+          <a href="../../#contact" data-i18n="nav.contact">Контакты</a>
+        </nav>
+      </div>
+      <div class="footer-bottom"><span data-i18n="footer.note">Кейс «Вокруг Дома»</span><span>© 2026 Dev Droid Club</span></div>
+    </div>
+  </footer>
+
+  <script type="application/json" id="case-copy">
+{
+  "ru": {
+    "title": "Вокруг дома — бренд и сайт с нуля — DDC",
+    "description": "Кейс DDC: бренд, структура предложения, UX/UI и адаптивный прототип сайта для производителя конструкций для дома и участка «Вокруг Дома».",
+    "skip": "Перейти к содержанию",
+    "menu": { "open": "Меню", "close": "Закрыть" },
+    "nav": { "cases": "Кейсы", "journal": "Журнал", "dossier": "Досье", "contact": "Контакты" },
+    "cta": { "short": "Обсудить задачу", "title": "Начинаете новый<br>продукт с нуля?", "contact": "Обсудить задачу", "dossier": "Собрать продуктовое досье" },
+    "breadcrumbs": { "home": "DDC", "cases": "Кейсы", "current": "Вокруг дома" },
+    "hero": {
+      "kicker": "Бренд / сайт с нуля / прототип",
+      "title": "<span>Вокруг</span><em>дома</em>",
+      "lead": "Собрали основу нового сайта для производителя конструкций для дома и участка: от знака и визуальных правил до восьми направлений, пользовательских сценариев и адаптивного интерфейса."
+    },
+    "facts": {
+      "label": "Карточка проекта",
+      "clientLabel": "Клиент", "client": "«Вокруг Дома»",
+      "formatLabel": "Формат", "format": "Бренд и сайт полного цикла",
+      "roleLabel": "Роль DDC", "role": "Brand / art direction / UX/UI / frontend",
+      "stackLabel": "Контур", "stack": "Фирменный стиль · интерфейс · прототип",
+      "statusLabel": "Статус", "status": "Контентный прототип; запуск не подтверждён"
+    },
+    "cover": { "caption": "Контентный прототип / первый экран", "status": "Concept · 2026", "alt": "Первый экран прототипа сайта «Вокруг Дома»" },
+    "context": {
+      "label": "01 / Контекст",
+      "title": "Сайт нужен не вместо производства.<br>А как его продолжение.",
+      "lead": "Компания изготавливает заборы, ворота, навесы и другие конструкции для участка. Пользователю важно понять, что именно ей нужно, как устроен заказ и с чего начать разговор до звонка.",
+      "item1": { "title": "Много направлений", "body": "Восемь разных категорий, которые должны складываться в одно понятное предложение." },
+      "item2": { "title": "Недоверие к типовым сайтам", "body": "Общие обещания, повторяющиеся карточки и неподтверждённые цены не помогают выбрать." },
+      "item3": { "title": "Бренд до интерфейса", "body": "Знак, цвета, типографика и фотостиль задают то, как выглядит всё остальное." }
+    },
+    "work": {
+      "label": "02 / Работа",
+      "title": "От знака<br>до системы интерфейса.",
+      "item1": { "title": "Бренд и визуальные правила", "body": "Визуальная система строится от знака и мотива дома: тёмно-коричневая основа, зелёный акцент, светлые поверхности и понятные правила применения." },
+      "item2": { "title": "Структура предложения", "body": "Восемь направлений, факторы выбора, этапы работы, объяснение расчёта и первый полезный шаг для владельца участка." },
+      "item3": { "title": "UX/UI и фотоподача", "body": "Адаптивный интерфейс, реальные архивные фотографии с честной маркировкой и акцент на выборе решения." },
+      "item4": { "title": "Frontend-прототип", "body": "Семантическая вёрстка, мобильные состояния, форма обращения и технический каркас для следующего этапа." }
+    },
+    "decisions": {
+      "label": "03 / Решения",
+      "title": "Смысл раньше<br>декоративной оболочки.",
+      "item1": { "tag": "Основа бренда", "title": "Сохранить узнаваемость, обновить систему", "body": "Тёплые цвета, образ дома и название остаются. Цветовые роли, сетка и типографика адаптируются под цифровой продукт." },
+      "item2": { "tag": "Навигация", "title": "Объяснять выбор, а не только перечислять", "body": "Пользователь понимает назначение направления, исходные параметры и следующий шаг до запроса расчёта." },
+      "item3": { "tag": "Контент", "title": "Показывать только проверенные факты", "body": "Фотографии архива подписаны. Неподтверждённые цены, сроки, география и гарантии не выдаются за актуальные условия." },
+      "item4": { "tag": "Продолжение", "title": "Прототип как основа следующего релиза", "body": "После подтверждения услуг, условий, контактов и актуальных съёмок интерфейс можно развивать в публичный сайт." }
+    },
+    "flow": {
+      "label": "04 / Поток",
+      "title": "От участка<br>до заявки.",
+      "lead": "Интерфейс строится вокруг последовательного выбора, а не вокруг бесконечной фотогалереи.",
+      "step1": { "title": "Задача", "body": "Оградить участок, обустроить въезд или укрыть автомобиль." },
+      "step2": { "title": "Решение", "body": "Выбрать конструкцию и понять, от чего зависит внешний вид." },
+      "step3": { "title": "Пример", "body": "Сопоставить идею с реальными работами из портфолио." },
+      "step4": { "title": "Процесс", "body": "Понять этапы замера, расчёта, изготовления и монтажа." },
+      "step5": { "title": "Заявка", "body": "Отправить вводные и начать разговор о своём участке." }
+    },
+    "evidence": {
+      "label": "05 / Доказательства",
+      "title": "Что уже есть,<br>а что ещё впереди.",
+      "ready": { "title": "Уже собрано", "item1": "Визуальная система и адаптивный первый экран.", "item2": "Структура восьми направлений.", "item3": "Портфолио, процесс работы и блок стоимости.", "item4": "Форма обращения и мобильные действия." },
+      "confirmed": { "title": "Подтверждено проектом", "item1": "Собственное производство в Подмосковье.", "item2": "Канонический логотип и цвета бренда.", "item3": "Реальные фотографии работ из архива.", "item4": "Mobile-first подход и доступная структура." },
+      "pending": { "title": "Ждёт подтверждения", "item1": "Запуск сайта на публичном домене.", "item2": "География выезда и работы.", "item3": "Цены, сроки и гарантии.", "item4": "Актуальные съёмки и результаты заявок." }
+    },
+    "boundary": {
+      "title": "Основа собрана.<br>Запуск — следующий шаг.",
+      "p1": "Сейчас это контентный прототип, а не запущенный коммерческий сайт. Его ценность — в собранной структуре, визуальном языке и интерфейсе, готовых к следующему этапу.",
+      "item1": "Визуальный прототип проверялся локально.",
+      "item2": "Публичной production-версии и метрик пока нет.",
+      "item3": "После подтверждения фактов кейс можно расширить исходной задачей и результатом запуска."
+    },
+    "quote": { "text": "Сайт начинается не с первого экрана. Он начинается с <strong>решения, что именно</strong> человеку нужно построить на участке." },
+    "related": {
+      "title": "Другие кейсы", "label": "Ещё проекты DDC",
+      "arena": { "kicker": "Работающий продукт / поддержка", "title": "Arena Солнцево: сайт как рабочий узел", "body": "Школы, расписание, заявки, абонементы и развитие в MODX." },
+      "tlk": { "kicker": "Сайт / знания / графика", "title": "ТЛК: сайт, презентация и Книга логиста", "body": "Как соединить корпоративный сайт с системой профессиональных знаний." }
+    },
+    "footer": { "description": "Студия цифровых продуктов", "note": "Кейс «Вокруг Дома»" }
+  },
+  "en": {
+    "title": "Vokrug Doma — brand and website from scratch — DDC",
+    "description": "DDC case study: brand, service architecture, UX/UI and a responsive website prototype for a manufacturer of structures for homes and land.",
+    "skip": "Skip to content",
+    "menu": { "open": "Menu", "close": "Close" },
+    "nav": { "cases": "Work", "journal": "Journal", "dossier": "Dossier", "contact": "Contact" },
+    "cta": { "short": "Discuss a task", "title": "Starting a new<br>product from scratch?", "contact": "Discuss a task", "dossier": "Build a product dossier" },
+    "breadcrumbs": { "home": "DDC", "cases": "Work", "current": "Vokrug Doma" },
+    "hero": {
+      "kicker": "Brand / new website / prototype",
+      "title": "<span>Vokrug</span><em>Doma</em>",
+      "lead": "We built the basis for a new website for a manufacturer of structures for homes and land: from the mark and visual rules to eight service areas, user journeys and a responsive interface."
+    },
+    "facts": {
+      "label": "Project facts",
+      "clientLabel": "Client", "client": "Vokrug Doma",
+      "formatLabel": "Format", "format": "Full-cycle brand and website",
+      "roleLabel": "DDC role", "role": "Brand / art direction / UX/UI / frontend",
+      "stackLabel": "Surface", "stack": "Brand system · interface · prototype",
+      "statusLabel": "Status", "status": "Content prototype; launch unconfirmed"
+    },
+    "cover": { "caption": "Content prototype / first screen", "status": "Concept · 2026", "alt": "Vokrug Doma website prototype first screen" },
+    "context": {
+      "label": "01 / Context",
+      "title": "A website alongside production,<br>not instead of it.",
+      "lead": "The company manufactures fences, gates, canopies and other structures for a plot. Visitors need to understand what they need, how an order works and where the conversation starts before calling.",
+      "item1": { "title": "Many directions", "body": "Eight categories that must read as one clear offer." },
+      "item2": { "title": "Distrust of standard websites", "body": "Generic promises, repeated cards and unverified prices do not help people choose." },
+      "item3": { "title": "Brand before interface", "body": "The mark, colours, typography and photography set the tone for everything after them." }
+    },
+    "work": {
+      "label": "02 / Work",
+      "title": "From the mark<br>to an interface system.",
+      "item1": { "title": "Brand and visual rules", "body": "The visual system starts with the mark and the house motif: a dark-brown base, green accent, light surfaces and clear application rules." },
+      "item2": { "title": "Offer structure", "body": "Eight service areas, selection factors, delivery stages, quote explanation and a useful first step for a plot owner." },
+      "item3": { "title": "UX/UI and photography", "body": "A responsive interface, real archive photography with clear labelling, and a focus on choosing a solution." },
+      "item4": { "title": "Frontend prototype", "body": "Semantic markup, mobile states, an enquiry form and a technical foundation for the next stage." }
+    },
+    "decisions": {
+      "label": "03 / Decisions",
+      "title": "Meaning before<br>a decorative shell.",
+      "item1": { "tag": "Brand foundation", "title": "Keep recognition, update the system", "body": "Warm colours, the house motif and the name remain. Colour roles, grid and typography are adapted for a digital product." },
+      "item2": { "tag": "Navigation", "title": "Explain the choice, not only list options", "body": "Visitors understand the purpose, input parameters and next step before requesting a quote." },
+      "item3": { "tag": "Content", "title": "Show only verified facts", "body": "Archive photographs are labelled. Unconfirmed prices, timing, coverage and guarantees are not presented as current terms." },
+      "item4": { "tag": "Continuation", "title": "A prototype as the base for the next release", "body": "Once services, terms, contacts and current photography are confirmed, the interface can evolve into a public website." }
+    },
+    "flow": {
+      "label": "04 / Flow",
+      "title": "From a plot<br>to an enquiry.",
+      "lead": "The interface is organised around progressive choice, not an endless photo gallery.",
+      "step1": { "title": "Task", "body": "Enclose a plot, improve the entrance or shelter a car." },
+      "step2": { "title": "Solution", "body": "Choose a structure and understand what defines its appearance." },
+      "step3": { "title": "Example", "body": "Compare the idea with real work from the portfolio." },
+      "step4": { "title": "Process", "body": "Understand measurement, quotation, manufacturing and installation." },
+      "step5": { "title": "Enquiry", "body": "Send project inputs and start a conversation about the plot." }
+    },
+    "evidence": {
+      "label": "05 / Evidence",
+      "title": "What exists,<br>and what comes next.",
+      "ready": { "title": "Already built", "item1": "The visual system and responsive first screen.", "item2": "An architecture for eight directions.", "item3": "Portfolio, working process and a pricing section.", "item4": "An enquiry form and mobile actions." },
+      "confirmed": { "title": "Confirmed by the project", "item1": "Own production in the Moscow region.", "item2": "The canonical logo and brand colours.", "item3": "Real work photography from the archive.", "item4": "A mobile-first approach and accessible structure." },
+      "pending": { "title": "Awaiting confirmation", "item1": "Launch on a public domain.", "item2": "Service coverage and travel area.", "item3": "Prices, timing and guarantees.", "item4": "Current production photography and enquiry results." }
+    },
+    "boundary": {
+      "title": "The basis is built.<br>Launch is next.",
+      "p1": "This is currently a content prototype, not a launched commercial website. Its value is the assembled structure, visual language and interface, ready for the next stage.",
+      "item1": "The visual prototype was validated locally.",
+      "item2": "There is no public production version or performance data yet.",
+      "item3": "Once the facts are confirmed, the case can be extended with the original task and launch outcome."
+    },
+    "quote": { "text": "A website does not begin with the first screen. It begins with <strong>deciding what</strong> a person actually needs to build on their plot." },
+    "related": {
+      "title": "Other work", "label": "More DDC projects",
+      "arena": { "kicker": "Live product / support", "title": "Arena Solntsevo: a website as an operating node", "body": "Schools, schedules, enquiries, subscriptions and MODX development." },
+      "tlk": { "kicker": "Website / knowledge / graphics", "title": "TLK: website, presentation and Logistics Book", "body": "How to connect a corporate website with professional knowledge." }
+    },
+    "footer": { "description": "Digital product studio", "note": "Vokrug Doma case study" }
+  }
+}
+  </script>
+  <script src="../cases.js"></script>
+</body>
+</html>

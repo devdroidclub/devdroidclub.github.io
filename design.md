@@ -83,6 +83,14 @@ appear ad hoc outside the token block.
 - Selected work contains Arena, TLK/PacificLog and Vokrug Doma in an asymmetric
   editorial grid. Each cover reveals an approved monochrome project capture on
   hover or keyboard focus; captions and partner attribution remain readable.
+  Every project connects to a longer `/cases/<project>/` dossier and, where
+  verified, to its public website.
+- Case pages extend the Product Dossier language into evidence-led project
+  documents: large monochrome project capture, dark facts panel, context and
+  decision sections, a signal-orange product-flow band, three evidence columns,
+  explicit limits and a related-project footer. `cases/cases.css` reuses the
+  Journal header/footer primitives rather than introducing a second global
+  navigation system.
 - Capabilities use open rows that turn into dark signal rows on hover/focus.
   Dossier, AI, process, engagement and principle groups use the original DDC
   icon system rather than decorative numbering.
@@ -114,6 +122,9 @@ appear ad hoc outside the token block.
 - No fabricated metrics, testimonials, clients, awards, team size or promises.
 - Arena and TLK may use their existing public links. Do not add outcomes,
   metrics or details without owner confirmation.
+- Case pages explicitly distinguish public evidence, owner-confirmed context and
+  unverified limits. Vokrug Doma is presented as a content prototype until a
+  public production launch is confirmed; do not describe it as a live site.
 - Telegram bot stays generic until a verified public case is supplied.
 - Preserve the established email, Telegram and GitHub contacts.
 - Russian is the default language; an explicitly saved English preference is

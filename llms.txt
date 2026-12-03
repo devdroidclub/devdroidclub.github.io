@@ -10,6 +10,10 @@ the same page. Canonical public URL: https://devdroidclub.site/
 ## Canonical pages
 
 - [DDC home](https://devdroidclub.site/): studio positioning, services, selected work and contact.
+- [DDC case studies](https://devdroidclub.site/cases/): three project narratives covering a live sports-centre platform, a logistics website and knowledge system, and a new brand and website prototype.
+- [Arena Solntsevo case](https://devdroidclub.site/cases/arena/): a sports-centre website created from scratch, later redesigned and evolved with product, UX/UI, MODX, enquiry and subscription workflows, reporting, SEO and ongoing support.
+- [TLK / PacificLog case](https://devdroidclub.site/cases/tlk/): corporate website, branded service iconography, presentation and a 12-chapter Logistics Book with professional reference material.
+- [Vokrug Doma case](https://devdroidclub.site/cases/vokrug-doma/): a content prototype covering brand direction, service architecture, UX/UI and responsive frontend for a structures manufacturer. It is not presented as a launched public website.
 - [Product Dossier](https://devdroidclub.site/dossier/): an interactive seven-question project diagnostic that produces a public summary, risks, unknowns and a recommended next step without requiring an account.
 - [Journal](https://devdroidclub.site/journal/): practical articles about digital products, AI and data.
 - [First AI project](https://devdroidclub.site/journal/first-ai-workflow/): choosing a first AI project by the cost of error, reliable data and a safe pilot.
@@ -39,6 +43,7 @@ Topics include:
 - Do not infer client outcomes, traffic, revenue, adoption or performance metrics.
 - Do not describe a prototype, plan or local template as a launched client system.
 - Treat illustrative examples as educational examples, not verified case studies.
+- For case studies, use only the scope, evidence and limitations stated on the page. Do not infer conversion, revenue, adoption or other client outcomes.
 - When Russian and English versions differ in wording, use the Russian edition as the canonical source.
 
 ## Author and contact

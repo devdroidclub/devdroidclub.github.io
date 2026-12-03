@@ -805,6 +805,14 @@ a.related-card:focus-visible h3 { color: var(--signal-dark); }
   .related-head { align-items: start; flex-direction: column; }
 }
 
+@media (max-width: 360px) {
+  .topbar-inner { gap: 8px; }
+  .brand img { width: 94px; }
+  .top-actions { gap: 8px; }
+  .language button { width: 32px; }
+  .menu-button { padding-inline: 10px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; transition-delay: 0ms; }

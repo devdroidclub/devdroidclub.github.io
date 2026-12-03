@@ -586,6 +586,13 @@
       font-size: 13px;
       text-decoration: none;
     }
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      align-items: center;
+    }
+    .project-link--site { color: var(--muted); }
     .project-link::after { content: "↗"; }
     .partners {
       display: grid;
@@ -1339,7 +1346,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
         <ul>
           <li><a href="#model" data-i18n="nav.approach">Подход</a></li>
-          <li><a href="#work" data-i18n="nav.work">Проекты</a></li>
+          <li><a href="cases/" data-i18n="nav.work">Кейсы</a></li>
           <li><a href="dossier/" data-i18n="nav.dossier">Досье</a></li>
           <li><a href="#services" data-i18n="nav.services">Возможности</a></li>
           <li><a href="#process" data-i18n="nav.process">Процесс</a></li>
@@ -1373,7 +1380,7 @@
             </div>
             <div class="hero-actions">
               <a class="button button--signal" href="#contact" data-i18n="cta">Обсудить задачу</a>
-              <a class="text-link" href="#work" data-i18n="hero.secondary">Посмотреть проекты</a>
+              <a class="text-link" href="cases/" data-i18n="hero.secondary">Посмотреть кейсы</a>
             </div>
           </div>
         </div>
@@ -1639,7 +1646,7 @@
             <p data-i18n="footer.navigation">Навигация</p>
             <ul>
               <li><a href="#model" data-i18n="nav.approach">Подход</a></li>
-              <li><a href="#work" data-i18n="nav.work">Проекты</a></li>
+              <li><a href="cases/" data-i18n="nav.work">Кейсы</a></li>
               <li><a href="dossier/" data-i18n="nav.dossier">Досье</a></li>
               <li><a href="#services" data-i18n="nav.services">Возможности</a></li>
               <li><a href="#process" data-i18n="nav.process">Процесс</a></li>
@@ -1717,12 +1724,12 @@
           menu: "Меню",
           close: "Закрыть",
           cta: "Обсудить задачу",
-          nav: { approach: "Подход", work: "Проекты", dossier: "Досье", services: "Возможности", process: "Процесс", journal: "Журнал", contact: "Контакт" },
+          nav: { approach: "Подход", work: "Кейсы", dossier: "Досье", services: "Возможности", process: "Процесс", journal: "Журнал", contact: "Контакт" },
           hero: {
             title: '<span class="title-line">От бизнес-задачи</span><span class="title-line">до <em>работающего</em></span><span class="title-line">цифрового продукта.</span>',
             body: "Проектируем и разрабатываем сайты, сервисы и внутренние инструменты для бизнеса. Разбираемся в задаче, собираем решение и остаёмся рядом, когда продукту нужны изменения.",
             services: "Продуктовая работа · UX/UI · Разработка сайтов · Мобильные продукты · ИИ и автоматизация · Данные",
-            secondary: "Посмотреть проекты",
+            secondary: "Посмотреть кейсы",
             status1: "Задача и ограничения — до выбора технологий",
             status2: "Дизайн и разработка в одной команде",
             status3: "Новый продукт или развитие существующего"
@@ -1745,7 +1752,8 @@
             label: "Проекты",
             title: "Продукты и системы,<br>с которыми мы работаем.",
             intro: "Развиваем действующие продукты, проектируем новые интерфейсы и подключаем профильную экспертизу там, где она нужна.",
-            partners: "Партнёрская экспертиза"
+            partners: "Партнёрская экспертиза",
+            case: "Открыть кейс"
           },
           capabilities: {
             label: "Возможности",
@@ -1827,7 +1835,7 @@
             title: '<span class="title-line">From a business problem</span><span class="title-line">to a <em>working</em></span><span class="title-line">digital product.</span>',
             body: "We design and build websites, services and internal tools for business. We understand the task, shape the solution and stay involved when the product needs to change.",
             services: "Product work · UX/UI · Web development · Mobile products · AI & automation · Data",
-            secondary: "View projects",
+            secondary: "View case studies",
             status1: "Context and constraints before technology",
             status2: "Design and engineering in one team",
             status3: "New products and existing systems"
@@ -1850,7 +1858,8 @@
             label: "Work",
             title: "Products and systems<br>we work with.",
             intro: "We evolve live products, design new interfaces and bring in specialist expertise where the task requires it.",
-            partners: "Partner expertise"
+            partners: "Partner expertise",
+            case: "Open case study"
           },
           capabilities: {
             label: "Capabilities",
@@ -1931,10 +1940,11 @@
           projects: [
             {
               title: "Arena Солнцево",
-              type: "Цифровой продукт / развитие и поддержка",
-              body: "Развиваем цифровую платформу спортивного комплекса: продуктовые улучшения, UX/UI, формы заявок, SEO-шаблоны и поддержку работающего сайта.",
-              facts: ["Продуктовое управление", "UX/UI · MODX", "Разработка · поддержка"],
+              type: "Создание с нуля / редизайн / развитие",
+              body: "Сначала создали сайт спортивного комплекса с нуля, затем прошли редизайн и продолжили развитие: школы, расписание, заявки, абонементы и поддержка.",
+              facts: ["Создание и редизайн", "UX/UI · MODX", "Разработка · поддержка"],
               shot: "assets/projects/arena-hover.png",
+              case: "cases/arena/",
               link: "https://arena-solntsevo.ru",
               linkLabel: "Сайт Арены"
             },
@@ -1944,6 +1954,7 @@
               body: "Разработали сайт Тихоокеанской логистической компании и брендовую иконографию сервисов. Внутри цифрового направления собрали адаптивную «Книгу логиста»: главы, поиск, закладки и печатную версию.",
               facts: ["Разработка сайтов", "Брендовая иконография", "UX/UI · цифровая книга"],
               shot: "assets/projects/tlk-hover.png",
+              case: "cases/tlk/",
               link: "https://pacificlog.ru",
               linkLabel: "Сайт ТЛК"
             },
@@ -1953,8 +1964,7 @@
               body: "Полная разработка сайта для производителя конструкций для дома и участка: дизайн логотипа и бренда, визуальная система, структура, адаптивный интерфейс и разработка.",
               facts: ["Бренд и логотип", "Арт-дирекшн · UX/UI", "Разработка интерфейса"],
               shot: "assets/projects/vokrug-hover.png",
-              link: "https://devdroidclub.site/vokrug-doma/",
-              linkLabel: "Сайт «Вокруг дома»"
+              case: "cases/vokrug-doma/"
             }
           ],
           partners: [
@@ -2017,10 +2027,11 @@
           projects: [
             {
               title: "Arena Solntsevo",
-              type: "Digital product / development & support",
-              body: "We evolve the sports centre’s digital platform: product improvements, UX/UI, enquiry forms, SEO templates and ongoing support for the live website.",
-              facts: ["Product management", "UX/UI · MODX", "Development · Support"],
+              type: "New build / redesign / evolution",
+              body: "We first built the sports centre’s website from scratch, then redesigned it and continued evolving schools, schedules, enquiries, subscriptions and support.",
+              facts: ["Build and redesign", "UX/UI · MODX", "Development · Support"],
               shot: "assets/projects/arena-hover.png",
+              case: "cases/arena/",
               link: "https://arena-solntsevo.ru",
               linkLabel: "Arena website"
             },
@@ -2030,6 +2041,7 @@
               body: "We developed Pacific Logistics Company’s website and a branded icon system for its services. Within the digital direction, we built the responsive Logistics Handbook: chapters, search, bookmarks and a print version.",
               facts: ["Web development", "Brand iconography", "UX/UI · Digital handbook"],
               shot: "assets/projects/tlk-hover.png",
+              case: "cases/tlk/",
               link: "https://pacificlog.ru",
               linkLabel: "TLK website"
             },
@@ -2039,8 +2051,7 @@
               body: "Full website development for a manufacturer of structures for homes and land: logo and brand design, visual system, content structure, responsive interface and frontend.",
               facts: ["Brand & logo", "Art direction · UX/UI", "Frontend development"],
               shot: "assets/projects/vokrug-hover.png",
-              link: "https://devdroidclub.site/vokrug-doma/",
-              linkLabel: "Vokrug Doma website"
+              case: "cases/vokrug-doma/"
             }
           ],
           partners: [
@@ -2142,7 +2153,10 @@
               <p>${escapeHTML(project.body)}</p>
               <div class="project-facts">
                 ${project.facts.map((fact) => `<p>${escapeHTML(fact)}</p>`).join("")}
-                <a class="project-link" href="${project.link}" target="_blank" rel="noopener">${escapeHTML(project.linkLabel)}</a>
+                <div class="project-links">
+                  <a class="project-link" href="${escapeHTML(project.case)}">${escapeHTML(copy[lang].work.case)}</a>
+                  ${project.link ? `<a class="project-link project-link--site" href="${escapeHTML(project.link)}" target="_blank" rel="noopener">${escapeHTML(project.linkLabel)}</a>` : ""}
+                </div>
               </div>
             </div>
           </article>

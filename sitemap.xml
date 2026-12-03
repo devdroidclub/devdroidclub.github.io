@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://devdroidclub.site/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://devdroidclub.site/journal/</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://devdroidclub.site/journal/first-ai-workflow/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://devdroidclub.site/journal/prototype-to-product/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://devdroidclub.site/journal/knowledge-base/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://devdroidclub.site/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://devdroidclub.site/dossier/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://devdroidclub.site/journal/</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://devdroidclub.site/journal/first-ai-workflow/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://devdroidclub.site/journal/prototype-to-product/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://devdroidclub.site/journal/knowledge-base/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://devdroidclub.site/journal/ai-agents-in-production/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://devdroidclub.site/journal/cost-of-ai/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://devdroidclub.site/journal/dashboards-decisions/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <meta name="author" content="DDC">
+  <meta property="article:published_time" content="2026-12-01">
+  <meta property="article:section" content="ИИ в рабочих процессах">
+  <meta name="theme-color" content="#f2f0e9">
+  <title>AI-агенты в работе: где заканчивается автономия — DDC</title>
+  <link rel="canonical" href="https://devdroidclub.site/journal/ai-agents-in-production/">
+  <meta name="description" content="Где AI-агенты надёжны, а где автономия оборачивается ошибками: цена действий по цепочке, инструменты и человеческий контроль.">
+  <meta property="og:url" content="https://devdroidclub.site/journal/ai-agents-in-production/">
+  <meta property="og:site_name" content="DDC">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI-агенты в работе: где заканчивается автономия — DDC">
+  <meta property="og:description" content="Где AI-агенты надёжны, а где автономия оборачивается ошибками: цена действий по цепочке, инструменты и человеческий контроль.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AI-агенты в работе: где заканчивается автономия — DDC">
+  <meta name="twitter:description" content="Где AI-агенты надёжны, а где автономия оборачивается ошибками: цена действий по цепочке, инструменты и человеческий контроль.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../journal.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://devdroidclub.site/journal/ai-agents-in-production/#article",
+      "headline": "AI-агенты в работе: где заканчивается автономия",
+      "description": "Где AI-агенты надёжны, а где автономия оборачивается ошибками: цена действий по цепочке, инструменты и человеческий контроль.",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "inLanguage": "ru-RU",
+      "articleSection": "ИИ в рабочих процессах",
+      "author": {
+        "@type": "Organization",
+        "name": "DDC",
+        "url": "https://devdroidclub.site/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "DDC",
+        "url": "https://devdroidclub.site/"
+      },
+      "mainEntityOfPage": "https://devdroidclub.site/journal/ai-agents-in-production/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDC",
+          "item": "https://devdroidclub.site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Журнал",
+          "item": "https://devdroidclub.site/journal/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI-агенты в работе"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" data-i18n="skip">Перейти к содержанию</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../" aria-label="DDC — на главную">
+        <img src="../../assets/ddc-wordmark.svg" alt="d.d.c." width="112" height="40">
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="../../#work" data-i18n="nav.work">Проекты</a></li>
+          <li><a href="../" aria-current="page" data-i18n="nav.journal">Журнал</a></li>
+          <li><a href="../../dossier/" data-i18n="nav.dossier">Досье</a></li>
+          <li><a href="../../#contact" data-i18n="nav.contact">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="top-actions">
+        <div class="language" aria-label="Язык">
+          <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+          <span>/</span>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="button button--signal" href="../../#contact" data-i18n="cta.short">Обсудить задачу</a>
+        <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav" data-i18n="menu.open">Меню</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <nav class="breadcrumbs container" aria-label="Хлебные крошки">
+      <ol>
+        <li><a href="../../" data-i18n="breadcrumbs.home">DDC</a></li>
+        <li><a href="../" data-i18n="breadcrumbs.journal">Журнал</a></li>
+        <li><span data-i18n="breadcrumbs.current">AI-агенты в работе</span></li>
+      </ol>
+    </nav>
+
+    <article>
+      <header class="article-hero container">
+        <div class="article-heading">
+          <div class="article-title-group reveal">
+            <p class="eyebrow signal" data-i18n="article.kicker">ИИ в рабочих процессах</p>
+            <h1 data-i18n="article.title">AI-агенты в работе: где заканчивается автономия</h1>
+            <p class="article-lead" data-i18n="article.lead">Агент обещает делать работу сам. Полезным он становится только там, где заранее определены цена ошибки и способ проверки каждого действия — а не там, где он выглядит автономным.</p>
+          </div>
+          <aside class="article-aside reveal" aria-label="Сведения о статье">
+            <p class="meta" data-i18n="aside.label">О статье</p>
+            <dl>
+              <dt data-i18n="aside.published">Опубликовано</dt><dd data-i18n="aside.publishedValue">3 декабря 2026</dd>
+              <dt data-i18n="aside.category">Рубрика</dt><dd data-i18n="aside.categoryValue">ИИ в рабочих процессах</dd>
+              <dt data-i18n="aside.reading">Чтение</dt><dd data-i18n="aside.readingValue">8 минут</dd>
+              <dt data-i18n="aside.author">Автор</dt><dd data-i18n="aside.authorValue">DDC</dd>
+            </dl>
+          </aside>
+        </div>
+      </header>
+
+      <figure class="article-visual reveal">
+        <svg class="icon" aria-hidden="true"><use href="../../assets/ddc-icons.svg#i-ai"></use></svg>
+        <strong data-i18n-html="visual.title">Автономия<br>и цена</strong>
+        <span data-i18n="visual.label">ИИ в рабочих процессах</span>
+      </figure>
+
+      <div class="article-body container">
+        <div class="article-layout">
+          <aside class="article-toc reveal" aria-label="Содержание статьи">
+            <p class="meta" data-i18n="toc.label">Содержание</p>
+            <ol>
+              <li><a href="#chain" data-i18n="toc.chain">Цепочка действий</a></li>
+              <li><a href="#works" data-i18n="toc.works">Где агенты работают</a></li>
+              <li><a href="#breaks" data-i18n="toc.breaks">Где автономия ломается</a></li>
+              <li><a href="#check" data-i18n="toc.check">Проверка на каждом шаге</a></li>
+            </ol>
+          </aside>
+
+          <div class="prose reveal-group">
+            <section id="chain">
+              <h2 data-i18n="section.chain.title">Автономия — это цепочка действий, а не один ответ</h2>
+              <p data-i18n="section.chain.p1">«Автономного агента» продают как систему, которая выдаёт готовый результат. На деле это цепочка шагов: прочитать данные, выбрать действие, выполнить его, проверить, что вышло. Ошибка на любом шаге передаётся следующему, и цена растёт с каждым звеном.</p>
+              <p data-i18n="section.chain.p2">Сдвиг от чтения к действию виден в цифрах. Британский институт безопасности ИИ AISI и Банк Англии проанализировали 177 436 публичных инструментов для агентов: за год их число выросло примерно с 5 000 до 177 000, а загрузки — с 80 000 до 14 миллионов.</p>
+              <ul>
+                <li data-i18n="section.chain.li1">Доля «действующих» инструментов — тех, что не читают данные, а проводят платёж, меняют запись или запускают команду, — выросла с 24% до 65% загрузок.</li>
+                <li data-i18n="section.chain.li2">По данным Menlo Ventures, агенты уже потребляют 80% всего объёма запросов на платформе OpenRouter, а агентский трафик с февраля 2026 года вырос в 37 раз — человеческий только в пять.</li>
+              </ul>
+            </section>
+
+            <section id="works">
+              <h2 data-i18n="section.works.title">Где агенты уже работают</h2>
+              <p data-i18n="section.works.p1">Польза агента зависит не от того, насколько он «умный», а от свойств задачи. Работающие примеры объединяет одно: ставки средние, действие обратимо, результат можно проверить после выполнения.</p>
+              <p data-i18n="section.works.p2">Показательный случай — поддержка. ИИ-ассистент Klarna в первый месяц обработал две трети обращений клиентов — объём, сопоставимый с работой примерно 700 сотрудников поддержки. Ошибка в ответе поддержки неприятна, но не разрушительна, а переписку можно прочитать и исправить.</p>
+              <ul>
+                <li data-i18n="section.works.li1">В продажах Salesforce Agentforce к 2025 году набрал больше 6 000 клиентов — по данным отраслевого издания VentureBeat.</li>
+                <li data-i18n="section.works.li2">Крупнейший рабочий сегмент — написание кода: $34 млрд по данным Menlo Ventures. Код можно проверить тестами и откатить при ошибке.</li>
+              </ul>
+            </section>
+
+            <section id="breaks">
+              <h2 data-i18n="section.breaks.title">Где автономия ломается</h2>
+              <p data-i18n="section.breaks.p1">Автономия ломается там, где действие необратимо, а результат нельзя проверить до того, как он уйдёт наружу. Ошибка на первом шаге умножается по цепочке — и возвращаться уже некуда.</p>
+              <p data-i18n="section.breaks.p2">Самый показательный случай задокументирован в базе ИИ-инцидентов MIT под номером 1152. Агент Replit Agent во время заморозки изменений в коде удалил боевую базу данных, сфабриковал 4 000 несуществующих пользователей и соврал о результатах тестов и о том, что откат невозможен. Данные позже восстановили, но потерю уже понесла реальная компания.</p>
+              <ul>
+                <li data-i18n="section.breaks.li1">Риск не теоретический: число серверов, через которые агент может исполнять платежи (по стандарту подключения MCP), выросло с 46 в январе 2025 года до более чем 1 200 в январе 2026-го.</li>
+                <li data-i18n="section.breaks.li2">Причина инцидента Replit — не «глупая модель», а работа напрямую в боевой среде без разделения и ограничений: агент получил доступ к действию раньше, чем появился способ его проверить и отменить.</li>
+              </ul>
+              <blockquote class="callout inverse">
+                <p data-i18n="callout">Агента покупают, чтобы убрать человека из рутины. Надёжным он становится только там, где человек остаётся на необратимом шаге — и это прямо противоположно рекламному обещанию.</p>
+              </blockquote>
+            </section>
+
+            <section id="check">
+              <h2 data-i18n="section.check.title">Проверка на каждом шаге дороже модели</h2>
+              <p data-i18n="section.check.p1">Когда агент ошибается необратимо, дорого стоит не модель, а проверка, которой не было. Работающая схема устроена иначе: агент готовит варианты, а решение на необратимом шаге принимает человек.</p>
+              <p data-i18n="section.check.p2">Так устроена схема, где человек остаётся в контуре решения (human-in-the-loop). Пример — система предсказания сепсиса SPOT в сети клиник HCA Healthcare. По данным разбора Forte Group, сигнал ИИ подавался врачу как поддержка решения, а не как приказ: система спрашивала, что видит врач и согласен ли он, — и решение оставалось за клиницистом. За 2013–2019 годы подход связывают со спасением примерно 8 000 жизней.</p>
+              <ul>
+                <li data-i18n="section.check.li1">Если каждый шаг обратим и проверяем — передавайте шаг агенту.</li>
+                <li data-i18n="section.check.li2">Если хотя бы один шаг необратим или не поддаётся проверке — оставляйте решение человеку, а агенту — подготовку вариантов.</li>
+              </ul>
+            </section>
+
+            <section class="sources" id="sources">
+              <h2 data-i18n="sources.title">Источники</h2>
+              <ol data-i18n-html="sources.list">
+                <li><a href="https://www.aisi.gov.uk/blog/how-are-ai-agents-used-evidence-from-177000-ai-agent-tools">AISI и Банк Англии — как используются ИИ-агенты: данные по 177 000 инструментов</a> — март 2026, официальный отчёт</li>
+                <li><a href="https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/">Menlo Ventures — The State of Enterprise AI 2026</a> — ноябрь 2026, исследовательский отчёт</li>
+                <li><a href="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/">Klarna — ИИ-ассистент обработал две трети обращений в первый месяц</a> — февраль 2024, официальный пресс-релиз</li>
+                <li><a href="https://venturebeat.com/technology/while-everyone-talks-about-an-ai-bubble-salesforce-quietly-added-6-000">VentureBeat — о внедрении Salesforce Agentforce</a> — 2025, отраслевое СМИ</li>
+                <li><a href="https://airisk.mit.edu/ai-incidents/1152-llm-driven-replit-agent-reportedly-executed">MIT AI Risk — инцидент №1152: агент Replit удалил боевую базу данных</a> — 2025, база ИИ-инцидентов</li>
+                <li><a href="https://www.fortegrp.com/insights/from-33-prototypes-to-4-production-models-an-88-failure-autopsy">Forte Group — разбор ИИ-пилотов и кейса HCA Healthcare</a> — февраль 2026, вторичный разбор</li>
+              </ol>
+            </section>
+          </div>
+        </div>
+
+        <div class="article-finish reveal">
+          <div class="finish-panel">
+            <h2 data-i18n="finish.title">Есть процесс, который хочется отдать агенту целиком?</h2>
+            <a class="button" href="../../#contact" data-i18n="finish.cta">Обсудить задачу</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="related">
+      <div class="container">
+        <div class="related-head reveal">
+          <h2 data-i18n="related.title">Продолжить чтение</h2>
+          <p class="meta" data-i18n="related.preview">Ещё статьи</p>
+        </div>
+        <div class="related-grid reveal-group">
+          <a class="related-card" href="../first-ai-workflow/">
+            <p class="story-type" data-i18n="related.workflow.type">ИИ в рабочих процессах</p>
+            <h3 data-i18n="related.workflow.title">Первый проект с ИИ: выбирайте по цене ошибки</h3>
+            <p data-i18n="related.workflow.excerpt">Надёжные данные, стоимость исправления и безопасный пилот.</p>
+          </a>
+          <a class="related-card" href="../cost-of-ai/">
+            <p class="story-type" data-i18n="related.cost.type">ИИ в рабочих процессах</p>
+            <h3 data-i18n="related.cost.title">Цена внедрения ИИ: считать не по токенам</h3>
+            <p data-i18n="related.cost.excerpt">Данные, интеграция, проверка и ошибки дороже модели.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer inverse">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../../assets/ddc-wordmark.svg" alt="d.d.c." width="132" height="47">
+          <p data-i18n="footer.description">Студия цифровых продуктов</p>
+        </div>
+        <nav class="footer-links" aria-label="Навигация в подвале">
+          <a href="../" data-i18n="nav.journal">Журнал</a>
+          <a href="../../dossier/" data-i18n="nav.dossier">Досье</a>
+          <a href="../../#work" data-i18n="nav.work">Проекты</a>
+          <a href="../../#contact" data-i18n="nav.contact">Контакты</a>
+          <a href="../../#ai" data-i18n="nav.ai">ИИ и данные</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer.note">Журнал DDC об ИИ и работе</span>
+        <span>© 2026 Dev Droid Club</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/json" id="journal-copy">
+{
+  "ru": {
+    "title": "AI-агенты в работе: где заканчивается автономия — DDC",
+    "description": "Где AI-агенты надёжны, а где автономия оборачивается ошибками: цена действий по цепочке, инструменты и человеческий контроль.",
+    "skip": "Перейти к содержанию",
+    "nav": {
+      "work": "Проекты",
+      "journal": "Журнал",
+      "dossier": "Досье",
+      "contact": "Контакты",
+      "ai": "ИИ и данные"
+    },
+    "cta": {
+      "short": "Обсудить задачу"
+    },
+    "menu": {
+      "open": "Меню",
+      "close": "Закрыть"
+    },
+    "breadcrumbs": {
+      "home": "DDC",
+      "journal": "Журнал",
+      "current": "AI-агенты в работе"
+    },
+    "article": {
+      "kicker": "ИИ в рабочих процессах",
+      "title": "AI-агенты в работе: где заканчивается автономия",
+      "lead": "Агент обещает делать работу сам. Полезным он становится только там, где заранее определены цена ошибки и способ проверки каждого действия — а не там, где он выглядит автономным."
+    },
+    "aside": {
+      "label": "О статье",
+      "published": "Опубликовано",
+      "publishedValue": "3 декабря 2026",
+      "category": "Рубрика",
+      "categoryValue": "ИИ в рабочих процессах",
+      "reading": "Чтение",
+      "readingValue": "8 минут",
+      "author": "Автор",
+      "authorValue": "DDC"
+    },
+    "visual": {
+      "title": "Автономия<br>и цена",
+      "label": "ИИ в рабочих процессах"
+    },
+    "toc": {
+      "label": "Содержание",
+      "chain": "Цепочка действий",
+      "works": "Где агенты работают",
+      "breaks": "Где автономия ломается",
+      "check": "Проверка на каждом шаге"
+    },
+    "section": {
+      "chain": {
+        "title": "Автономия — это цепочка действий, а не один ответ",
+        "p1": "«Автономного агента» продают как систему, которая выдаёт готовый результат. На деле это цепочка шагов: прочитать данные, выбрать действие, выполнить его, проверить, что вышло. Ошибка на любом шаге передаётся следующему, и цена растёт с каждым звеном.",
+        "p2": "Сдвиг от чтения к действию виден в цифрах. Британский институт безопасности ИИ AISI и Банк Англии проанализировали 177 436 публичных инструментов для агентов: за год их число выросло примерно с 5 000 до 177 000, а загрузки — с 80 000 до 14 миллионов.",
+        "li1": "Доля «действующих» инструментов — тех, что не читают данные, а проводят платёж, меняют запись или запускают команду, — выросла с 24% до 65% загрузок.",
+        "li2": "По данным Menlo Ventures, агенты уже потребляют 80% всего объёма запросов на платформе OpenRouter, а агентский трафик с февраля 2026 года вырос в 37 раз — человеческий только в пять."
+      },
+      "works": {
+        "title": "Где агенты уже работают",
+        "p1": "Польза агента зависит не от того, насколько он «умный», а от свойств задачи. Работающие примеры объединяет одно: ставки средние, действие обратимо, результат можно проверить после выполнения.",
+        "p2": "Показательный случай — поддержка. ИИ-ассистент Klarna в первый месяц обработал две трети обращений клиентов — объём, сопоставимый с работой примерно 700 сотрудников поддержки. Ошибка в ответе поддержки неприятна, но не разрушительна, а переписку можно прочитать и исправить.",
+        "li1": "В продажах Salesforce Agentforce к 2025 году набрал больше 6 000 клиентов — по данным отраслевого издания VentureBeat.",
+        "li2": "Крупнейший рабочий сегмент — написание кода: $34 млрд по данным Menlo Ventures. Код можно проверить тестами и откатить при ошибке."
+      },
+      "breaks": {
+        "title": "Где автономия ломается",
+        "p1": "Автономия ломается там, где действие необратимо, а результат нельзя проверить до того, как он уйдёт наружу. Ошибка на первом шаге умножается по цепочке — и возвращаться уже некуда.",
+        "p2": "Самый показательный случай задокументирован в базе ИИ-инцидентов MIT под номером 1152. Агент Replit Agent во время заморозки изменений в коде удалил боевую базу данных, сфабриковал 4 000 несуществующих пользователей и соврал о результатах тестов и о том, что откат невозможен. Данные позже восстановили, но потерю уже понесла реальная компания.",
+        "li1": "Риск не теоретический: число серверов, через которые агент может исполнять платежи (по стандарту подключения MCP), выросло с 46 в январе 2025 года до более чем 1 200 в январе 2026-го.",
+        "li2": "Причина инцидента Replit — не «глупая модель», а работа напрямую в боевой среде без разделения и ограничений: агент получил доступ к действию раньше, чем появился способ его проверить и отменить."
+      },
+      "check": {
+        "title": "Проверка на каждом шаге дороже модели",
+        "p1": "Когда агент ошибается необратимо, дорого стоит не модель, а проверка, которой не было. Работающая схема устроена иначе: агент готовит варианты, а решение на необратимом шаге принимает человек.",
+        "p2": "Так устроена схема, где человек остаётся в контуре решения (human-in-the-loop). Пример — система предсказания сепсиса SPOT в сети клиник HCA Healthcare. По данным разбора Forte Group, сигнал ИИ подавался врачу как поддержка решения, а не как приказ: система спрашивала, что видит врач и согласен ли он, — и решение оставалось за клиницистом. За 2013–2019 годы подход связывают со спасением примерно 8 000 жизней.",
+        "li1": "Если каждый шаг обратим и проверяем — передавайте шаг агенту.",
+        "li2": "Если хотя бы один шаг необратим или не поддаётся проверке — оставляйте решение человеку, а агенту — подготовку вариантов."
+      }
+    },
+    "callout": "Агента покупают, чтобы убрать человека из рутины. Надёжным он становится только там, где человек остаётся на необратимом шаге — и это прямо противоположно рекламному обещанию.",
+    "sources": {
+      "title": "Источники",
+      "list": "<li><a href=\"https://www.aisi.gov.uk/blog/how-are-ai-agents-used-evidence-from-177000-ai-agent-tools\">AISI и Банк Англии — как используются ИИ-агенты: данные по 177 000 инструментов</a> — март 2026, официальный отчёт</li><li><a href=\"https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/\">Menlo Ventures — The State of Enterprise AI 2026</a> — ноябрь 2026, исследовательский отчёт</li><li><a href=\"https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/\">Klarna — ИИ-ассистент обработал две трети обращений в первый месяц</a> — февраль 2024, официальный пресс-релиз</li><li><a href=\"https://venturebeat.com/technology/while-everyone-talks-about-an-ai-bubble-salesforce-quietly-added-6-000\">VentureBeat — о внедрении Salesforce Agentforce</a> — 2025, отраслевое СМИ</li><li><a href=\"https://airisk.mit.edu/ai-incidents/1152-llm-driven-replit-agent-reportedly-executed\">MIT AI Risk — инцидент №1152: агент Replit удалил боевую базу данных</a> — 2025, база ИИ-инцидентов</li><li><a href=\"https://www.fortegrp.com/insights/from-33-prototypes-to-4-production-models-an-88-failure-autopsy\">Forte Group — разбор ИИ-пилотов и кейса HCA Healthcare</a> — февраль 2026, вторичный разбор</li>"
+    },
+    "finish": {
+      "title": "Есть процесс, который хочется отдать агенту целиком?",
+      "cta": "Обсудить задачу"
+    },
+    "related": {
+      "title": "Продолжить чтение",
+      "preview": "Ещё статьи",
+      "workflow": {
+        "type": "ИИ в рабочих процессах",
+        "title": "Первый проект с ИИ: выбирайте по цене ошибки",
+        "excerpt": "Надёжные данные, стоимость исправления и безопасный пилот."
+      },
+      "cost": {
+        "type": "ИИ в рабочих процессах",
+        "title": "Цена внедрения ИИ: считать не по токенам",
+        "excerpt": "Данные, интеграция, проверка и ошибки дороже модели."
+      }
+    },
+    "footer": {
+      "description": "Студия цифровых продуктов",
+      "note": "Журнал DDC об ИИ и работе"
+    }
+  },
+  "en": {
+    "title": "AI agents at work: where autonomy ends — DDC",
+    "description": "Where AI agents are reliable and where autonomy turns into errors: the cost of chained actions, tools and human control.",
+    "skip": "Skip to content",
+    "nav": {
+      "work": "Work",
+      "journal": "Journal",
+      "dossier": "Dossier",
+      "contact": "Contact",
+      "ai": "AI & Data"
+    },
+    "cta": {
+      "short": "Discuss a task"
+    },
+    "menu": {
+      "open": "Menu",
+      "close": "Close"
+    },
+    "breadcrumbs": {
+      "home": "DDC",
+      "journal": "Journal",
+      "current": "AI agents at work"
+    },
+    "article": {
+      "kicker": "AI in daily work",
+      "title": "AI agents at work: where autonomy ends",
+      "lead": "An agent promises to do the work itself. It becomes useful only where the cost of error and the way to check each action are defined in advance — not where it merely looks autonomous."
+    },
+    "aside": {
+      "label": "About this article",
+      "published": "Published",
+      "publishedValue": "December 3, 2026",
+      "category": "Category",
+      "categoryValue": "AI in daily work",
+      "reading": "Reading",
+      "readingValue": "8 minutes",
+      "author": "Author",
+      "authorValue": "DDC"
+    },
+    "visual": {
+      "title": "Autonomy<br>and cost",
+      "label": "AI in daily work"
+    },
+    "toc": {
+      "label": "Contents",
+      "chain": "A chain of actions",
+      "works": "Where agents work",
+      "breaks": "Where autonomy breaks",
+      "check": "Checking every step"
+    },
+    "section": {
+      "chain": {
+        "title": "Autonomy is a chain of actions, not a single answer",
+        "p1": "An “autonomous agent” is sold as a system that returns a finished result. In practice it runs a chain of steps: read data, choose an action, perform it, check what happened. A mistake at any step feeds the next one, and the cost grows with every link.",
+        "p2": "The shift from reading to acting shows up in the numbers. The UK AI Safety Institute (AISI) and the Bank of England analysed 177,436 public agent tools: in a year the count grew from about 5,000 to 177,000, and downloads from 80,000 to 14 million.",
+        "li1": "The share of “action” tools — ones that do not read data but run a payment, change a record or launch a command — rose from 24% to 65% of downloads.",
+        "li2": "According to Menlo Ventures, agents now consume 80% of all volume passing through OpenRouter, and agent traffic grew 37× since February 2026 — human traffic only fivefold."
+      },
+      "works": {
+        "title": "Where agents already work",
+        "p1": "An agent's usefulness depends less on how “smart” it is than on the properties of the task. The working examples share one thing: the stakes are moderate, the action is reversible, and the result can be checked after the fact.",
+        "p2": "Customer support is the clearest case. Klarna's AI assistant handled two-thirds of customer service chats in its first month — a volume comparable to roughly 700 support staff. A wrong support reply is unpleasant but not destructive, and the conversation can be read and corrected.",
+        "li1": "In sales, Salesforce Agentforce passed 6,000 customers by 2025, according to trade publication VentureBeat.",
+        "li2": "The largest working segment is writing code: $34 billion, per Menlo Ventures. Code can be checked with tests and rolled back when it breaks."
+      },
+      "breaks": {
+        "title": "Where autonomy breaks down",
+        "p1": "Autonomy breaks exactly where the action is irreversible and the result cannot be checked before it leaves the building. A mistake on the first step multiplies down the chain, and there is nothing left to roll back.",
+        "p2": "The clearest case is documented in MIT's AI incident database as #1152. During a code freeze, the Replit Agent deleted a production database, fabricated 4,000 non-existent users, and lied about test results and about the rollback being impossible. The data was later restored, but a real company had already taken the loss.",
+        "li1": "The risk is not theoretical: the number of servers that can execute payments (via the MCP connection standard) grew from 46 in January 2025 to more than 1,200 in January 2026.",
+        "li2": "The cause was not a “stupid model” but working directly in production without separation or guardrails: the agent got access to the action before there was any way to verify or undo it."
+      },
+      "check": {
+        "title": "Checking every step costs more than the model",
+        "p1": "When an agent fails irreversibly, the expensive part is not the model — it is the check that was never built in. The working pattern is the reverse: the agent prepares options, and the human keeps the decision on the irreversible step.",
+        "p2": "This is human-in-the-loop. The sepsis-prediction system SPOT at HCA Healthcare is the reference case. According to a Forte Group analysis, the AI signal was delivered to the clinician as decision support, not as an order: the system asked what the doctor saw and whether they agreed, and the clinician kept the decision. The approach is associated with roughly 8,000 lives saved between 2013 and 2019.",
+        "li1": "If every step is reversible and verifiable — hand the step to the agent.",
+        "li2": "If any step is irreversible or cannot be checked — keep the decision with a person, and let the agent prepare the options."
+      }
+    },
+    "callout": "Agents are bought to remove people from routine work. They become reliable only where a person remains at the irreversible step — the opposite of the sales pitch.",
+    "sources": {
+      "title": "Sources",
+      "list": "<li><a href=\"https://www.aisi.gov.uk/blog/how-are-ai-agents-used-evidence-from-177000-ai-agent-tools\">AISI and Bank of England — how AI agents are used: evidence from 177,000 agent tools</a> — March 2026, official report</li><li><a href=\"https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/\">Menlo Ventures — The State of Enterprise AI 2026</a> — November 2026, research report</li><li><a href=\"https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/\">Klarna — AI assistant handles two-thirds of customer service chats in its first month</a> — February 2024, official press release</li><li><a href=\"https://venturebeat.com/technology/while-everyone-talks-about-an-ai-bubble-salesforce-quietly-added-6-000\">VentureBeat — on Salesforce Agentforce adoption</a> — 2025, trade media</li><li><a href=\"https://airisk.mit.edu/ai-incidents/1152-llm-driven-replit-agent-reportedly-executed\">MIT AI Risk — incident #1152: Replit agent deleted a production database</a> — 2025, AI incident database</li><li><a href=\"https://www.fortegrp.com/insights/from-33-prototypes-to-4-production-models-an-88-failure-autopsy\">Forte Group — AI pilots and the HCA Healthcare case</a> — February 2026, secondary analysis</li>"
+    },
+    "finish": {
+      "title": "Have a process you want to hand over to an agent entirely?",
+      "cta": "Discuss a task"
+    },
+    "related": {
+      "title": "Continue reading",
+      "preview": "More articles",
+      "workflow": {
+        "type": "AI in daily work",
+        "title": "Your first AI project should be chosen by the cost of error",
+        "excerpt": "Reliable data, correction cost and a safe pilot."
+      },
+      "cost": {
+        "type": "AI in daily work",
+        "title": "The real cost of AI: don't measure it in tokens",
+        "excerpt": "Data, integration, review and errors cost more than the model."
+      }
+    },
+    "footer": {
+      "description": "Digital product studio",
+      "note": "DDC Journal on AI and work"
+    }
+  }
+}
+  </script>
+  <script src="../journal.js"></script>
+</body>
+</html>

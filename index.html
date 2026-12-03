@@ -318,7 +318,7 @@
       position: relative;
       display: grid;
       min-height: 590px;
-      grid-template-rows: auto 1fr auto;
+      grid-template-rows: auto 1fr auto auto;
       overflow: hidden;
       padding: clamp(22px, 2.7vw, 38px);
       background: var(--ink);
@@ -376,6 +376,22 @@
       line-height: 1.05;
     }
     .map-stage p { max-width: 31ch; color: rgb(250 249 245 / 70%); font-size: 16px; line-height: 1.5; }
+    .dossier-action {
+      display: flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 14px 0;
+      border-top: 1px solid var(--inverse-line);
+      color: var(--signal);
+      font: 600 11px/1.4 var(--mono);
+      letter-spacing: .025em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .dossier-action::after { content: "↗"; font-size: 18px; font-weight: 400; }
+    .dossier-action:hover { color: var(--paper); }
     .dossier-foot { align-items: end; padding-top: 22px; border-top: 1px solid var(--inverse-line); }
     .dossier-wordmark {
       display: block;
@@ -1324,6 +1340,7 @@
         <ul>
           <li><a href="#model" data-i18n="nav.approach">Подход</a></li>
           <li><a href="#work" data-i18n="nav.work">Проекты</a></li>
+          <li><a href="dossier/" data-i18n="nav.dossier">Досье</a></li>
           <li><a href="#services" data-i18n="nav.services">Возможности</a></li>
           <li><a href="#process" data-i18n="nav.process">Процесс</a></li>
           <li><a href="journal/" data-i18n="nav.journal">Журнал</a></li>
@@ -1394,6 +1411,7 @@
               </div>
             </article>
           </div>
+          <a class="dossier-action" href="dossier/" data-i18n="dossier.cta">Собрать досье своей задачи</a>
           <div class="dossier-foot">
             <span data-i18n-html="dossier.foot">11+ лет в IT-проектах<br>Продукт · команда · реализация</span>
             <img class="dossier-wordmark" src="assets/ddc-wordmark.svg" alt="" width="154" height="54">
@@ -1622,6 +1640,7 @@
             <ul>
               <li><a href="#model" data-i18n="nav.approach">Подход</a></li>
               <li><a href="#work" data-i18n="nav.work">Проекты</a></li>
+              <li><a href="dossier/" data-i18n="nav.dossier">Досье</a></li>
               <li><a href="#services" data-i18n="nav.services">Возможности</a></li>
               <li><a href="#process" data-i18n="nav.process">Процесс</a></li>
               <li><a href="journal/" data-i18n="journal.label">Журнал</a></li>
@@ -1698,7 +1717,7 @@
           menu: "Меню",
           close: "Закрыть",
           cta: "Обсудить задачу",
-          nav: { approach: "Подход", work: "Проекты", services: "Возможности", process: "Процесс", journal: "Журнал", contact: "Контакт" },
+          nav: { approach: "Подход", work: "Проекты", dossier: "Досье", services: "Возможности", process: "Процесс", journal: "Журнал", contact: "Контакт" },
           hero: {
             title: '<span class="title-line">От бизнес-задачи</span><span class="title-line">до <em>работающего</em></span><span class="title-line">цифрового продукта.</span>',
             body: "Проектируем и разрабатываем сайты, сервисы и внутренние инструменты для бизнеса. Разбираемся в задаче, собираем решение и остаёмся рядом, когда продукту нужны изменения.",
@@ -1711,6 +1730,7 @@
           dossier: {
             label: "Продуктовое досье",
             foot: "11+ лет в IT-проектах<br>Продукт · команда · реализация",
+            cta: "Собрать досье своей задачи",
             task: { title: "Задача", body: "Контекст, пользователи, ограничения и результат." },
             solution: { title: "Решение", body: "Сценарии, интерфейс, архитектура и приоритеты." },
             product: { title: "Продукт", body: "Запуск, проверка и развитие в рабочей среде." }
@@ -1802,7 +1822,7 @@
           menu: "Menu",
           close: "Close",
           cta: "Discuss a task",
-          nav: { approach: "Approach", work: "Work", services: "Capabilities", process: "Process", journal: "Journal", contact: "Contact" },
+          nav: { approach: "Approach", work: "Work", dossier: "Dossier", services: "Capabilities", process: "Process", journal: "Journal", contact: "Contact" },
           hero: {
             title: '<span class="title-line">From a business problem</span><span class="title-line">to a <em>working</em></span><span class="title-line">digital product.</span>',
             body: "We design and build websites, services and internal tools for business. We understand the task, shape the solution and stay involved when the product needs to change.",
@@ -1815,6 +1835,7 @@
           dossier: {
             label: "Product dossier",
             foot: "11+ years in IT projects<br>Product · team · delivery",
+            cta: "Build a dossier for your task",
             task: { title: "Task", body: "Context, users, constraints and the result." },
             solution: { title: "Solution", body: "Journeys, interface, architecture and priorities." },
             product: { title: "Product", body: "Launch, validation and ongoing development." }
@@ -2292,6 +2313,9 @@
         dialog.addEventListener("click", (event) => {
           if (event.target === dialog) dialog.close();
         });
+        if (new URLSearchParams(location.search).has("privacy") || location.hash === "#privacy") {
+          dialog.showModal();
+        }
       }
 
       function initializeForm() {

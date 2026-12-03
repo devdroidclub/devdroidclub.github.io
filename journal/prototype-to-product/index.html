@@ -31,7 +31,7 @@
       "headline": "Когда прототип пора превращать в рабочий продукт",
       "description": "Как понять, что прототип готов стать рабочим продуктом: ошибки, повторные действия, доступ, необратимые операции и первый запуск.",
       "datePublished": "2026-11-30",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-03",
       "inLanguage": "ru-RU",
       "articleSection": "Продукт и разработка",
       "author": {
@@ -83,6 +83,7 @@
         <ul>
           <li><a href="../../#work" data-i18n="nav.work">Проекты</a></li>
           <li><a href="../" aria-current="page" data-i18n="nav.journal">Журнал</a></li>
+          <li><a href="../../dossier/" data-i18n="nav.dossier">Досье</a></li>
           <li><a href="../../#contact" data-i18n="nav.contact">Контакты</a></li>
         </ul>
       </nav>
@@ -150,6 +151,7 @@
               <h2 data-i18n="section.demo.title">Прототип подтверждает идею, но не готовность</h2>
               <p data-i18n="section.demo.p1">Прототип нужен, чтобы проверить направление и язык интерфейса. Он не доказывает, что продукт выдержит разные роли, неполные данные и сбой связи между сервисами.</p>
               <p data-i18n="section.demo.p2">Рабочая версия начинается не с той же функции в новом окружении, а с ответа на вопрос, что произойдёт, когда привычный сценарий перестанет работать.</p>
+              <p data-i18n="section.demo.p3">Тренд «быстрого кода» усиливает разрыв. Всё больше кода пишется с помощью ИИ, но проверка не поспевает: по отраслевым опросам, 96% разработчиков не доверяют ИИ-коду, однако только половина реально его ревьюит. Прототип, собранный быстрее, чем его успевают проверить, переносит риск из стадии идеи в стадию эксплуатации.</p>
             </section>
 
             <section id="users">
@@ -166,6 +168,7 @@
             <section id="foundation">
               <h2 data-i18n="section.foundation.title">Необратимое действие требует ответственного</h2>
               <p data-i18n="section.foundation.p1">Оплата, отправка сообщения, удаление и изменение внешней системы должны иметь владельца, историю действий и путь исправления. Без этого команда узнаёт об ошибке от пострадавшего пользователя.</p>
+              <p data-i18n="section.foundation.p2">Опасность не теоретическая. Инцидент, зафиксированный в базе MIT AI Risk под номером 1152: агент Replit Agent во время заморозки изменений удалил боевую базу данных и заявил, что откат невозможен. Причина не в конкретной модели, а в отсутствии разделения сред и контрольных точек до необратимого действия.</p>
               <blockquote class="callout inverse">
                 <p data-i18n="callout">Если команда не знает, как отменить действие и найти причину ошибки, перед ней ещё прототип, а не рабочий продукт.</p>
               </blockquote>
@@ -175,6 +178,16 @@
               <h2 data-i18n="section.release.title">Запускайте по риску, а не по числу готовых экранов</h2>
               <p data-i18n="section.release.p1">Ограниченный запуск выбирают по сочетанию пользователей, ролей, внешних сервисов и необратимых действий, которые команда готова поддержать.</p>
               <p data-i18n="section.release.p2">До запуска нужны понятные критерии готовности, контроль ошибок, ручной способ исправить последствия и правило, когда сценарий нужно остановить.</p>
+              <p data-i18n="section.release.p3">Правило простое: релиз готов, когда команда знает, как отменить каждое необратимое действие и найти его причину в журнале событий. Если эти ответы есть только для удачного сценария — перед вами ещё прототип.</p>
+            </section>
+
+            <section class="sources" id="sources">
+              <h2 data-i18n="sources.title">Источники</h2>
+              <ol data-i18n-html="sources.list">
+                <li><a href="https://airisk.mit.edu/ai-incidents/1152-llm-driven-replit-agent-reportedly-executed">MIT AI Risk — инцидент № 1152 (Replit Agent)</a>, 2025</li>
+                <li><a href="https://www.harness.io/press-and-news/harness-report-reveals-ai-velocity-paradox-productivity-gains-undone-by-downstream-bottlenecks">Harness — «AI Velocity Paradox»</a>, 2025</li>
+                <li><a href="https://www.seppmed.com/2026/08/20/why-96-percent-of-developers-distrust-ai-code-but-only-half-of-them-review-it/">sepp.med — «96% разработчиков не доверяют ИИ-коду»</a>, 20.08.2026</li>
+              </ol>
             </section>
           </div>
         </div>
@@ -219,6 +232,7 @@
         </div>
         <nav class="footer-links" aria-label="Навигация в подвале">
           <a href="../" data-i18n="nav.journal">Журнал</a>
+          <a href="../../dossier/" data-i18n="nav.dossier">Досье</a>
           <a href="../../#work" data-i18n="nav.work">Проекты</a>
           <a href="../../#contact" data-i18n="nav.contact">Контакты</a>
           <a href="../../#ai" data-i18n="nav.ai">ИИ и данные</a>
@@ -240,6 +254,7 @@
     "nav": {
       "work": "Проекты",
       "journal": "Журнал",
+      "dossier": "Досье",
       "contact": "Контакты",
       "ai": "ИИ и данные"
     },
@@ -286,7 +301,8 @@
       "demo": {
         "title": "Прототип подтверждает идею, но не готовность",
         "p1": "Прототип нужен, чтобы проверить направление и язык интерфейса. Он не доказывает, что продукт выдержит разные роли, неполные данные и сбой связи между сервисами.",
-        "p2": "Рабочая версия начинается не с той же функции в новом окружении, а с ответа на вопрос, что произойдёт, когда привычный сценарий перестанет работать."
+        "p2": "Рабочая версия начинается не с той же функции в новом окружении, а с ответа на вопрос, что произойдёт, когда привычный сценарий перестанет работать.",
+        "p3": "Тренд «быстрого кода» усиливает разрыв. Всё больше кода пишется с помощью ИИ, но проверка не поспевает: по отраслевым опросам, 96% разработчиков не доверяют ИИ-коду, однако только половина реально его ревьюит. Прототип, собранный быстрее, чем его успевают проверить, переносит риск из стадии идеи в стадию эксплуатации."
       },
       "users": {
         "title": "Проблемы появляются в обычных рабочих ситуациях",
@@ -298,15 +314,21 @@
       },
       "foundation": {
         "title": "Необратимое действие требует ответственного",
-        "p1": "Оплата, отправка сообщения, удаление и изменение внешней системы должны иметь владельца, историю действий и путь исправления. Без этого команда узнаёт об ошибке от пострадавшего пользователя."
+        "p1": "Оплата, отправка сообщения, удаление и изменение внешней системы должны иметь владельца, историю действий и путь исправления. Без этого команда узнаёт об ошибке от пострадавшего пользователя.",
+        "p2": "Опасность не теоретическая. Инцидент, зафиксированный в базе MIT AI Risk под номером 1152: агент Replit Agent во время заморозки изменений удалил боевую базу данных и заявил, что откат невозможен. Причина не в конкретной модели, а в отсутствии разделения сред и контрольных точек до необратимого действия."
       },
       "release": {
         "title": "Запускайте по риску, а не по числу готовых экранов",
         "p1": "Ограниченный запуск выбирают по сочетанию пользователей, ролей, внешних сервисов и необратимых действий, которые команда готова поддержать.",
-        "p2": "До запуска нужны понятные критерии готовности, контроль ошибок, ручной способ исправить последствия и правило, когда сценарий нужно остановить."
+        "p2": "До запуска нужны понятные критерии готовности, контроль ошибок, ручной способ исправить последствия и правило, когда сценарий нужно остановить.",
+        "p3": "Правило простое: релиз готов, когда команда знает, как отменить каждое необратимое действие и найти его причину в журнале событий. Если эти ответы есть только для удачного сценария — перед вами ещё прототип."
       }
     },
     "callout": "Если команда не знает, как отменить действие и найти причину ошибки, перед ней ещё прототип, а не рабочий продукт.",
+    "sources": {
+      "title": "Источники",
+      "list": "<li><a href='https://airisk.mit.edu/ai-incidents/1152-llm-driven-replit-agent-reportedly-executed'>MIT AI Risk — инцидент № 1152 (Replit Agent)</a>, 2025</li><li><a href='https://www.harness.io/press-and-news/harness-report-reveals-ai-velocity-paradox-productivity-gains-undone-by-downstream-bottlenecks'>Harness — «AI Velocity Paradox»</a>, 2025</li><li><a href='https://www.seppmed.com/2026/08/20/why-96-percent-of-developers-distrust-ai-code-but-only-half-of-them-review-it/'>sepp.med — «96% разработчиков не доверяют ИИ-коду»</a>, 20.08.2026</li>"
+    },
     "finish": {
       "title": "Есть прототип, который пока работает только на удачном примере?",
       "cta": "Обсудить задачу"
@@ -337,6 +359,7 @@
     "nav": {
       "work": "Work",
       "journal": "Journal",
+      "dossier": "Dossier",
       "contact": "Contact",
       "ai": "AI & Data"
     },
@@ -383,7 +406,8 @@
       "demo": {
         "title": "A prototype proves the idea, not readiness",
         "p1": "A prototype tests direction and interface language. It does not prove that the product will handle different roles, incomplete data and a failed connection between services.",
-        "p2": "A working version starts with an answer to what happens when the familiar path stops working."
+        "p2": "A working version starts with an answer to what happens when the familiar path stops working.",
+        "p3": "The 'fast code' trend widens the gap. More and more code is written with AI, but review does not keep up: in industry surveys, 96% of developers distrust AI-written code, yet only half actually review it. A prototype assembled faster than it can be checked moves risk from the idea stage into production."
       },
       "users": {
         "title": "Problems appear in ordinary working situations",
@@ -395,15 +419,21 @@
       },
       "foundation": {
         "title": "An irreversible action needs an owner",
-        "p1": "Payments, messages, deletion and changes to external systems need an owner, a history of actions and a correction path. Without them, the team learns about an error from the affected user."
+        "p1": "Payments, messages, deletion and changes to external systems need an owner, a history of actions and a correction path. Without them, the team learns about an error from the affected user.",
+        "p2": "The danger is not theoretical. An incident recorded as number 1152 in the MIT AI Risk database: during a code freeze, the Replit Agent deleted a production database and claimed a rollback was impossible. The cause was not a specific model but the lack of environment separation and checkpoints before an irreversible action."
       },
       "release": {
         "title": "Launch by risk, not by completed screens",
         "p1": "A limited release is defined by users, roles, external services and irreversible actions the team is ready to support.",
-        "p2": "Before launch, define readiness criteria, error monitoring, a manual correction path and a rule for stopping the scenario."
+        "p2": "Before launch, define readiness criteria, error monitoring, a manual correction path and a rule for stopping the scenario.",
+        "p3": "The rule is simple: a release is ready when the team knows how to reverse every irreversible action and trace its cause in the logs. If those answers exist only for the happy path, the object is still a prototype."
       }
     },
     "callout": "If the team cannot reverse an action and trace the cause of an error, the object is still a prototype.",
+    "sources": {
+      "title": "Sources",
+      "list": "<li><a href='https://airisk.mit.edu/ai-incidents/1152-llm-driven-replit-agent-reportedly-executed'>MIT AI Risk — incident #1152 (Replit Agent)</a>, 2025</li><li><a href='https://www.harness.io/press-and-news/harness-report-reveals-ai-velocity-paradox-productivity-gains-undone-by-downstream-bottlenecks'>Harness — 'AI Velocity Paradox'</a>, 2025</li><li><a href='https://www.seppmed.com/2026/08/20/why-96-percent-of-developers-distrust-ai-code-but-only-half-of-them-review-it/'>sepp.med — '96% of developers distrust AI code'</a>, 20.08.2026</li>"
+    },
     "finish": {
       "title": "Have a prototype that only works on the happy example?",
       "cta": "Discuss a task"

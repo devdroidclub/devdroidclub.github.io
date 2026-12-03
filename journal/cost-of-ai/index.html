@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <meta name="author" content="DDC">
+  <meta property="article:published_time" content="2026-12-01">
+  <meta property="article:section" content="ИИ в рабочих процессах">
+  <meta name="theme-color" content="#f2f0e9">
+  <title>Цена внедрения ИИ: считать не по токенам — DDC</title>
+  <link rel="canonical" href="https://devdroidclub.site/journal/cost-of-ai/">
+  <meta name="description" content="Из чего складывается реальная стоимость ИИ: токены, инфраструктура, интеграция, люди и цена ошибки — и как посчитать окупаемость до запуска.">
+  <meta property="og:url" content="https://devdroidclub.site/journal/cost-of-ai/">
+  <meta property="og:site_name" content="DDC">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Цена внедрения ИИ: считать не по токенам — DDC">
+  <meta property="og:description" content="Из чего складывается реальная стоимость ИИ: токены, инфраструктура, интеграция, люди и цена ошибки — и как посчитать окупаемость до запуска.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Цена внедрения ИИ: считать не по токенам — DDC">
+  <meta name="twitter:description" content="Из чего складывается реальная стоимость ИИ: токены, инфраструктура, интеграция, люди и цена ошибки — и как посчитать окупаемость до запуска.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../journal.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://devdroidclub.site/journal/cost-of-ai/#article",
+      "headline": "Цена внедрения ИИ: считать не по токенам",
+      "description": "Из чего складывается реальная стоимость ИИ: токены, инфраструктура, интеграция, люди и цена ошибки — и как посчитать окупаемость до запуска.",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "inLanguage": "ru-RU",
+      "articleSection": "ИИ в рабочих процессах",
+      "author": {
+        "@type": "Organization",
+        "name": "DDC",
+        "url": "https://devdroidclub.site/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "DDC",
+        "url": "https://devdroidclub.site/"
+      },
+      "mainEntityOfPage": "https://devdroidclub.site/journal/cost-of-ai/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDC",
+          "item": "https://devdroidclub.site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Журнал",
+          "item": "https://devdroidclub.site/journal/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Цена внедрения ИИ"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" data-i18n="skip">Перейти к содержанию</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../" aria-label="DDC — на главную">
+        <img src="../../assets/ddc-wordmark.svg" alt="d.d.c." width="112" height="40">
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="../../#work" data-i18n="nav.work">Проекты</a></li>
+          <li><a href="../" aria-current="page" data-i18n="nav.journal">Журнал</a></li>
+          <li><a href="../../dossier/" data-i18n="nav.dossier">Досье</a></li>
+          <li><a href="../../#contact" data-i18n="nav.contact">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="top-actions">
+        <div class="language" aria-label="Язык">
+          <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+          <span>/</span>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="button button--signal" href="../../#contact" data-i18n="cta.short">Обсудить задачу</a>
+        <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav" data-i18n="menu.open">Меню</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <nav class="breadcrumbs container" aria-label="Хлебные крошки">
+      <ol>
+        <li><a href="../../" data-i18n="breadcrumbs.home">DDC</a></li>
+        <li><a href="../" data-i18n="breadcrumbs.journal">Журнал</a></li>
+        <li><span data-i18n="breadcrumbs.current">Цена внедрения ИИ</span></li>
+      </ol>
+    </nav>
+
+    <article>
+      <header class="article-hero container">
+        <div class="article-heading">
+          <div class="article-title-group reveal">
+            <p class="eyebrow signal" data-i18n="article.kicker">ИИ в рабочих процессах</p>
+            <h1 data-i18n="article.title">Цена внедрения ИИ: считать не по токенам</h1>
+            <p class="article-lead" data-i18n="article.lead">Счёт за токены — самая заметная, но не самая большая часть цены ИИ. Решают данные, интеграция, проверка и стоимость ошибки.</p>
+          </div>
+          <aside class="article-aside reveal" aria-label="Сведения о статье">
+            <p class="meta" data-i18n="aside.label">О статье</p>
+            <dl>
+              <dt data-i18n="aside.published">Опубликовано</dt><dd data-i18n="aside.publishedValue">3 декабря 2026</dd>
+              <dt data-i18n="aside.category">Рубрика</dt><dd data-i18n="aside.categoryValue">ИИ в рабочих процессах</dd>
+              <dt data-i18n="aside.reading">Чтение</dt><dd data-i18n="aside.readingValue">8 минут</dd>
+              <dt data-i18n="aside.author">Автор</dt><dd data-i18n="aside.authorValue">DDC</dd>
+            </dl>
+          </aside>
+        </div>
+      </header>
+
+      <figure class="article-visual reveal">
+        <svg class="icon" aria-hidden="true"><use href="../../assets/ddc-icons.svg#i-data"></use></svg>
+        <strong data-i18n-html="visual.title">Цена<br>внедрения</strong>
+        <span data-i18n="visual.label">ИИ и экономика</span>
+      </figure>
+
+      <div class="article-body container">
+        <div class="article-layout">
+          <aside class="article-toc reveal" aria-label="Содержание статьи">
+            <p class="meta" data-i18n="toc.label">Содержание</p>
+            <ol>
+              <li><a href="#bill" data-i18n="toc.bill">Счёт и цена проекта</a></li>
+              <li><a href="#budget" data-i18n="toc.budget">Расходы из бюджета</a></li>
+              <li><a href="#build" data-i18n="toc.build">Строить или покупать</a></li>
+              <li><a href="#pilot" data-i18n="toc.pilot">Пилот как бюджет</a></li>
+            </ol>
+          </aside>
+
+          <div class="prose reveal-group">
+            <section id="bill">
+              <h2 data-i18n="section.bill.title">Счёт за токены не равен цене проекта</h2>
+              <p data-i18n="section.bill.p1">Первое, что видит компания, — это счёт за API. Но цена токена показывает только стоимость вычислений в момент запроса, а не стоимость работающей системы. По оценке McKinsey, которую приводит отраслевой разбор, модели занимают лишь около 15% затрат ИИ-проекта; остальное — интеграция, оркестрация, данные, управление изменениями и эксплуатация.</p>
+              <p data-i18n="section.bill.p2">Рынок это уже отражает. По данным Menlo Ventures, в 2026 году на создание и обучение моделей пришлось 102,5 миллиарда долларов, а на их использование — 176,8 миллиарда. Использование дороже создания, и разрыв растёт.</p>
+            </section>
+
+            <section id="budget">
+              <h2 data-i18n="section.budget.title">Почему расходы вылетают за бюджет</h2>
+              <p data-i18n="section.budget.p1">Агенты делают расходы менее предсказуемыми. По данным Menlo Ventures, компании планировали в 2026 году рост ИИ-расходов в 1,9 раза, а фактически потратили в 4,7 раза — медиана 2,2 против плана 1,8. Причина: автономные агенты продолжают работать после ухода человека и могут повторять дорогие операции.</p>
+              <p data-i18n="section.budget.p2">К этому добавляется концентрация затрат. Два поставщика — Anthropic и OpenAI — занимают около 86% корпоративных расходов на LLM API. Меньше поставщиков — меньше рычагов в разговоре о цене.</p>
+              <blockquote class="callout inverse">
+                <p data-i18n="section.budget.callout">Пилот, который ничем не закончился, — это не провал технологии. Это бюджет, потраченный без заранее сформулированной гипотезы.</p>
+              </blockquote>
+            </section>
+
+            <section id="build">
+              <h2 data-i18n="section.build.title">Строить или покупать — это экономика, а не техника</h2>
+              <p data-i18n="section.build.p1">Вопрос «собрать самим или купить» в ИИ решается не технически, а экономически. Сдвиг уже произошёл: по данным Menlo Ventures, в 2025 году 76% корпоративных ИИ-решений покупали, тогда как годом ранее 47% строили сами.</p>
+              <p data-i18n="section.build.p2">Покупка переносит часть риска на вендора, но закрепляет зависимость. Сборка даёт контроль, но требует постоянной команды. Выбор определяется тем, что для вас дороже: предсказуемость затрат или контроль над механикой.</p>
+            </section>
+
+            <section id="pilot">
+              <h2 data-i18n="section.pilot.title">Пилот — это бюджет на проверку, а не экономия</h2>
+              <p data-i18n="section.pilot.p1">Большинство пилотов не доходит до продакшена. Gartner прогнозировал, что к концу 2025 года не менее 30% генеративных ИИ-проектов бросят после подтверждения концепции; опрос IDC показал, что 88% пилотов не доходят до рабочего использования.</p>
+              <p data-i18n="section.pilot.p2">Считать пилот нужно не как экономию, а как цену проверки гипотезы. До запуска зафиксируйте: какую метрику бизнеса должен сдвинуть пилот, сколько стоит одна ошибка и при каком результате проект продолжается. Если метрики нет — пилот станет дорогим экспериментом без критерия завершения.</p>
+            </section>
+
+            <section class="sources" id="sources">
+              <h2 data-i18n="sources.title">Источники</h2>
+              <ol data-i18n-html="sources.list">
+                <li><a href="https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/">Menlo Ventures — «2026: The State of Enterprise AI»</a>, 03.11.2026</li>
+                <li><a href="https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/">Menlo Ventures — «2025: The State of Generative AI in the Enterprise»</a>, 09.12.2025</li>
+                <li><a href="https://www.gartner.com/en/newsroom/press-releases/2024-07-29-gartner-predicts-30-percent-of-generative-ai-projects-will-be-abandoned-after-proof-of-concept-by-end-of-2025">Gartner — прогноз 30% GenAI-проектов, брошенных после PoC</a>, 29.07.2024</li>
+                <li><a href="https://www.cio.com/article/3850763/88-of-ai-pilots-fail-to-reach-production-but-thats-not-all-on-it.html">CIO.com — «88% of AI pilots fail to reach production» (опрос IDC)</a>, 2025</li>
+                <li><a href="https://www.fortegrp.com/insights/from-33-prototypes-to-4-production-models-an-88-failure-autopsy">Forte Group — разбор структуры затрат ИИ (McKinsey)</a>, 03.02.2026</li>
+              </ol>
+            </section>
+          </div>
+        </div>
+
+        <div class="article-finish reveal">
+          <div class="finish-panel">
+            <h2 data-i18n="finish.title">Есть ИИ-инициатива, которую финансируют, но окупаемость пока никто не посчитал?</h2>
+            <a class="button" href="../../#contact" data-i18n="finish.cta">Обсудить задачу</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="related">
+      <div class="container">
+        <div class="related-head reveal">
+          <h2 data-i18n="related.title">Продолжить чтение</h2>
+          <p class="meta" data-i18n="related.preview">Ещё статьи</p>
+        </div>
+        <div class="related-grid reveal-group">
+          <a class="related-card" href="../ai-agents-in-production/">
+            <p class="story-type" data-i18n="related.agents.type">ИИ в рабочих процессах</p>
+            <h3 data-i18n="related.agents.title">AI-агенты в работе: где заканчивается автономия</h3>
+            <p data-i18n="related.agents.excerpt">Автономия против цены ошибки по цепочке действий.</p>
+          </a>
+          <a class="related-card" href="../dashboards-decisions/">
+            <p class="story-type" data-i18n="related.dashboards.type">Знания и данные</p>
+            <h3 data-i18n="related.dashboards.title">Почему дашборд не меняет решения</h3>
+            <p data-i18n="related.dashboards.excerpt">Метрики без альтернатив не приводят к решению.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer inverse">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../../assets/ddc-wordmark.svg" alt="d.d.c." width="132" height="47">
+          <p data-i18n="footer.description">Студия цифровых продуктов</p>
+        </div>
+        <nav class="footer-links" aria-label="Навигация в подвале">
+          <a href="../" data-i18n="nav.journal">Журнал</a>
+          <a href="../../dossier/" data-i18n="nav.dossier">Досье</a>
+          <a href="../../#work" data-i18n="nav.work">Проекты</a>
+          <a href="../../#contact" data-i18n="nav.contact">Контакты</a>
+          <a href="../../#ai" data-i18n="nav.ai">ИИ и данные</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer.note">Журнал DDC об ИИ и работе</span>
+        <span>© 2026 Dev Droid Club</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/json" id="journal-copy">
+{
+  "ru": {
+    "title": "Цена внедрения ИИ: считать не по токенам — DDC",
+    "description": "Из чего складывается реальная стоимость ИИ: токены, инфраструктура, интеграция, люди и цена ошибки — и как посчитать окупаемость до запуска.",
+    "skip": "Перейти к содержанию",
+    "nav": { "work": "Проекты", "journal": "Журнал", "dossier": "Досье", "contact": "Контакты", "ai": "ИИ и данные" },
+    "cta": { "short": "Обсудить задачу" },
+    "menu": { "open": "Меню", "close": "Закрыть" },
+    "breadcrumbs": { "home": "DDC", "journal": "Журнал", "current": "Цена внедрения ИИ" },
+    "article": {
+      "kicker": "ИИ в рабочих процессах",
+      "title": "Цена внедрения ИИ: считать не по токенам",
+      "lead": "Счёт за токены — самая заметная, но не самая большая часть цены ИИ. Решают данные, интеграция, проверка и стоимость ошибки."
+    },
+    "aside": {
+      "label": "О статье",
+      "published": "Опубликовано",
+      "publishedValue": "3 декабря 2026",
+      "category": "Рубрика",
+      "categoryValue": "ИИ в рабочих процессах",
+      "reading": "Чтение",
+      "readingValue": "8 минут",
+      "author": "Автор",
+      "authorValue": "DDC"
+    },
+    "visual": { "title": "Цена<br>внедрения", "label": "ИИ и экономика" },
+    "toc": {
+      "label": "Содержание",
+      "bill": "Счёт и цена проекта",
+      "budget": "Расходы из бюджета",
+      "build": "Строить или покупать",
+      "pilot": "Пилот как бюджет"
+    },
+    "section": {
+      "bill": {
+        "title": "Счёт за токены не равен цене проекта",
+        "p1": "Первое, что видит компания, — это счёт за API. Но цена токена показывает только стоимость вычислений в момент запроса, а не стоимость работающей системы. По оценке McKinsey, которую приводит отраслевой разбор, модели занимают лишь около 15% затрат ИИ-проекта; остальное — интеграция, оркестрация, данные, управление изменениями и эксплуатация.",
+        "p2": "Рынок это уже отражает. По данным Menlo Ventures, в 2026 году на создание и обучение моделей пришлось 102,5 миллиарда долларов, а на их использование — 176,8 миллиарда. Использование дороже создания, и разрыв растёт."
+      },
+      "budget": {
+        "title": "Почему расходы вылетают за бюджет",
+        "p1": "Агенты делают расходы менее предсказуемыми. По данным Menlo Ventures, компании планировали в 2026 году рост ИИ-расходов в 1,9 раза, а фактически потратили в 4,7 раза — медиана 2,2 против плана 1,8. Причина: автономные агенты продолжают работать после ухода человека и могут повторять дорогие операции.",
+        "p2": "К этому добавляется концентрация затрат. Два поставщика — Anthropic и OpenAI — занимают около 86% корпоративных расходов на LLM API. Меньше поставщиков — меньше рычагов в разговоре о цене.",
+        "callout": "Пилот, который ничем не закончился, — это не провал технологии. Это бюджет, потраченный без заранее сформулированной гипотезы."
+      },
+      "build": {
+        "title": "Строить или покупать — это экономика, а не техника",
+        "p1": "Вопрос «собрать самим или купить» в ИИ решается не технически, а экономически. Сдвиг уже произошёл: по данным Menlo Ventures, в 2025 году 76% корпоративных ИИ-решений покупали, тогда как годом ранее 47% строили сами.",
+        "p2": "Покупка переносит часть риска на вендора, но закрепляет зависимость. Сборка даёт контроль, но требует постоянной команды. Выбор определяется тем, что для вас дороже: предсказуемость затрат или контроль над механикой."
+      },
+      "pilot": {
+        "title": "Пилот — это бюджет на проверку, а не экономия",
+        "p1": "Большинство пилотов не доходит до продакшена. Gartner прогнозировал, что к концу 2025 года не менее 30% генеративных ИИ-проектов бросят после подтверждения концепции; опрос IDC показал, что 88% пилотов не доходят до рабочего использования.",
+        "p2": "Считать пилот нужно не как экономию, а как цену проверки гипотезы. До запуска зафиксируйте: какую метрику бизнеса должен сдвинуть пилот, сколько стоит одна ошибка и при каком результате проект продолжается. Если метрики нет — пилот станет дорогим экспериментом без критерия завершения."
+      }
+    },
+    "sources": {
+      "title": "Источники",
+      "list": "<li><a href='https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/'>Menlo Ventures — «2026: The State of Enterprise AI»</a>, 03.11.2026</li><li><a href='https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/'>Menlo Ventures — «2025: The State of Generative AI in the Enterprise»</a>, 09.12.2025</li><li><a href='https://www.gartner.com/en/newsroom/press-releases/2024-07-29-gartner-predicts-30-percent-of-generative-ai-projects-will-be-abandoned-after-proof-of-concept-by-end-of-2025'>Gartner — прогноз 30% GenAI-проектов, брошенных после PoC</a>, 29.07.2024</li><li><a href='https://www.cio.com/article/3850763/88-of-ai-pilots-fail-to-reach-production-but-thats-not-all-on-it.html'>CIO.com — «88% of AI pilots fail to reach production» (опрос IDC)</a>, 2025</li><li><a href='https://www.fortegrp.com/insights/from-33-prototypes-to-4-production-models-an-88-failure-autopsy'>Forte Group — разбор структуры затрат ИИ (McKinsey)</a>, 03.02.2026</li>"
+    },
+    "finish": { "title": "Есть ИИ-инициатива, которую финансируют, но окупаемость пока никто не посчитал?", "cta": "Обсудить задачу" },
+    "related": {
+      "title": "Продолжить чтение",
+      "preview": "Ещё статьи",
+      "agents": { "type": "ИИ в рабочих процессах", "title": "AI-агенты в работе: где заканчивается автономия", "excerpt": "Автономия против цены ошибки по цепочке действий." },
+      "dashboards": { "type": "Знания и данные", "title": "Почему дашборд не меняет решения", "excerpt": "Метрики без альтернатив не приводят к решению." }
+    },
+    "footer": { "description": "Студия цифровых продуктов", "note": "Журнал DDC об ИИ и работе" }
+  },
+  "en": {
+    "title": "The real cost of AI: don't measure it in tokens — DDC",
+    "description": "What really drives the cost of AI — tokens, infrastructure, integration, people and the cost of error — and how to estimate payback before launch.",
+    "skip": "Skip to content",
+    "nav": { "work": "Work", "journal": "Journal", "dossier": "Dossier", "contact": "Contact", "ai": "AI & Data" },
+    "cta": { "short": "Discuss a task" },
+    "menu": { "open": "Menu", "close": "Close" },
+    "breadcrumbs": { "home": "DDC", "journal": "Journal", "current": "The cost of AI" },
+    "article": {
+      "kicker": "AI in daily work",
+      "title": "The real cost of AI: don't measure it in tokens",
+      "lead": "The token bill is the most visible part of AI's cost, not the largest one. Data, integration, review and the cost of error decide the real number."
+    },
+    "aside": {
+      "label": "About this article",
+      "published": "Published",
+      "publishedValue": "December 3, 2026",
+      "category": "Category",
+      "categoryValue": "AI in daily work",
+      "reading": "Reading",
+      "readingValue": "8 minutes",
+      "author": "Author",
+      "authorValue": "DDC"
+    },
+    "visual": { "title": "The cost<br>of AI", "label": "AI and economics" },
+    "toc": {
+      "label": "Contents",
+      "bill": "The bill and the price",
+      "budget": "Costs over budget",
+      "build": "Build or buy",
+      "pilot": "Pilot as a budget"
+    },
+    "section": {
+      "bill": {
+        "title": "The token bill is not the price of the project",
+        "p1": "The first thing a company sees is the API bill. But the token price shows only the cost of computing at request time, not the cost of a working system. By a McKinsey estimate cited in industry reviews, models account for only about 15% of an AI project's cost; the rest is integration, orchestration, data, change management and operations.",
+        "p2": "The market already reflects this. By Menlo Ventures' data, in 2026 building and training models accounted for $102.5 billion while using them accounted for $176.8 billion. Using costs more than building, and the gap is widening."
+      },
+      "budget": {
+        "title": "Why costs blow the budget",
+        "p1": "Agents make spending less predictable. By Menlo Ventures' data, companies planned to grow AI spending 1.9× in 2026 but actually spent 4.7× — a median of 2.2× against a plan of 1.8×. The reason: autonomous agents keep running after the person leaves and can repeat expensive operations.",
+        "p2": "On top of this, spending is concentrated. Two vendors — Anthropic and OpenAI — account for about 86% of enterprise LLM API spend. Fewer vendors means less leverage in the price conversation.",
+        "callout": "A pilot that ends with nothing is not a technology failure. It is budget spent without a hypothesis stated in advance."
+      },
+      "build": {
+        "title": "Build or buy is economics, not engineering",
+        "p1": "Whether to build or buy in AI is decided by economics, not technology. The shift has already happened: by Menlo Ventures' data, in 2025 companies bought 76% of enterprise AI solutions, whereas a year earlier 47% built them themselves.",
+        "p2": "Buying moves part of the risk to the vendor but locks in dependence. Building gives control but demands a permanent team. The choice is decided by what costs you more: predictable spending or control over the mechanics."
+      },
+      "pilot": {
+        "title": "A pilot is a budget for testing, not a saving",
+        "p1": "Most pilots never reach production. Gartner forecast that by the end of 2025 at least 30% of generative AI projects would be abandoned after proof-of-concept; an IDC survey showed 88% of pilots never reach working use.",
+        "p2": "Count a pilot not as a saving but as the price of testing a hypothesis. Before launch, fix the business metric the pilot must move, the cost of one error and the result at which the project continues. Without a metric, the pilot becomes an expensive experiment with no exit condition."
+      }
+    },
+    "sources": {
+      "title": "Sources",
+      "list": "<li><a href='https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/'>Menlo Ventures — '2026: The State of Enterprise AI'</a>, 03.11.2026</li><li><a href='https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/'>Menlo Ventures — '2025: The State of Generative AI in the Enterprise'</a>, 09.12.2025</li><li><a href='https://www.gartner.com/en/newsroom/press-releases/2024-07-29-gartner-predicts-30-percent-of-generative-ai-projects-will-be-abandoned-after-proof-of-concept-by-end-of-2025'>Gartner — forecast of 30% of GenAI projects abandoned after PoC</a>, 29.07.2024</li><li><a href='https://www.cio.com/article/3850763/88-of-ai-pilots-fail-to-reach-production-but-thats-not-all-on-it.html'>CIO.com — '88% of AI pilots fail to reach production' (IDC survey)</a>, 2025</li><li><a href='https://www.fortegrp.com/insights/from-33-prototypes-to-4-production-models-an-88-failure-autopsy'>Forte Group — breakdown of AI cost structure (McKinsey)</a>, 03.02.2026</li>"
+    },
+    "finish": { "title": "Have an AI initiative that is funded, but no one has counted the payback yet?", "cta": "Discuss a task" },
+    "related": {
+      "title": "Continue reading",
+      "preview": "More articles",
+      "agents": { "type": "AI in daily work", "title": "AI agents at work: where autonomy ends", "excerpt": "Autonomy versus the cost of error across a chain of actions." },
+      "dashboards": { "type": "Knowledge and data", "title": "Why a dashboard doesn't change decisions", "excerpt": "Metrics without alternatives don't lead to a decision." }
+    },
+    "footer": { "description": "Digital product studio", "note": "DDC Journal on AI and work" }
+  }
+}
+  </script>
+  <script src="../journal.js"></script>
+</body>
+</html>

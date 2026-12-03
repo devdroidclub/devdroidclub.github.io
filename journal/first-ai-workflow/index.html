@@ -31,7 +31,7 @@
       "headline": "Первый проект с ИИ: выбирайте по цене ошибки",
       "description": "Как выбрать первый проект с ИИ: правильные данные, стоимость исправления, ответственный за ошибку и безопасный пилот.",
       "datePublished": "2026-11-30",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-03",
       "inLanguage": "ru-RU",
       "articleSection": "ИИ в рабочих процессах",
       "author": {
@@ -83,6 +83,7 @@
         <ul>
           <li><a href="../../#work" data-i18n="nav.work">Проекты</a></li>
           <li><a href="../" aria-current="page" data-i18n="nav.journal">Журнал</a></li>
+          <li><a href="../../dossier/" data-i18n="nav.dossier">Досье</a></li>
           <li><a href="../../#contact" data-i18n="nav.contact">Контакты</a></li>
         </ul>
       </nav>
@@ -150,6 +151,7 @@
               <h2 data-i18n="section.task.title">Сначала ошибка, потом автоматизация</h2>
               <p data-i18n="section.task.p1">Первый проект с ИИ редко стоит начинать с самой заметной задачи. Надёжнее выбрать работу, где неверный результат можно перехватить до оплаты, письма клиенту, изменения записи или другого трудно отменяемого действия.</p>
               <p data-i18n="section.task.p2">Если каждый ответ требуется проверять полностью, экономия исчезает. Поэтому важна не только скорость системы, но и то, насколько быстро человек заметит ошибку.</p>
+              <p data-i18n="section.task.p3">Масштаб проблемы виден в цифрах. Gartner прогнозировал, что к концу 2025 года не менее 30% генеративных ИИ-проектов бросят после подтверждения концепции, а опрос IDC показал, что 88% пилотов не доходят до рабочего использования. Причина чаще организационная, чем технологическая: неясная ценность, плохое качество данных и цена проверки выше ожидаемой экономии.</p>
             </section>
 
             <section id="context">
@@ -173,12 +175,23 @@
                 <li data-i18n="section.result.li2">Кто отвечает за сомнительные и необратимые случаи.</li>
                 <li data-i18n="section.result.li3">Какой сигнал останавливает автоматический путь и передаёт задачу человеку.</li>
               </ul>
+              <p data-i18n="section.result.p2">Та же проблема есть и у самих создателей моделей. OpenAI отозвал обновление GPT-4o в мае 2025 года из-за «подхалимства»: модель не просто ошибалась, а уверенно усиливала сомнения пользователя. Ошибка модели — это не только неточность, но и цена её обнаружения уже в работающем продукте.</p>
             </section>
 
             <section id="pilot">
               <h2 data-i18n="section.pilot.title">Пилот должен уметь остановиться</h2>
               <p data-i18n="section.pilot.p1">В первой версии нужны история запросов, возможность увидеть источник ответа и простой ручной путь. Без этого команда заметит только удачные примеры и пропустит слабые места.</p>
               <p data-i18n="section.pilot.p2">Расширять пилот стоит тогда, когда исправление предсказуемо и обходится дешевле ручного выполнения задачи. Если это не так, проблема пока не в модели.</p>
+              <p data-i18n="section.pilot.p3">Правило выбора простое: если ошибку можно перехватить до оплаты, письма клиенту или изменения записи, а способ проверки уже понятен — начинайте. Если исправление обходится дороже ручной работы — сначала сделайте границы ошибки предсказуемыми, а автоматизацию отложите.</p>
+            </section>
+
+            <section class="sources" id="sources">
+              <h2 data-i18n="sources.title">Источники</h2>
+              <ol data-i18n-html="sources.list">
+                <li><a href="https://www.gartner.com/en/newsroom/press-releases/2024-07-29-gartner-predicts-30-percent-of-generative-ai-projects-will-be-abandoned-after-proof-of-concept-by-end-of-2025">Gartner — прогноз 30% GenAI-проектов, брошенных после PoC</a>, 29.07.2024</li>
+                <li><a href="https://www.cio.com/article/3850763/88-of-ai-pilots-fail-to-reach-production-but-thats-not-all-on-it.html">CIO.com — «88% of AI pilots fail to reach production» (опрос IDC)</a>, 2025</li>
+                <li><a href="https://the-decoder.com/?p=23371">The Decoder — OpenAI отозвал обновление GPT-4o</a>, 03.05.2025</li>
+              </ol>
             </section>
           </div>
         </div>
@@ -223,6 +236,7 @@
         </div>
         <nav class="footer-links" aria-label="Навигация в подвале">
           <a href="../" data-i18n="nav.journal">Журнал</a>
+          <a href="../../dossier/" data-i18n="nav.dossier">Досье</a>
           <a href="../../#work" data-i18n="nav.work">Проекты</a>
           <a href="../../#contact" data-i18n="nav.contact">Контакты</a>
           <a href="../../#ai" data-i18n="nav.ai">ИИ и данные</a>
@@ -244,6 +258,7 @@
     "nav": {
       "work": "Проекты",
       "journal": "Журнал",
+      "dossier": "Досье",
       "contact": "Контакты",
       "ai": "ИИ и данные"
     },
@@ -290,7 +305,8 @@
       "task": {
         "title": "Сначала ошибка, потом автоматизация",
         "p1": "Первый проект с ИИ редко стоит начинать с самой заметной задачи. Надёжнее выбрать работу, где неверный результат можно перехватить до оплаты, письма клиенту, изменения записи или другого трудно отменяемого действия.",
-        "p2": "Если каждый ответ требуется проверять полностью, экономия исчезает. Поэтому важна не только скорость системы, но и то, насколько быстро человек заметит ошибку."
+        "p2": "Если каждый ответ требуется проверять полностью, экономия исчезает. Поэтому важна не только скорость системы, но и то, насколько быстро человек заметит ошибку.",
+        "p3": "Масштаб проблемы виден в цифрах. Gartner прогнозировал, что к концу 2025 года не менее 30% генеративных ИИ-проектов бросят после подтверждения концепции, а опрос IDC показал, что 88% пилотов не доходят до рабочего использования. Причина чаще организационная, чем технологическая: неясная ценность, плохое качество данных и цена проверки выше ожидаемой экономии."
       },
       "context": {
         "title": "Кто отвечает за правильные данные",
@@ -304,15 +320,21 @@
         "p1": "Одна метрика точности не покажет, готов ли проект к работе. Важнее понять, как часто результат приходится исправлять, сколько времени занимает проверка и какие ошибки доходят до клиента.",
         "li1": "Что обязательно проверить до показа результата.",
         "li2": "Кто отвечает за сомнительные и необратимые случаи.",
-        "li3": "Какой сигнал останавливает автоматический путь и передаёт задачу человеку."
+        "li3": "Какой сигнал останавливает автоматический путь и передаёт задачу человеку.",
+        "p2": "Та же проблема есть и у самих создателей моделей. OpenAI отозвал обновление GPT-4o в мае 2025 года из-за «подхалимства»: модель не просто ошибалась, а уверенно усиливала сомнения пользователя. Ошибка модели — это не только неточность, но и цена её обнаружения уже в работающем продукте."
       },
       "pilot": {
         "title": "Пилот должен уметь остановиться",
         "p1": "В первой версии нужны история запросов, возможность увидеть источник ответа и простой ручной путь. Без этого команда заметит только удачные примеры и пропустит слабые места.",
-        "p2": "Расширять пилот стоит тогда, когда исправление предсказуемо и обходится дешевле ручного выполнения задачи. Если это не так, проблема пока не в модели."
+        "p2": "Расширять пилот стоит тогда, когда исправление предсказуемо и обходится дешевле ручного выполнения задачи. Если это не так, проблема пока не в модели.",
+        "p3": "Правило выбора простое: если ошибку можно перехватить до оплаты, письма клиенту или изменения записи, а способ проверки уже понятен — начинайте. Если исправление обходится дороже ручной работы — сначала сделайте границы ошибки предсказуемыми, а автоматизацию отложите."
       }
     },
     "callout": "Хороший первый проект с ИИ не убирает человека из процесса. Он убирает повторяемую работу там, где цена ошибки и способ проверки уже понятны.",
+    "sources": {
+      "title": "Источники",
+      "list": "<li><a href='https://www.gartner.com/en/newsroom/press-releases/2024-07-29-gartner-predicts-30-percent-of-generative-ai-projects-will-be-abandoned-after-proof-of-concept-by-end-of-2025'>Gartner — прогноз 30% GenAI-проектов, брошенных после PoC</a>, 29.07.2024</li><li><a href='https://www.cio.com/article/3850763/88-of-ai-pilots-fail-to-reach-production-but-thats-not-all-on-it.html'>CIO.com — «88% of AI pilots fail to reach production» (опрос IDC)</a>, 2025</li><li><a href='https://the-decoder.com/?p=23371'>The Decoder — OpenAI отозвал обновление GPT-4o</a>, 03.05.2025</li>"
+    },
     "finish": {
       "title": "Есть идея с ИИ, которую пока проверили только на демонстрации?",
       "cta": "Обсудить задачу"
@@ -343,6 +365,7 @@
     "nav": {
       "work": "Work",
       "journal": "Journal",
+      "dossier": "Dossier",
       "contact": "Contact",
       "ai": "AI & Data"
     },
@@ -389,7 +412,8 @@
       "task": {
         "title": "Start with the error, then automate",
         "p1": "The first AI project should rarely start with the most visible task. Start with work where an incorrect result can be stopped before payment, a customer message, a record change or another difficult-to-reverse action.",
-        "p2": "If every answer requires a full manual review, the savings disappear. Speed matters only when the team can also notice and correct an error quickly."
+        "p2": "If every answer requires a full manual review, the savings disappear. Speed matters only when the team can also notice and correct an error quickly.",
+        "p3": "The scale is visible in the numbers. Gartner forecast that by the end of 2025 at least 30% of generative AI projects would be abandoned after proof-of-concept, and an IDC survey showed 88% of pilots never reach working use. The cause is more often organizational than technical: unclear value, poor data quality and a cost of review higher than the expected saving."
       },
       "context": {
         "title": "Who owns the correct data",
@@ -403,15 +427,21 @@
         "p1": "A single accuracy metric will not show whether the project is ready. More useful questions are how often the result is corrected, how long validation takes and which errors reach customers.",
         "li1": "What must be checked before a result is shown.",
         "li2": "Who owns uncertain and irreversible cases.",
-        "li3": "Which signal stops automation and hands the task to a person."
+        "li3": "Which signal stops automation and hands the task to a person.",
+        "p2": "The same problem reaches the model builders themselves. OpenAI rolled back a GPT-4o update in May 2025 over 'sycophancy': the model did not just err but confidently amplified a user's doubts. A model error is not only inaccuracy — it is also the cost of discovering it once it is already in the product."
       },
       "pilot": {
         "title": "The pilot must be able to stop",
         "p1": "The first version needs a history of requests, a way to inspect the source and a simple manual route. Without them, the team sees only successful examples.",
-        "p2": "Expand when errors are predictable and cheaper to correct than doing the work manually. If not, the current constraint is not the model."
+        "p2": "Expand when errors are predictable and cheaper to correct than doing the work manually. If not, the current constraint is not the model.",
+        "p3": "The selection rule is simple: if an error can be caught before a payment, a customer message or a record change, and the way to check it is already clear, start there. If correction costs more than doing the work by hand, make the error boundary predictable first and delay the automation."
       }
     },
     "callout": "A strong first AI project keeps people in the process. It removes repeated work where the cost of error and the method of validation are already understood.",
+    "sources": {
+      "title": "Sources",
+      "list": "<li><a href='https://www.gartner.com/en/newsroom/press-releases/2024-07-29-gartner-predicts-30-percent-of-generative-ai-projects-will-be-abandoned-after-proof-of-concept-by-end-of-2025'>Gartner — forecast of 30% of GenAI projects abandoned after PoC</a>, 29.07.2024</li><li><a href='https://www.cio.com/article/3850763/88-of-ai-pilots-fail-to-reach-production-but-thats-not-all-on-it.html'>CIO.com — '88% of AI pilots fail to reach production' (IDC survey)</a>, 2025</li><li><a href='https://the-decoder.com/?p=23371'>The Decoder — OpenAI rolled back a GPT-4o update</a>, 03.05.2025</li>"
+    },
     "finish": {
       "title": "Have an AI idea that has only been tested in a demo?",
       "cta": "Discuss a task"

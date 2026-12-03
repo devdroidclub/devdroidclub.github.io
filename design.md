@@ -345,6 +345,80 @@ the current sections above take precedence.
   `success: true`, and the delivered test message was visually confirmed in
   Telegram.
 
+## Interactive Product Dossier — 1 December 2026
+
+- `/dossier/` turns the homepage's Product Dossier visual language into a
+  working pre-sales product. It has a separate semantic page, stylesheet and
+  dependency-free script rather than an embedded marketing widget.
+- Four scenarios cover a new product, an existing product, AI/process automation
+  and knowledge products. Seven decisions move from an outcome sentence through
+  audience, current state, evidence, constraint, uncertainty and a pre-mortem
+  risk.
+- A black live dossier fills in beside the questions. It reuses the warm-paper,
+  signal-orange, ruled-list, mono-metadata and Mincho-wordmark system. The map
+  uses "Проверить / Уточнить / Есть опора" language instead of a numeric project
+  score.
+- The deterministic result contains known facts, assumptions, things to verify,
+  a likely failure mode, a protective first action, a confidence map, a
+  recommended next stage and five project-specific questions. It can be copied,
+  printed as A4/PDF or started again.
+- The optional Formgong handoff carries the generated dossier into the same
+  verified email and Telegram delivery path as the contact form. No output is
+  stored on DDC infrastructure unless the visitor submits it.
+- Motion is limited to a 220ms question entrance, a 320ms progress transform
+  and a 300ms confidence transform. Repeated hover/selection motion is avoided.
+  `prefers-reduced-motion` removes movement. Keyboard radio selection, focus
+  transfer, skip navigation, visible focus and native validation are supported.
+- The main navigation, hero dossier panel, Journal navigation and Journal CTA
+  link to `/dossier/`. The route is included in `sitemap.xml`, `llms.txt` and
+  WebApplication/BreadcrumbList structured data.
+- Local Chromium QA covered all four generated results, 320–1920px layout,
+  back/continue navigation, reset, copy, print/PDF, Formgong handoff, reduced
+  motion, keyboard operation and 200 responses from every connected public
+  route. No page errors, broken resources or horizontal overflow were found.
+
+### Dossier typography preview — 3 December 2026
+
+- The local `/dossier/` route uses variable Inter Tight for headings, interface
+  actions and descriptive labels. The body uses the existing system sans stack.
+  Mono marks the dossier identifier and question counters.
+- The Latin and Cyrillic WOFF2 subsets are served from `dossier/fonts/` with the
+  bundled SIL Open Font License. UI labels and actions are grouped around
+  12–14 px, with tighter tracking reserved for display headings.
+
+### Dossier release polish — 3 December 2026
+
+- The generated recommendation now follows the task summary immediately.
+  A4/PDF, copy and answer-editing actions sit beside it, so the mobile result
+  exposes the next step and useful actions before the long rationale.
+- The existing-product branch now makes distinct recommendations. Unknown
+  journey loss recommends path research; known technical limits recommend a
+  scoped dependency review and minimal measurable change. Other states map to
+  relaunch, multi-system or live-product diagnostics.
+- Confidence labels describe each dimension rather than assigning a generic
+  “foundation” state. The goal can be formulated, the audience selected, the
+  current point fixed, evidence confirmed or still hypothetical and
+  manageability clear or blocked.
+- On screens up to 900 px, progress and the Back control stay visible while
+  moving through questions. “Изменить ответы” opens a seven-row review; editing
+  one answer regenerates the dossier without repeating the full sequence.
+
+## Journal six-article release — 3 December 2026
+
+- The Journal now has six bilingual articles. The new edition adds
+  `ai-agents-in-production`, `cost-of-ai` and `dashboards-decisions`.
+- The existing `first-ai-workflow`, `prototype-to-product` and `knowledge-base`
+  articles were strengthened with additional practical context and source
+  links while preserving their original publication date.
+- Every article is reachable from the Journal index, header and footer. The
+  Dossier link appears exactly once in each navigation area.
+- New pages declare 3 December 2026 as publication and modification dates. The
+  earlier three keep 30 November 2026 as publication date and use 3 December
+  2026 as modified date.
+- Sitemap and LLM discovery files include all six canonical article URLs. The
+  source lists expose direct HTTPS references and distinguish primary evidence
+  from secondary analysis where the topic requires it.
+
 ## Root promotion verification — 30 November 2026
 
 - The approved `/alternative/` source replaced the stale root `index.html`.

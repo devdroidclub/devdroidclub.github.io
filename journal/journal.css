@@ -411,6 +411,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
   letter-spacing: -.055em;
 }
 .cta-grid .button { background: var(--ink); color: var(--paper); }
+.cta-actions { display: grid; justify-items: start; gap: 12px; }
+.cta-actions .text-link { color: var(--ink); }
 
 .footer {
   padding-block: 46px 22px;
@@ -613,6 +615,38 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 .callout p { font-size: clamp(24px, 2.5vw, 36px); line-height: 1.28; letter-spacing: -.025em; }
 
+.sources {
+  margin-top: 64px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line-strong);
+}
+.sources h2 { font-size: clamp(20px, 1.7vw, 26px); letter-spacing: -.02em; }
+.sources ol {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: sources;
+}
+.sources li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.sources li::before {
+  counter-increment: sources;
+  content: counter(sources);
+  position: absolute;
+  left: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--signal-dark);
+}
+.sources a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.sources a:hover { color: var(--ink); }
+
 .article-finish {
   grid-column: 2;
   margin-top: 72px;
@@ -748,6 +782,8 @@ a.related-card:focus-visible h3 { color: var(--signal-dark); }
   .standard-list > div { grid-template-columns: 1fr; gap: 6px; }
   .cta-grid,
   .finish-panel { grid-template-columns: 1fr; }
+  .cta-actions { width: 100%; }
+  .cta-actions .button { width: 100%; }
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
   .footer-links { justify-content: flex-start; }
   .footer-bottom { flex-direction: column; gap: 12px; }

@@ -10,10 +10,14 @@ the same page. Canonical public URL: https://devdroidclub.site/
 ## Canonical pages
 
 - [DDC home](https://devdroidclub.site/): studio positioning, services, selected work and contact.
+- [Product Dossier](https://devdroidclub.site/dossier/): an interactive seven-question project diagnostic that produces a public summary, risks, unknowns and a recommended next step without requiring an account.
 - [Journal](https://devdroidclub.site/journal/): practical articles about digital products, AI and data.
 - [First AI project](https://devdroidclub.site/journal/first-ai-workflow/): choosing a first AI project by the cost of error, reliable data and a safe pilot.
 - [From prototype to product](https://devdroidclub.site/journal/prototype-to-product/): what a prototype must survive before it becomes a working product.
 - [Useful knowledge base](https://devdroidclub.site/journal/knowledge-base/): current sources, access rules, verifiable answers and the ability to decline an answer.
+- [AI agents at work](https://devdroidclub.site/journal/ai-agents-in-production/): where autonomous agents are reliable and where the cost of chained actions demands human checkpoints.
+- [The real cost of AI](https://devdroidclub.site/journal/cost-of-ai/): why the token bill is the smallest part of AI cost — data, integration, review and errors.
+- [Dashboards and decisions](https://devdroidclub.site/journal/dashboards-decisions/): why metrics without alternatives don't change decisions.
 
 ## Journal scope
 

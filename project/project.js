@@ -1077,6 +1077,10 @@
     state.result = result;
     state.returnToResult = false;
     resultDocument.innerHTML = `
+      <header class="print-header" aria-hidden="true">
+        <img src="../assets/ddc-wordmark.svg" alt="" width="118" height="41">
+        <span>Предварительный план проекта / DDC</span>
+      </header>
       <header class="result-header">
         <div>
           <p class="eyebrow">${escapeHTML(result.scenario.eyebrow)} / предварительный план</p>
@@ -1158,6 +1162,10 @@
         <a href="${result.links.caseHref}">${escapeHTML(result.links.caseLabel)}</a>
         <a href="${result.links.articleHref}">${escapeHTML(result.links.articleLabel)}</a>
       </nav>
+      <footer class="print-footer" aria-hidden="true">
+        <span>DDC / Студия цифровых продуктов</span>
+        <span>devdroidclub.site/project</span>
+      </footer>
     `;
 
     $("#resultPrintTop").addEventListener("click", () => window.print());

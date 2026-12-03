@@ -1,4 +1,4 @@
-/* Shared case-study layer for the DDC Product Dossier system. */
+/* Shared case-study layer for the DDC editorial project system. */
 
 .icon {
   display: block;
@@ -677,114 +677,6 @@ html.js .reveal.is-visible {
   font-size: 14px;
 }
 
-.case-evidence {
-  padding-block: var(--section);
-  background: var(--paper);
-}
-
-.case-evidence-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--ink);
-  border-left: 1px solid var(--line);
-}
-
-.case-evidence-item {
-  min-height: 320px;
-  padding: 28px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: var(--canvas);
-}
-
-.case-evidence-item:nth-child(2) { background: var(--paper-deep); }
-.case-evidence-item:nth-child(3) { background: var(--ink); color: var(--paper); }
-
-.case-evidence-item h3 {
-  margin-bottom: 22px;
-  font-size: clamp(22px, 2vw, 30px);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -.03em;
-}
-
-.case-evidence-item ul {
-  display: grid;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.case-evidence-item li {
-  position: relative;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.case-evidence-item:nth-child(3) li {
-  border-color: var(--inverse-line);
-  color: rgb(250 249 245 / 68%);
-}
-
-.case-boundary {
-  padding-block: var(--section);
-  background: var(--canvas);
-}
-
-.case-boundary-grid {
-  display: grid;
-  grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr);
-  gap: clamp(36px, 7vw, 120px);
-}
-
-.case-boundary h2 {
-  max-width: 12ch;
-  font-size: clamp(36px, 4.4vw, 74px);
-  font-weight: 500;
-  line-height: .98;
-  letter-spacing: -.05em;
-}
-
-.case-boundary-copy {
-  display: grid;
-  gap: 18px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line-strong);
-}
-
-.case-boundary-copy p,
-.case-boundary-copy li {
-  max-width: 66ch;
-  color: var(--muted);
-  font-size: 17px;
-}
-
-.case-boundary-copy ul {
-  display: grid;
-  gap: 12px;
-  margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.case-boundary-copy li {
-  position: relative;
-  padding-left: 22px;
-}
-
-.case-boundary-copy li::before {
-  content: "";
-  position: absolute;
-  top: .8em;
-  left: 0;
-  width: 8px;
-  height: 1px;
-  background: var(--signal-dark);
-}
-
 .case-quote {
   padding-block: clamp(64px, 8vw, 120px);
   background: var(--ink);
@@ -905,7 +797,6 @@ html.js .reveal.is-visible {
   .case-heading,
   .case-opening,
   .case-section-head,
-  .case-boundary-grid,
   .case-quote-grid { grid-template-columns: 1fr; }
 
   .cases-reading-panel { max-width: 560px; }
@@ -930,8 +821,6 @@ html.js .reveal.is-visible {
   .case-flow-head,
   .case-related-head { align-items: start; flex-direction: column; }
   .case-flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .case-evidence-grid { grid-template-columns: 1fr; }
-  .case-evidence-item { min-height: 0; }
   .case-related-grid { grid-template-columns: 1fr; }
   .case-related-card,
   .case-related-card:nth-child(even) { min-height: 0; padding: 24px 0; border-left: 0; }

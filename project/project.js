@@ -201,7 +201,7 @@
 
   const scenarios = {
     launch: {
-      code: "D—01",
+      code: "P—01",
       index: "01",
       eyebrow: "Запуск",
       title: "Новый продукт",
@@ -256,7 +256,7 @@
       articleLabel: "Статья: когда прототип пора превращать в продукт"
     },
     evolve: {
-      code: "D—02",
+      code: "P—02",
       index: "02",
       eyebrow: "Развитие",
       title: "Существующий продукт",
@@ -311,7 +311,7 @@
       articleLabel: "Статья: что продукт должен выдержать после прототипа"
     },
     automation: {
-      code: "D—03",
+      code: "P—03",
       index: "03",
       eyebrow: "Автоматизация",
       title: "ИИ и процессы",
@@ -366,7 +366,7 @@
       articleLabel: "Статья: с чего начать первый проект с ИИ"
     },
     knowledge: {
-      code: "D—04",
+      code: "P—04",
       index: "04",
       eyebrow: "Знания",
       title: "База знаний или книга",
@@ -506,7 +506,7 @@
   const liveAudience = $("#liveAudience");
   const liveState = $("#liveState");
   const liveConfidence = $("#liveConfidence");
-  const dossierCode = $("#dossierCode");
+  const projectCode = $("#projectCode");
   const resultDocument = $("#resultDocument");
   const editAnswersButton = $("#editAnswersButton");
   const restartButton = $("#restartButton");
@@ -583,8 +583,8 @@
     resultStep.hidden = true;
     questionStep.hidden = false;
     toolShell.classList.remove("is-result");
-    dossierCode.textContent = currentScenario().code;
-    renderLiveDossier();
+    projectCode.textContent = currentScenario().code;
+    renderLiveProject();
     renderQuestion();
   }
 
@@ -601,10 +601,10 @@
     toolShell.classList.remove("is-result");
     liveEmpty.hidden = false;
     liveContent.hidden = true;
-    dossierCode.textContent = "D—00";
+    projectCode.textContent = "P—00";
     setProgress(0, "Выберите сценарий", "Старт");
     requestAnimationFrame(() => $(".scenario-card", scenarioGrid)?.focus({ preventScroll: true }));
-    $("#dossier").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("#project").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function renderQuestion() {
@@ -653,7 +653,7 @@
         state.answers[item.key] = input.value;
         $$(".choice-card", choiceList).forEach((card) => card.classList.toggle("is-selected", card.contains(input)));
         choiceContinueWrap.hidden = false;
-        renderLiveDossier();
+        renderLiveProject();
       });
     });
     choiceContinueWrap.hidden = !state.answers[item.key];
@@ -810,12 +810,12 @@
     ];
   }
 
-  function renderLiveDossier() {
+  function renderLiveProject() {
     const scenario = currentScenario();
     if (!scenario) return;
     liveEmpty.hidden = true;
     liveContent.hidden = false;
-    dossierCode.textContent = scenario.code;
+    projectCode.textContent = scenario.code;
     liveScenario.textContent = scenario.title;
     liveScenario.classList.remove("is-pending");
 
@@ -1027,7 +1027,7 @@
 
   function resultAsText(result) {
     return [
-      `ПРОДУКТОВОЕ ДОСЬЕ DDC / ${result.scenario.title}`,
+      `СТАРТОВАЯ КАРТА ПРОЕКТА DDC / ${result.scenario.title}`,
       "",
       "ЗАДАЧА",
       result.summary,
@@ -1050,7 +1050,7 @@
       "ВОПРОСЫ ДО СТАРТА",
       ...result.questions.map((question, index) => `${index + 1}. ${question}`),
       "",
-      `Инструмент: https://devdroidclub.site/dossier/`
+      `Инструмент: https://devdroidclub.site/project/`
     ].join("\n");
   }
 
@@ -1061,10 +1061,10 @@
     resultDocument.innerHTML = `
       <header class="result-header">
         <div>
-          <p class="eyebrow">${escapeHTML(result.scenario.eyebrow)} / предварительный разбор</p>
+          <p class="eyebrow">${escapeHTML(result.scenario.eyebrow)} / стартовая карта проекта</p>
           <h3 id="resultTitle">${escapeHTML(result.scenario.title)}: карта следующего шага</h3>
         </div>
-        <div class="result-stamp">${escapeHTML(result.scenario.code)}<br>DDC<br>DOSSIER</div>
+        <div class="result-stamp">${escapeHTML(result.scenario.code)}<br>DDC<br>PROJECT</div>
       </header>
 
       <section class="result-summary">
@@ -1150,9 +1150,9 @@
     reviewStep.hidden = true;
     resultStep.hidden = false;
     toolShell.classList.add("is-result");
-    setProgress(7, "Досье собрано", "Готово");
-    renderLiveDossier();
-    dossierCode.textContent = result.scenario.code;
+    setProgress(7, "Карта проекта собрана", "Готово");
+    renderLiveProject();
+    projectCode.textContent = result.scenario.code;
     handoffSummary.value = resultAsText(result);
     handoffScenario.value = result.scenario.title;
     handoffPageUrl.value = location.href;
@@ -1172,7 +1172,7 @@
     }
     if (!goalForm.reportValidity()) return;
     state.answers.goal = value;
-    renderLiveDossier();
+    renderLiveProject();
     nextQuestion();
   }
 
@@ -1201,7 +1201,7 @@
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok || payload.success !== true) {
-        throw new Error("Не удалось отправить досье.");
+        throw new Error("Не удалось отправить проект.");
       }
       handoffForm.hidden = true;
       handoffSuccess.hidden = false;
@@ -1210,13 +1210,13 @@
       handoffStatus.textContent =
         error.name === "AbortError"
           ? "Сервер не ответил вовремя. Попробуйте ещё раз или напишите в Telegram."
-          : "Не удалось отправить досье. Попробуйте ещё раз или напишите в Telegram.";
+          : "Не удалось отправить проект. Попробуйте ещё раз или напишите в Telegram.";
       handoffStatus.focus();
     } finally {
       window.clearTimeout(timeout);
       handoffForm.removeAttribute("aria-busy");
       handoffSubmit.disabled = false;
-      handoffSubmit.textContent = "Отправить досье ↗";
+      handoffSubmit.textContent = "Отправить проект ↗";
     }
   }
 
@@ -1225,7 +1225,7 @@
     const text = resultAsText(state.result);
     try {
       await navigator.clipboard.writeText(text);
-      if (feedback) feedback.textContent = "Текст досье скопирован.";
+      if (feedback) feedback.textContent = "Текст проекта скопирован.";
     } catch {
       const area = document.createElement("textarea");
       area.value = text;
@@ -1236,7 +1236,7 @@
       area.select();
       document.execCommand("copy");
       area.remove();
-      if (feedback) feedback.textContent = "Текст досье скопирован.";
+      if (feedback) feedback.textContent = "Текст проекта скопирован.";
     }
   }
 

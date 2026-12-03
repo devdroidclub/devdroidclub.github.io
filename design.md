@@ -5,9 +5,9 @@ single-file build in `index.html` is the implementation source of truth.
 
 ## System
 
-- Genre: modern-minimal editorial Product Dossier with a warmer, more
+- Genre: modern-minimal editorial project system with a warmer, more
   authoritative commercial tone.
-- Macrostructure: asymmetric product narrative organised as dossiers,
+- Macrostructure: asymmetric product narrative organised as project documents,
   capability bands, process steps and an editorial Journal.
 - Position: digital product studio; one responsible product
   partner assembling trusted specialists around the actual challenge.
@@ -78,21 +78,21 @@ appear ad hoc outside the token block.
 - Secondary CTA: open text link with a bottom rule and an outward arrow.
 - Cards are structural groups formed by grids, borders and tonal fields rather
   than floating surfaces.
-- The hero pairs the display headline with a black three-stage Product Dossier:
+- The hero pairs the display headline with a black three-stage project brief:
   task, solution, product.
 - Selected work contains Arena, TLK/PacificLog and Vokrug Doma in an asymmetric
   editorial grid. Each cover reveals an approved monochrome project capture on
   hover or keyboard focus; captions and partner attribution remain readable.
-  Every project connects to a longer `/cases/<project>/` dossier and, where
+  Every project connects to a longer `/cases/<project>/` case study and, where
   verified, to its public website.
-- Case pages extend the Product Dossier language into evidence-led project
-  documents: large monochrome project capture, dark facts panel, context and
-  decision sections, a signal-orange product-flow band, three evidence columns,
-  explicit limits and a related-project footer. `cases/cases.css` reuses the
+- Case pages extend the editorial project language into project narratives:
+  large monochrome project capture, dark facts panel, context and decision
+  sections, a signal-orange product-flow band, a closing statement and a
+  related-project footer. `cases/cases.css` reuses the
   Journal header/footer primitives rather than introducing a second global
   navigation system.
 - Capabilities use open rows that turn into dark signal rows on hover/focus.
-  Dossier, AI, process, engagement and principle groups use the original DDC
+  Project, AI, process, engagement and principle groups use the original DDC
   icon system rather than decorative numbering.
 - `assets/ddc-icons.svg` is the canonical sprite. It uses a 32-unit,
   4-unit-aligned canvas, square terminals and filled punctuation-derived nodes.
@@ -122,9 +122,9 @@ appear ad hoc outside the token block.
 - No fabricated metrics, testimonials, clients, awards, team size or promises.
 - Arena and TLK may use their existing public links. Do not add outcomes,
   metrics or details without owner confirmation.
-- Case pages explicitly distinguish public evidence, owner-confirmed context and
-  unverified limits. Vokrug Doma is presented as a content prototype until a
-  public production launch is confirmed; do not describe it as a live site.
+- Case pages do not expose QA, audit, verification or evidence-grid copy.
+  Vokrug Doma is presented as a content prototype until a public production
+  launch is confirmed; do not describe it as a live site.
 - Telegram bot stays generic until a verified public case is supplied.
 - Preserve the established email, Telegram and GitHub contacts.
 - Russian is the default language; an explicitly saved English preference is
@@ -393,7 +393,8 @@ the current sections above take precedence.
 - The local `/dossier/` route uses variable Inter Tight for headings, interface
   actions and descriptive labels. The body uses the existing system sans stack.
   Mono marks the dossier identifier and question counters.
-- The Latin and Cyrillic WOFF2 subsets are served from `dossier/fonts/` with the
+- The Latin and Cyrillic WOFF2 subsets are served from the former font path
+  now preserved at `project/fonts/` with the
   bundled SIL Open Font License. UI labels and actions are grouped around
   12–14 px, with tighter tracking reserved for display headings.
 
@@ -406,7 +407,7 @@ site typography alignment below.
   Journal and Cases for display, body copy, navigation and actions. Metadata,
   progress labels and dossier identifiers use the shared monospace stack.
 - Inter Tight is no longer declared or requested. Historical font files remain
-  in `dossier/fonts/` but add no runtime requests.
+  in `project/fonts/` but add no runtime requests.
 - Display headings use the site's 500 weight, compact leading and tighter
   tracking. Interface labels use 10–11px mono treatment instead of a second
   sans-serif voice.
@@ -415,6 +416,24 @@ site typography alignment below.
   the hero and footer, and identifies itself in the main navigation.
 - Dossier metadata and structured data now describe the seven-question project
   review, with a visible FAQ matched by FAQPage structured data.
+
+### Project intake — 4 December 2026
+
+- The public `/dossier/` concept was replaced by `/project/` — «Начать проект».
+  It keeps the seven-question guided flow but frames the experience as a service
+  intake rather than a project dossier.
+- The result is a “стартовая карта проекта”: intended result, users, current
+  state, constraints, main risk, next step and questions before launch. Project
+  scenario identifiers use `P—01` through `P—04`.
+- Header, hero, working panel, review, handoff, success state, FAQ and metadata
+  use project language throughout. Scenario results link to the relevant case
+  study or the Cases index.
+- `/dossier/` remains only as a noindex compatibility redirect to `/project/`.
+  The main site navigation, Journal, Cases and homepage CTAs point to the new
+  route, and the sitemap lists only `/project/`.
+- Client-facing case pages no longer include the `05 / Доказательства` block,
+  verification grids, “confirmed / unconfirmed” notes or audit commentary. That
+  material belongs in internal QA reports, not in published templates.
 
 ### Dossier release polish — 3 December 2026
 

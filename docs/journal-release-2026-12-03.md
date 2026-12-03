@@ -1,4 +1,4 @@
-# DDC release candidate — 3 December 2026
+# DDC production release — 3 December 2026
 
 ## Scope
 
@@ -50,5 +50,11 @@ publication date and received dated content and source improvements.
 
 ## Release boundary
 
-Production changes require the owner’s explicit authorization in the active
-task. Local QA artifacts and temporary audit files are not release content.
+- Published to GitHub Pages from commit `1962ace`.
+- Production returned the exact local bytes for the homepage, Dossier, Journal
+  index, six articles, sitemap and LLM discovery file.
+- The production SEO audit scored 100/100 with no issues or warnings across nine
+  pages.
+- Yandex Webmaster accepted the Dossier, Journal index and all six article URLs
+  into the reindex queue on 3 December 2026 at 22:08 Moscow time.
+- Local QA artifacts and temporary audit files were not release content.

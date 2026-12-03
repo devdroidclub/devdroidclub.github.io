@@ -418,6 +418,9 @@ the current sections above take precedence.
 - Sitemap and LLM discovery files include all six canonical article URLs. The
   source lists expose direct HTTPS references and distinguish primary evidence
   from secondary analysis where the topic requires it.
+- The release was published to GitHub Pages on 3 December 2026. Production
+  matched the release files byte-for-byte; Chromium checks and the nine-page
+  production SEO audit passed without findings.
 
 ## Root promotion verification — 30 November 2026
 

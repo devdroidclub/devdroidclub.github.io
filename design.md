@@ -397,6 +397,25 @@ the current sections above take precedence.
   bundled SIL Open Font License. UI labels and actions are grouped around
   12–14 px, with tighter tracking reserved for display headings.
 
+This Inter Tight preview was superseded later on 3 December 2026 by the shared
+site typography alignment below.
+
+### Dossier typography alignment — 3 December 2026
+
+- Dossier now uses the same Helvetica Neue/Arial/system stack as the homepage,
+  Journal and Cases for display, body copy, navigation and actions. Metadata,
+  progress labels and dossier identifiers use the shared monospace stack.
+- Inter Tight is no longer declared or requested. Historical font files remain
+  in `dossier/fonts/` but add no runtime requests.
+- Display headings use the site's 500 weight, compact leading and tighter
+  tracking. Interface labels use 10–11px mono treatment instead of a second
+  sans-serif voice.
+- Result recommendations now link directly to the relevant case study.
+  Automation links to the Cases index. The Dossier page also exposes Cases in
+  the hero and footer, and identifies itself in the main navigation.
+- Dossier metadata and structured data now describe the seven-question project
+  review, with a visible FAQ matched by FAQPage structured data.
+
 ### Dossier release polish — 3 December 2026
 
 - The generated recommendation now follows the task summary immediately.

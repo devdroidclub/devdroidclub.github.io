@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#f2f0e9">
-  <title>Продуктовое досье — интерактивный разбор цифрового продукта | DDC</title>
-  <meta name="description" content="Ответьте на семь вопросов и соберите карту проекта: что уже ясно, где скрыт главный риск и с какого решения начать. Бесплатный интерактивный разбор от DDC.">
+  <title>Продуктовое досье проекта — разбор за 7 вопросов | DDC</title>
+  <meta name="description" content="Соберите карту проекта за семь вопросов: результат, риски, неизвестные и следующий шаг. Бесплатный разбор DDC без регистрации и обязательного звонка.">
   <link rel="canonical" href="https://devdroidclub.site/dossier/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DDC">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Продуктовое досье DDC">
-  <meta property="og:description" content="Семь решений, которые помогают увидеть задачу, риски и следующий шаг до старта разработки.">
+  <meta property="og:title" content="Продуктовое досье проекта — разбор за 7 вопросов">
+  <meta property="og:description" content="Сформулируйте результат, отделите факты от предположений и выберите следующий шаг до старта разработки.">
   <meta property="og:url" content="https://devdroidclub.site/dossier/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Продуктовое досье DDC">
-  <meta name="twitter:description" content="Интерактивный разбор цифрового продукта: карта задачи, рисков и следующего шага.">
+  <meta name="twitter:title" content="Продуктовое досье проекта — разбор за 7 вопросов">
+  <meta name="twitter:description" content="Карта задачи, рисков и следующего шага. Бесплатный разбор DDC без регистрации.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="dossier.css">
   <script type="application/ld+json">
@@ -36,6 +36,14 @@
         ]
       },
       {
+        "@type": "WebSite",
+        "@id": "https://devdroidclub.site/#website",
+        "url": "https://devdroidclub.site/",
+        "name": "DDC — студия цифровых продуктов",
+        "inLanguage": "ru",
+        "publisher": { "@id": "https://devdroidclub.site/#organization" }
+      },
+      {
         "@type": "WebApplication",
         "@id": "https://devdroidclub.site/dossier/#application",
         "name": "Продуктовое досье DDC",
@@ -51,6 +59,60 @@
           "priceCurrency": "RUB"
         },
         "publisher": { "@id": "https://devdroidclub.site/#organization" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://devdroidclub.site/dossier/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Это заменяет консультацию или аудит?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет. Досье помогает структурировать исходную ситуацию и увидеть ближайший риск. Полноценная диагностика требует разговора с участниками, изучения материалов, данных и ограничений."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Нужно ли оставлять контакты?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет. Все четыре сценария и результат доступны без имени, почты и регистрации. Контактные данные нужны только при добровольной отправке досье на второй взгляд DDC."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Что происходит с ответами?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "До отправки формы ответы остаются внутри текущей страницы и не сохраняются на сервере. Заявка и приложенное досье передаются в Formgong только после явного согласия."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Можно ли использовать инструмент для работающего продукта?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да. Сценарий «Существующий продукт» помогает отделить продуктовую проблему от накопившихся технических ограничений и выбрать улучшение с наибольшим эффектом."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Почему результат не формирует ИИ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Досье строится по явным правилам на основе выбранных ответов. Поэтому одинаковые решения дают понятный и воспроизводимый результат, а инструмент не выдумывает данные и не скрывает основания рекомендации."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Можно ли сохранить или переслать результат?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да. После завершения досье можно распечатать, сохранить в PDF или скопировать текстом. Отправка в DDC остаётся отдельным действием."
+            }
+          }
+        ]
       },
       {
         "@type": "BreadcrumbList",
@@ -84,6 +146,7 @@
       <nav class="site-nav" aria-label="Навигация">
         <a href="../cases/">Кейсы</a>
         <a href="../journal/">Журнал</a>
+        <a href="./" aria-current="page">Досье</a>
         <a class="header-cta" href="../#contact">Обсудить задачу</a>
       </nav>
     </div>
@@ -94,9 +157,10 @@
       <div class="hero-copy">
         <p class="eyebrow">Продуктовое досье / интерактивный разбор</p>
         <h1 id="hero-title">Соберите досье <em>своей задачи.</em></h1>
-        <p class="hero-lead">Не бриф на тридцать страниц и не тест с баллами. Семь последовательных решений покажут, что уже известно, где проект может сломаться и какой шаг разумно сделать первым.</p>
+        <p class="hero-lead">Семь последовательных решений помогут сформулировать результат, увидеть главный риск и выбрать следующий шаг. Без регистрации, оценки проекта и обязательного звонка.</p>
         <div class="hero-actions">
           <a class="primary-action" href="#dossier">Начать разбор <span aria-hidden="true">↓</span></a>
+          <a class="secondary-action" href="../cases/">Посмотреть кейсы DDC</a>
           <p><span>4</span> сценария <span>7</span> вопросов <span>5</span> минут</p>
         </div>
       </div>
@@ -130,7 +194,7 @@
           </article>
         </div>
         <div class="hero-dossier-foot">
-          <span>РЕЗУЛЬТАТ МОЖНО<br>СОХРАНИТЬ И ОТПРАВИТЬ КОМАНДЕ</span>
+          <span>РЕЗУЛЬТАТ МОЖНО<br>СОХРАНИТЬ И ПЕРЕДАТЬ КОМАНДЕ</span>
           <span class="signal-mark" aria-hidden="true">D/</span>
         </div>
       </aside>
@@ -143,7 +207,7 @@
             <p class="eyebrow">Досье / рабочая область</p>
             <h2>Разберём задачу без общих слов.</h2>
           </div>
-          <p>Выберите тип проекта и принимайте решения. Итог остаётся у вас, даже если вы не обращаетесь в DDC.</p>
+          <p>Выберите тип проекта и ответьте на семь вопросов. Результат останется у вас, даже если вы не обращаетесь в DDC.</p>
         </header>
 
         <div class="tool-shell">
@@ -311,9 +375,9 @@
         <header class="explainer-head">
           <div>
             <p class="eyebrow">Метод / Product Dossier</p>
-            <h2 id="explainer-title">Нужен не идеальный бриф, а честная карта неизвестного.</h2>
+            <h2 id="explainer-title">Сначала карта задачи.<br>Потом решение.</h2>
           </div>
-          <p>Досье не выбирает технологию и не обещает результат. Оно помогает отделить факты от предположений и определить, какое решение действительно стоит принять следующим.</p>
+          <p>Досье не выбирает технологию и не обещает результат. Оно показывает, что уже известно, чего проекту не хватает и какое решение стоит принять следующим.</p>
         </header>
 
         <div class="explainer-grid">
@@ -351,7 +415,7 @@
         <section class="faq-block" aria-labelledby="faq-title">
           <header>
             <p class="eyebrow">Вопросы перед началом</p>
-            <h2 id="faq-title">Что важно знать об инструменте.</h2>
+            <h2 id="faq-title">Что важно знать до начала.</h2>
           </header>
           <div class="faq-list">
             <details>
@@ -393,6 +457,7 @@
       <a href="../" aria-label="DDC — на главную"><img src="../assets/ddc-wordmark.svg" alt="d.d.c." width="126" height="44"></a>
       <p>Инструмент показывает возможный следующий шаг. Он не заменяет исследование, оценку бюджета или техническую экспертизу.</p>
       <div>
+        <a href="../cases/">Кейсы</a>
         <a href="../journal/">Журнал</a>
         <a href="../#contact">Контакты</a>
       </div>

@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://devdroidclub.site/assets/projects/arena-hover.png">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../journal/journal.css">
-  <link rel="stylesheet" href="../cases.css">
+  <link rel="stylesheet" href="../cases.css?v=20261204">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -162,10 +162,34 @@
       </div>
     </section>
 
+    <section class="case-detail case-detail--arena" aria-labelledby="schedule-title">
+      <div class="container">
+        <header class="case-section-head reveal">
+          <p class="case-section-label" data-i18n="schedule.label">03 / Расписание</p>
+          <h2 id="schedule-title" data-i18n-html="schedule.title">Расписание, которое<br>сотрудники обновляют сами.</h2>
+        </header>
+        <div class="case-detail-layout reveal">
+          <div class="case-detail-copy">
+            <p data-i18n="schedule.body1">У арены не было своего IT-специалиста. Мы помогли запустить сайт, затем провели редизайн и продолжили развивать его вместе с командой. Для массовых катаний сделали модуль импорта расписания из Excel в MODX и подготовили инструкцию для сотрудников. Посетители видят сеансы на сайте, а команда арены может обновлять их в админке.</p>
+            <p data-i18n="schedule.body2">Добавили отдельные страницы хоккейной школы и школы фигурного катания, карточки тренеров и формы записи. Для пробных занятий по фигурному катанию предусмотрели отдельный раздел заявок в MODX. Также сделали лендинг сборов, помогали с продвижением и поддерживали контент сайта.</p>
+          </div>
+          <figure class="case-media case-media--schedule">
+            <a class="case-media-link" href="../../assets/projects/case-details/arena-schedule.webp" data-case-lightbox aria-describedby="arena-schedule-caption">
+              <img src="../../assets/projects/case-details/arena-schedule.webp" alt="Расписание массовых катаний с карточками дней и временем сеансов" width="1010" height="432" loading="lazy" decoding="async" data-i18n-alt="schedule.alt">
+            </a>
+            <figcaption id="arena-schedule-caption">
+              <span data-i18n="schedule.caption">Публичное расписание массовых катаний. Снимок интерфейса</span>
+              <span data-i18n="schedule.note">Исторический снимок. Даты и тарифы могут быть неактуальны.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section class="case-light" aria-labelledby="decisions-title">
       <div class="container">
         <header class="case-section-head reveal">
-          <p class="case-section-label" data-i18n="decisions.label">03 / Решения</p>
+          <p class="case-section-label" data-i18n="decisions.label">04 / Решения</p>
           <h2 id="decisions-title" data-i18n-html="decisions.title">Развивать продукт,<br>а не начинать заново.</h2>
         </header>
         <div class="case-decisions reveal-group">
@@ -197,7 +221,7 @@
       <div class="container">
         <header class="case-flow-head reveal">
           <div>
-            <p class="case-section-label" data-i18n="flow.label">04 / Поток</p>
+            <p class="case-section-label" data-i18n="flow.label">05 / Поток</p>
             <h2 id="flow-title" data-i18n-html="flow.title">Один контур<br>от интереса до отчёта.</h2>
           </div>
           <p data-i18n="flow.lead">Кейс важен не количеством отдельных экранов, а связью между публичным опытом и работой команды арены.</p>
@@ -311,8 +335,17 @@
       "item3": { "title": "Управление и отчётность", "body": "Заявки, заказы абонементов, управление расписанием и содержанием, выгрузка данных для отчётности." },
       "item4": { "title": "Поддержка и развитие", "body": "Исправления, обновления, SEO-шаблоны, улучшение форм и последовательная реализация новых задач в MODX." }
     },
+    "schedule": {
+      "label": "03 / Расписание",
+      "title": "Расписание, которое<br>сотрудники обновляют сами.",
+      "body1": "У арены не было своего IT-специалиста. Мы помогли запустить сайт, затем провели редизайн и продолжили развивать его вместе с командой. Для массовых катаний сделали модуль импорта расписания из Excel в MODX и подготовили инструкцию для сотрудников. Посетители видят сеансы на сайте, а команда арены может обновлять их в админке.",
+      "body2": "Добавили отдельные страницы хоккейной школы и школы фигурного катания, карточки тренеров и формы записи. Для пробных занятий по фигурному катанию предусмотрели отдельный раздел заявок в MODX. Также сделали лендинг сборов, помогали с продвижением и поддерживали контент сайта.",
+      "alt": "Расписание массовых катаний с карточками дней и временем сеансов",
+      "caption": "Публичное расписание массовых катаний. Снимок интерфейса",
+      "note": "Исторический снимок. Даты и тарифы могут быть неактуальны."
+    },
     "decisions": {
-      "label": "03 / Решения",
+      "label": "04 / Решения",
       "title": "Развивать продукт,<br>а не начинать заново.",
       "item1": { "tag": "Развитие", "title": "Сначала создать, потом улучшать", "body": "Сайт прошёл путь от первой полноценной версии до редизайна. Работающий продукт остаётся основой, а изменения решают конкретные задачи посетителя или команды." },
       "item2": { "tag": "Связь разделов", "title": "Единый путь между школами и услугами", "body": "Пользователь должен понимать разницу между направлениями и быстро переходить к расписанию, описанию программы или заявке." },
@@ -320,7 +353,7 @@
       "item4": { "tag": "Продолжение", "title": "Сайт как долгий продукт", "body": "Контент, формы, SEO и административные сценарии развиваются итерациями, когда у бизнеса появляется новая задача." }
     },
     "flow": {
-      "label": "04 / Поток",
+      "label": "05 / Поток",
       "title": "Один контур<br>от интереса до отчёта.",
       "lead": "Кейс важен не количеством отдельных экранов, а связью между публичным опытом и работой команды арены.",
       "step1": { "title": "Посетитель", "body": "Ищет занятие, школу или информацию об арене." },
@@ -380,8 +413,17 @@
       "item3": { "title": "Management and reporting", "body": "Enquiries, subscription orders, schedule and content management, and data exports for reporting." },
       "item4": { "title": "Support and evolution", "body": "Fixes, updates, SEO templates, form improvements and incremental delivery of new MODX changes." }
     },
+    "schedule": {
+      "label": "03 / Schedule",
+      "title": "A schedule<br>the team updates itself.",
+      "body1": "The arena did not have its own IT specialist. We helped launch the website, then redesigned it and continued to develop it with the team. For public skating, we built an Excel-to-MODX schedule import and prepared guidance for staff. Visitors see sessions on the website, and the arena team can update them in the admin area.",
+      "body2": "We added separate pages for the hockey and figure-skating schools, coach profiles and registration forms. Trial figure-skating lessons have their own enquiry section in MODX. We also built a camp landing page, supported promotion and maintained the website content.",
+      "alt": "Public skating schedule with day cards and session times",
+      "caption": "Public skating schedule. Interface screenshot",
+      "note": "Historical screenshot. Dates and prices may be out of date."
+    },
     "decisions": {
-      "label": "03 / Decisions",
+      "label": "04 / Decisions",
       "title": "Evolve the product,<br>don’t restart it.",
       "item1": { "tag": "Evolution", "title": "Build first, improve over time", "body": "The website moved from a complete first version to a redesign. The live product remains the base while changes solve specific visitor or team tasks." },
       "item2": { "tag": "Connect journeys", "title": "One path across schools and services", "body": "Visitors should understand the difference between programmes and move quickly to a schedule, description or enquiry." },
@@ -389,7 +431,7 @@
       "item4": { "tag": "Continuation", "title": "A website as a long-running product", "body": "Content, forms, SEO and administrative workflows evolve in iterations as the business receives new tasks." }
     },
     "flow": {
-      "label": "04 / Flow",
+      "label": "05 / Flow",
       "title": "One system<br>from interest to reporting.",
       "lead": "The case is defined less by separate screens than by the connection between the public experience and the arena team’s work.",
       "step1": { "title": "Visitor", "body": "Looks for a programme, school or arena information." },
@@ -408,6 +450,6 @@
   }
 }
   </script>
-  <script src="../cases.js"></script>
+  <script src="../cases.js?v=20261204"></script>
 </body>
 </html>

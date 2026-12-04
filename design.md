@@ -503,3 +503,31 @@ site typography alignment below.
   responses after explicit consent.
 - Safari, Firefox and completed indexation remain unverified. Queue acceptance
   does not prove that Yandex has indexed the pages.
+
+## Case evidence and project-plan decision path — 4 December 2026
+
+- Case pages may add evidence inside the existing narrative through
+  `.case-detail`, `.case-deliverable` and `.case-media`. These are open
+  editorial groups, not new floating cards. Existing covers keep their
+  monochrome treatment; evidence media stay in their source colour unless the
+  supplied asset is intentionally monochrome.
+- Evidence media use intrinsic dimensions, lazy loading and readable captions.
+  Each image link opens a native modal `<dialog>` at full size. Escape, backdrop
+  click, close button and focus return are required; without JavaScript the same
+  link opens the image directly.
+- Arena includes the schedule-import story and a historical screenshot with an
+  explicit validity note. TLK separates website, presentation, dictionary and
+  Logistics Book evidence; the dictionary remains text-only until an approved
+  export exists. Vokrug Doma shows the final SVG mark and prototype without
+  claiming a live launch.
+- Project Plan adds a conditional example panel beside the primary flow. It
+  remains independent from the current answers and restores focus to its
+  trigger.
+- The “Existing product” plan uses a priority order: technical limitation →
+  manual one-page journey check → integration → measurable data review. The
+  selected path exposes its reason, “what to do”, “what is needed” and the
+  decision criterion. Screen, copy, print and handoff content derive from the
+  same result object.
+- Home hero exposes three entry intents and distinguishes “Собрать план” from
+  “Обсудить задачу”. The AI-cost article adds an automation-plan deep link
+  while preserving its direct contact action.

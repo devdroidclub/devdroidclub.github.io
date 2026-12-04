@@ -489,6 +489,7 @@
   const questionHint = $("#questionHint");
   const questionCounter = $("#questionCounter");
   const goalForm = $("#goalForm");
+  const goalLabel = $("#goalLabel");
   const goalInput = $("#goalInput");
   const goalCount = $("#goalCount");
   const choiceList = $("#choiceList");
@@ -517,6 +518,9 @@
   const handoffSummary = $("#handoffSummary");
   const handoffScenario = $("#handoffScenario");
   const handoffPageUrl = $("#handoffPageUrl");
+  const examplePlan = $("#examplePlan");
+  const exampleOpen = $("#exampleOpen");
+  const exampleClose = $("#exampleClose");
 
   function icon(name) {
     return `<svg class="scenario-icon" aria-hidden="true"><use href="../assets/ddc-icons.svg#${name}"></use></svg>`;
@@ -524,6 +528,28 @@
 
   function currentScenario() {
     return scenarios[state.scenarioId];
+  }
+
+  function scrollBehavior() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  }
+
+  function openExamplePlan() {
+    if (!examplePlan || !exampleOpen) return;
+    examplePlan.hidden = false;
+    exampleOpen.setAttribute("aria-expanded", "true");
+    requestAnimationFrame(() => {
+      examplePlan.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+      $("#examplePlanTitle")?.focus({ preventScroll: true });
+    });
+  }
+
+  function closeExamplePlan() {
+    if (!examplePlan || !exampleOpen) return;
+    examplePlan.hidden = true;
+    exampleOpen.setAttribute("aria-expanded", "false");
+    exampleOpen.focus({ preventScroll: true });
+    exampleOpen.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
   }
 
   function optionFor(key, value) {
@@ -604,7 +630,7 @@
     projectCode.textContent = "P—00";
     setProgress(0, "Выберите ситуацию", "Старт");
     requestAnimationFrame(() => $(".scenario-card", scenarioGrid)?.focus({ preventScroll: true }));
-    $("#project").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("#project").scrollIntoView({ behavior: scrollBehavior(), block: "start" });
   }
 
   function scrollToQuestionStart() {
@@ -633,9 +659,17 @@
     setProgress(state.step + 1, scenario.title, `Вопрос ${state.step + 1} из 7`);
 
     if (state.step === 0) {
-      questionEyebrow.textContent = "Результат";
-      questionTitle.textContent = "Что должно измениться?";
-      questionHint.textContent = "Опишите результат для пользователя или бизнеса. Не список функций и не выбранную технологию.";
+      const isExistingProduct = scenario === scenarios.evolve;
+      questionEyebrow.textContent = isExistingProduct ? "Формулировка задачи" : "Результат";
+      questionTitle.textContent = isExistingProduct
+        ? "Что хотите изменить и как поймёте, что стало лучше?"
+        : "Что должно измениться?";
+      questionHint.textContent = isExistingProduct
+        ? "Например: посетителю должно стать проще выбрать занятие и отправить заявку с телефона. Если пока знаете только проблему, опишите её своими словами."
+        : "Опишите результат для пользователя или бизнеса. Не список функций и не выбранную технологию.";
+      goalLabel.textContent = isExistingProduct
+        ? "Формулировка задачи"
+        : "Опишите результат одним предложением";
       choiceList.hidden = true;
       choiceContinueWrap.hidden = true;
       goalForm.hidden = false;
@@ -691,7 +725,7 @@
 
   function renderReview() {
     const labels = [
-      "Результат",
+      currentScenario() === scenarios.evolve ? "Формулировка задачи" : "Результат",
       "Пользователь",
       "Что уже есть",
       "На чём основано",
@@ -716,7 +750,7 @@
     toolShell.classList.add("is-result");
     setProgress(7, "Проверка ответов", "Можно уточнить");
     reviewStep.focus({ preventScroll: true });
-    reviewStep.scrollIntoView({ behavior: "smooth", block: "start" });
+    reviewStep.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
   }
 
   function editAnswer(step) {
@@ -768,6 +802,7 @@
     const evidence = optionFor("evidence", state.answers.evidence);
     const constraint = optionFor("constraint", state.answers.constraint);
     const goal = String(state.answers.goal || "").trim();
+    const goalLabel = scenario === scenarios.evolve ? "Формулировка" : "Результат";
     const audienceStatus = {
       clients: "Выбран",
       employees: "Выбран",
@@ -784,7 +819,7 @@
     };
     return [
       {
-        label: "Результат",
+        label: goalLabel,
         level: goal ? "high" : "low",
         status: goal ? "Записан" : "Пока не указан"
       },
@@ -890,9 +925,12 @@
     if (scenario === scenarios.evolve) {
       if (state.answers.state === "limits") {
         return {
-          title: "Проверить ограничение и сделать небольшую доработку",
-          text: "Проверить конкретную зависимость, которая тормозит развитие, и выбрать самую небольшую доработку с измеримым эффектом.",
-          deliverables: ["описание зависимости", "короткий технический тест", "критерий результата доработки"]
+          title: "Проверить техническую зависимость",
+          text: "Выберите одну зависимость, которая сильнее всего тормозит изменение, воспроизведите блокер и проверьте, можно ли снять его небольшой доработкой.",
+          reason: "Вы отметили технические ограничения как главный сигнал, поэтому сначала проверяется реализуемость изменения в текущей системе.",
+          deliverables: ["доступ к текущей системе или её владельцу", "сценарий воспроизведения блокера", "критерий успешной технической проверки"],
+          decision: "Следующий этап выбирается по результату проверки: доработка достаточна или требуется отдельное техническое изменение.",
+          branches: []
         };
       }
       if (
@@ -900,23 +938,43 @@
         state.answers.state === "relaunch" ||
         state.answers.uncertainty === "behavior"
       ) {
+        const overridesIntegration = state.answers.state === "fragmented";
         return {
-          title: "Понять, где теряется результат",
-          text: "Сначала определить, где пользователи прерывают путь или не получают результат, и только затем выбирать изменение интерфейса.",
-          deliverables: ["описание текущего пути", "данные и идеи о потерях", "тест одного проблемного шага"]
+          title: "Проверьте путь клиента на одной странице",
+          text: "Выберите одну приоритетную услугу и пройдите путь клиента с телефона — от канала, по которому он узнаёт о сайте, до отправки заявки.",
+          reason: `Вы отметили неясную причину проблемы, потребность в обновлении интерфейса или недостаток данных о реальном поведении. Сначала нужно увидеть путь целиком, а затем выбирать изменение.${overridesIntegration ? " Несвязанность систем проверяется после того, как станет ясно, где именно пользователь не получает результат." : ""}`,
+          deliverables: [
+            "канал привлечения и страница входа",
+            "ответственный за сайт и согласование тестовой заявки",
+            "доступ к аналитике или ручная фиксация пути",
+            "содержание страницы и форма обращения"
+          ],
+          decision: "Первый вывод делается по наблюдению за путём. При ограниченном бюджете проверьте одну услугу и один источник трафика.",
+          branches: [
+            ["Мало целевых входов", "Проверить канал и страницу входа"],
+            ["Не находят ответы", "Уточнить содержание"],
+            ["Понимают предложение, но не могут обратиться", "Проверить форму и путь до неё"]
+          ],
+          manualAudit: true
         };
       }
       if (state.answers.state === "fragmented") {
         return {
           title: "Связать системы в один сценарий",
           text: "Определить, какие точки разных систем нужно соединить для одного пользовательского результата.",
-          deliverables: ["схема систем и данных", "единый пользовательский сценарий", "план интеграции"]
+          reason: "Вы отметили несколько несвязанных систем. Следующий шаг — проверить, где именно разрывается один пользовательский путь.",
+          deliverables: ["схема систем и данных", "единый пользовательский сценарий", "план интеграции"],
+          decision: "После проверки выберите одну связку, которая снимает разрыв без полной замены работающих систем.",
+          branches: []
         };
       }
       return {
-        title: "Найти проблему по данным",
-        text: "Найти участок, где работающий продукт теряет результат, и выбрать изменение с самым быстрым измеримым эффектом.",
-        deliverables: ["анализ текущих метрик", "приоритетный список изменений", "критерий следующего релиза"]
+        title: "Найти точку потери по данным",
+        text: "Проверить источники, страницы входа, переходы к форме и отправки, затем выбрать изменение с самым быстрым измеримым эффектом.",
+        reason: "Для текущего продукта доступны данные и нет более сильного сигнала о техническом блокере или неизвестном пути клиента.",
+        deliverables: ["источники и страницы входа", "переходы к форме и отправки", "критерий следующего релиза"],
+        decision: "Приоритет получает изменение, которое влияет на измеряемый участок потери и может быть проверено в следующем релизе.",
+        branches: []
       };
     }
 
@@ -980,9 +1038,15 @@
     const failure = optionFor("failure", state.answers.failure);
     const goal = normalizedGoal();
     const recommendation = recommendationFor(scenario);
+    const recommendationReason =
+      recommendation.reason ||
+      "Первый шаг выбран по текущей формулировке задачи, выбранному сценарию и отмеченному ограничению.";
+    const decisionCriterion =
+      recommendation.decision ||
+      "Следующий этап выбирается после проверки одного результата, который можно наблюдать или измерить.";
 
     const known = [
-      `Цель: ${goal}`,
+      `${scenario === scenarios.evolve ? "Формулировка задачи" : "Цель"}: ${goal}`,
       `Основная аудитория: ${audience.title.toLowerCase()}.`,
       `Текущая точка: ${projectState.title.toLowerCase()}.`
     ];
@@ -1025,6 +1089,7 @@
       failure,
       recommended: recommendation.title,
       summary: `${goal} Основная аудитория — ${audience.title.toLowerCase()}. Сейчас: ${projectState.title.toLowerCase()}. Сильнее всего следующий шаг ограничивает «${constraint.title.toLowerCase()}».`,
+      recommendationReason,
       known,
       assumptions,
       unknowns,
@@ -1033,6 +1098,9 @@
       criticalAction: failure.action,
       formatText: recommendation.text,
       deliverables: recommendation.deliverables,
+      decisionCriterion,
+      branches: recommendation.branches || [],
+      manualAudit: Boolean(recommendation.manualAudit),
       confidence: confidenceRows(),
       links: {
         caseHref: scenario.caseHref,
@@ -1047,13 +1115,28 @@
     return [
       `ПРЕДВАРИТЕЛЬНЫЙ ПЛАН ПРОЕКТА DDC / ${result.scenario.title}`,
       "",
-      "ЗАДАЧА",
+      "ФОРМУЛИРОВКА ЗАДАЧИ",
       result.summary,
       "",
       "РЕКОМЕНДУЕМЫЙ СЛЕДУЮЩИЙ ШАГ",
       result.recommended,
+      result.recommendationReason,
+      "",
+      "ЧТО СДЕЛАТЬ",
       result.formatText,
-      `Результаты этапа: ${result.deliverables.join("; ")}.`,
+      "",
+      "ЧТО ПОНАДОБИТСЯ",
+      ...result.deliverables.map((item) => `— ${item}`),
+      "",
+      "ПО ЧЕМУ ПРИНЯТЬ РЕШЕНИЕ",
+      result.decisionCriterion,
+      ...(result.branches.length
+        ? [
+            "",
+            "ВОЗМОЖНЫЕ РАЗВИЛКИ",
+            ...result.branches.map(([condition, action]) => `— ${condition}: ${action}`)
+          ]
+        : []),
       "",
       "ЧТО УЖЕ ИЗВЕСТНО",
       ...result.known.map((item) => `— ${item}`),
@@ -1097,10 +1180,31 @@
         <div>
           <p class="eyebrow">Рекомендуемый следующий шаг</p>
           <h4>${escapeHTML(result.recommended)}</h4>
-          <p>${escapeHTML(result.formatText)}</p>
-          <div class="result-deliverables">
-            ${result.deliverables.map((item) => `<span>${escapeHTML(item)}</span>`).join("")}
+          <p class="result-reason">${escapeHTML(result.recommendationReason)}</p>
+          <div class="result-decision-grid">
+            <article class="result-action-block">
+              <p class="eyebrow">Что сделать</p>
+              <p>${escapeHTML(result.formatText)}</p>
+            </article>
+            <article>
+              <p class="eyebrow">Что понадобится</p>
+              <ul>${result.deliverables.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+            </article>
+            <article>
+              <p class="eyebrow">По чему принять решение</p>
+              <p>${escapeHTML(result.decisionCriterion)}</p>
+            </article>
           </div>
+          ${result.branches.length ? `
+            <div class="result-branches">
+              ${result.branches.map(([condition, action]) => `
+                <article>
+                  <span>${escapeHTML(condition)}</span>
+                  <strong>${escapeHTML(action)}</strong>
+                </article>
+              `).join("")}
+            </div>
+          ` : ""}
           <div class="result-next-actions no-print">
             <button class="primary-action" id="resultPrintTop" type="button">Сохранить в PDF <span aria-hidden="true">↗</span></button>
             <button class="secondary-action secondary-action--inverse" id="resultCopyTop" type="button">Скопировать</button>
@@ -1186,7 +1290,7 @@
     handoffSuccess.hidden = true;
     handoffStatus.textContent = "";
     resultStep.focus({ preventScroll: true });
-    resultStep.scrollIntoView({ behavior: "smooth", block: "start" });
+    resultStep.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
   }
 
   function handleGoalSubmit(event) {
@@ -1287,6 +1391,11 @@
     updateGoalCount();
   });
   goalForm.addEventListener("submit", handleGoalSubmit);
+  exampleOpen?.addEventListener("click", openExamplePlan);
+  exampleClose?.addEventListener("click", closeExamplePlan);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && examplePlan && !examplePlan.hidden) closeExamplePlan();
+  });
   backButton.addEventListener("click", previousQuestion);
   choiceContinue.addEventListener("click", nextQuestion);
   handoffForm.addEventListener("submit", handleHandoffSubmit);

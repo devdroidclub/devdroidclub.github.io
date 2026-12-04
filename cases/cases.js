@@ -13,6 +13,63 @@
   const get = (object, path) => path.split(".").reduce((value, key) => value?.[key], object);
   const mainNav = document.querySelector("#mainNav");
   const menuButton = document.querySelector("#menuButton");
+  let lightbox = null;
+  let lightboxOpener = null;
+
+  function closeLabel() {
+    return lang === "en" ? "Close image" : "Закрыть изображение";
+  }
+
+  function ensureLightbox() {
+    if (lightbox || typeof HTMLDialogElement === "undefined") return lightbox;
+    lightbox = document.createElement("dialog");
+    lightbox.className = "case-lightbox";
+    lightbox.setAttribute("aria-label", lang === "en" ? "Image preview" : "Просмотр изображения");
+    lightbox.innerHTML = `
+      <button class="case-lightbox-close" type="button" aria-label="${closeLabel()}">×</button>
+      <figure>
+        <img alt="">
+        <figcaption></figcaption>
+      </figure>
+    `;
+    document.body.append(lightbox);
+    lightbox.querySelector(".case-lightbox-close").addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener("close", () => {
+      lightboxOpener?.focus({ preventScroll: true });
+      lightboxOpener = null;
+    });
+    return lightbox;
+  }
+
+  function openLightbox(link) {
+    const dialog = ensureLightbox();
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    const image = link.querySelector("img");
+    const describedBy = link.getAttribute("aria-describedby");
+    const caption = describedBy ? document.getElementById(describedBy)?.textContent.trim() : "";
+    const dialogImage = dialog.querySelector("img");
+    dialog.querySelector("figcaption").textContent = caption || image?.alt || "";
+    dialogImage.src = link.href;
+    dialogImage.alt = image?.alt || "";
+    dialog.querySelector(".case-lightbox-close").setAttribute("aria-label", closeLabel());
+    dialog.setAttribute("aria-label", lang === "en" ? "Image preview" : "Просмотр изображения");
+    lightboxOpener = link;
+    dialog.showModal();
+    dialog.querySelector(".case-lightbox-close").focus();
+  }
+
+  function initializeLightbox() {
+    all("[data-case-lightbox]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (!ensureLightbox()) return;
+        event.preventDefault();
+        openLightbox(link);
+      });
+    });
+  }
 
   function updateMenuButton() {
     if (!mainNav || !menuButton) return;
@@ -98,4 +155,5 @@
   });
   setLanguage(lang);
   initializeReveal();
+  initializeLightbox();
 })();

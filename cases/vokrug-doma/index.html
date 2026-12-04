@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://devdroidclub.site/assets/projects/vokrug-hover.png">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../journal/journal.css">
-  <link rel="stylesheet" href="../cases.css">
+  <link rel="stylesheet" href="../cases.css?v=20261204">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -162,10 +162,36 @@
       </div>
     </section>
 
+    <section class="case-detail case-detail--vokrug" aria-labelledby="identity-title">
+      <div class="container">
+        <header class="case-section-head reveal">
+          <p class="case-section-label" data-i18n="identity.label">03 / От знака к системе</p>
+          <h2 id="identity-title" data-i18n-html="identity.title">Знак задал правила.<br>Прототип показал систему.</h2>
+        </header>
+        <div class="case-detail-layout case-detail-layout--vokrug reveal">
+          <p class="case-detail-intro" data-i18n="identity.body">Начали с логотипа, нарисованного вручную. На основе знака разработали визуальные правила и применили их к структуре предложения и интерфейсу сайта. Итогом работы стал адаптивный прототип.</p>
+          <div class="case-media-grid case-media-grid--identity">
+            <figure class="case-media case-media--logo">
+              <a class="case-media-link" href="../../assets/projects/case-details/vokrug-logo.svg" data-case-lightbox aria-describedby="vokrug-logo-caption">
+                <img src="../../assets/projects/case-details/vokrug-logo.svg" alt="Финальный логотип «Вокруг дома»" width="249" height="101" loading="lazy" decoding="async" data-i18n-alt="identity.logoAlt">
+              </a>
+              <figcaption id="vokrug-logo-caption" data-i18n="identity.logoCaption">Финальный логотип на светлом фоне</figcaption>
+            </figure>
+            <figure class="case-media">
+              <a class="case-media-link" href="../../assets/projects/case-details/vokrug-prototype.webp" data-case-lightbox aria-describedby="vokrug-prototype-caption">
+                <img src="../../assets/projects/case-details/vokrug-prototype.webp" alt="Первый экран прототипа сайта «Вокруг дома»" width="1200" height="750" loading="lazy" decoding="async" data-i18n-alt="identity.prototypeAlt">
+              </a>
+              <figcaption id="vokrug-prototype-caption" data-i18n="identity.prototypeCaption">Первый экран прототипа сайта</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="case-light" aria-labelledby="decisions-title">
       <div class="container">
         <header class="case-section-head reveal">
-          <p class="case-section-label" data-i18n="decisions.label">03 / Решения</p>
+          <p class="case-section-label" data-i18n="decisions.label">04 / Решения</p>
           <h2 id="decisions-title" data-i18n-html="decisions.title">Смысл раньше<br>декоративной оболочки.</h2>
         </header>
         <div class="case-decisions reveal-group">
@@ -197,7 +223,7 @@
       <div class="container">
         <header class="case-flow-head reveal">
           <div>
-            <p class="case-section-label" data-i18n="flow.label">04 / Поток</p>
+            <p class="case-section-label" data-i18n="flow.label">05 / Поток</p>
             <h2 id="flow-title" data-i18n-html="flow.title">От участка<br>до заявки.</h2>
           </div>
           <p data-i18n="flow.lead">Интерфейс строится вокруг последовательного выбора, а не вокруг бесконечной фотогалереи.</p>
@@ -306,8 +332,17 @@
       "item3": { "title": "UX/UI и фотоподача", "body": "Адаптивный интерфейс, реальные архивные фотографии с честной маркировкой и акцент на выборе решения." },
       "item4": { "title": "Frontend-прототип", "body": "Семантическая вёрстка, мобильные состояния, форма обращения и технический каркас для следующего этапа." }
     },
+    "identity": {
+      "label": "03 / От знака к системе",
+      "title": "Знак задал правила.<br>Прототип показал систему.",
+      "body": "Начали с логотипа, нарисованного вручную. На основе знака разработали визуальные правила и применили их к структуре предложения и интерфейсу сайта. Итогом работы стал адаптивный прототип.",
+      "logoAlt": "Финальный логотип «Вокруг дома»",
+      "logoCaption": "Финальный логотип на светлом фоне",
+      "prototypeAlt": "Первый экран прототипа сайта «Вокруг дома»",
+      "prototypeCaption": "Первый экран прототипа сайта"
+    },
     "decisions": {
-      "label": "03 / Решения",
+      "label": "04 / Решения",
       "title": "Смысл раньше<br>декоративной оболочки.",
       "item1": { "tag": "Основа бренда", "title": "Сохранить узнаваемость, обновить систему", "body": "Тёплые цвета, образ дома и название остаются. Цветовые роли, сетка и типографика адаптируются под цифровой продукт." },
       "item2": { "tag": "Навигация", "title": "Объяснять выбор, а не только перечислять", "body": "Пользователь понимает назначение направления, исходные параметры и следующий шаг до запроса расчёта." },
@@ -315,7 +350,7 @@
       "item4": { "tag": "Продолжение", "title": "Прототип как основа следующего релиза", "body": "Следующий этап — дополнить прототип актуальными условиями, контактами и съёмками и развивать его в публичный сайт." }
     },
     "flow": {
-      "label": "04 / Поток",
+      "label": "05 / Поток",
       "title": "От участка<br>до заявки.",
       "lead": "Интерфейс строится вокруг последовательного выбора, а не вокруг бесконечной фотогалереи.",
       "step1": { "title": "Задача", "body": "Оградить участок, обустроить въезд или укрыть автомобиль." },
@@ -370,8 +405,17 @@
       "item3": { "title": "UX/UI and photography", "body": "A responsive interface, real archive photography with clear labelling, and a focus on choosing a solution." },
       "item4": { "title": "Frontend prototype", "body": "Semantic markup, mobile states, an enquiry form and a technical foundation for the next stage." }
     },
+    "identity": {
+      "label": "03 / From mark to system",
+      "title": "The mark set the rules.<br>The prototype showed the system.",
+      "body": "We started with a hand-drawn logo. From that mark we developed the visual rules and applied them to the offer structure and website interface. The result was a responsive prototype.",
+      "logoAlt": "Final Vokrug Doma logo",
+      "logoCaption": "Final logo on a light background",
+      "prototypeAlt": "Vokrug Doma website prototype first screen",
+      "prototypeCaption": "Website prototype first screen"
+    },
     "decisions": {
-      "label": "03 / Decisions",
+      "label": "04 / Decisions",
       "title": "Meaning before<br>a decorative shell.",
       "item1": { "tag": "Brand foundation", "title": "Keep recognition, update the system", "body": "Warm colours, the house motif and the name remain. Colour roles, grid and typography are adapted for a digital product." },
       "item2": { "tag": "Navigation", "title": "Explain the choice, not only list options", "body": "Visitors understand the purpose, input parameters and next step before requesting a quote." },
@@ -379,7 +423,7 @@
       "item4": { "tag": "Continuation", "title": "A prototype as the base for the next release", "body": "The next stage adds current terms, contacts and photography, then develops the prototype into a public website." }
     },
     "flow": {
-      "label": "04 / Flow",
+      "label": "05 / Flow",
       "title": "From a plot<br>to an enquiry.",
       "lead": "The interface is organised around progressive choice, not an endless photo gallery.",
       "step1": { "title": "Task", "body": "Enclose a plot, improve the entrance or shelter a car." },
@@ -398,6 +442,6 @@
   }
 }
   </script>
-  <script src="../cases.js"></script>
+  <script src="../cases.js?v=20261204"></script>
 </body>
 </html>

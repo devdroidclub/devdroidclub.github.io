@@ -18,7 +18,7 @@
   <meta name="twitter:title" content="Начать проект — предварительный план проекта">
   <meta name="twitter:description" content="Понятный план проекта: задача, пользователи, ограничения и первый шаг. Бесплатно и без регистрации.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="project.css?v=20261204c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -151,8 +151,10 @@
         <h1 id="hero-title">Определите проект <em>до начала разработки.</em></h1>
         <p class="hero-lead">Ответьте на семь вопросов о задаче, пользователях и ограничениях. В конце вы получите понятный план: что создаёте, что уже известно и с чего начать.</p>
         <div class="hero-actions">
-          <a class="primary-action" href="#project">Начать <span aria-hidden="true">↓</span></a>
-          <a class="secondary-action" href="../cases/">Посмотреть кейсы DDC</a>
+          <a class="primary-action" href="#project">Собрать план за 7 вопросов <span aria-hidden="true">↓</span></a>
+          <button class="secondary-action" id="exampleOpen" type="button" aria-expanded="false" aria-controls="examplePlan">Посмотреть пример плана</button>
+          <a class="hero-cases-link" href="../cases/">Посмотреть кейсы DDC</a>
+          <p class="hero-actions-note">Без регистрации. Почта нужна только, если захотите отправить план в DDC.</p>
           <p><span>4</span> типа проекта <span>7</span> вопросов <span>5</span> минут</p>
         </div>
       </div>
@@ -190,6 +192,47 @@
           <span class="signal-mark" aria-hidden="true">P/</span>
         </div>
       </aside>
+    </section>
+
+    <section class="example-plan" id="examplePlan" hidden aria-labelledby="examplePlanTitle">
+      <div class="container">
+        <header class="example-plan-head">
+          <div>
+            <p class="eyebrow">Условный пример / существующий продукт</p>
+            <h2 id="examplePlanTitle" tabindex="-1">Проверьте путь клиента на одной странице.</h2>
+          </div>
+          <button class="secondary-action" id="exampleClose" type="button">Вернуться к своему плану</button>
+        </header>
+        <p class="example-summary">Клиенты · есть проблема, но причина пока не локализована · опора — наблюдения команды</p>
+        <div class="example-action-grid">
+          <article>
+            <span>01 / Что сделать</span>
+            <h3>Одна услуга, один путь, один канал.</h3>
+            <p>Выберите приоритетную услугу и пройдите путь клиента с телефона — от канала, по которому он узнаёт о сайте, до отправки заявки.</p>
+          </article>
+          <article>
+            <span>02 / Что понадобится</span>
+            <h3>Наблюдение вместо догадки.</h3>
+            <ul>
+              <li>канал привлечения и страница входа;</li>
+              <li>доступ к аналитике или ручная фиксация пути;</li>
+              <li>содержание страницы и форма обращения;</li>
+              <li>согласование тестовой заявки с владельцем сайта.</li>
+            </ul>
+          </article>
+          <article>
+            <span>03 / По чему принять решение</span>
+            <h3>Где именно теряется результат.</h3>
+            <p>Первый вывод делается по наблюдению за путём. При ограниченном бюджете проверьте одну услугу и один источник трафика.</p>
+          </article>
+        </div>
+        <div class="example-branches">
+          <article><span>Если мало целевых входов</span><strong>Проверить канал и страницу входа</strong></article>
+          <article><span>Если не находят ответы</span><strong>Уточнить содержание</strong></article>
+          <article><span>Если не могут обратиться</span><strong>Проверить форму и путь до неё</strong></article>
+        </div>
+        <p class="example-note">Это условный пример. Он не меняет уже введённые ответы и не отправляет заявку.</p>
+      </div>
     </section>
 
     <section class="tool-section" id="project">
@@ -233,7 +276,7 @@
                 <p class="question-hint" id="questionHint"></p>
 
                 <form class="goal-form" id="goalForm" hidden>
-                  <label for="goalInput">Опишите результат одним предложением</label>
+                  <label id="goalLabel" for="goalInput">Опишите результат одним предложением</label>
                   <textarea id="goalInput" name="goal" rows="4" maxlength="220" required placeholder="Например: запустить онлайн-запись так, чтобы клиент не звонил администратору."></textarea>
                   <div class="goal-actions">
                     <p><span id="goalCount">0</span> / 220</p>
@@ -451,6 +494,6 @@
     </div>
   </footer>
 
-  <script src="project.js"></script>
+  <script src="project.js?v=20261204b"></script>
 </body>
 </html>

@@ -667,6 +667,12 @@ a, button { -webkit-tap-highlight-color: transparent; }
   letter-spacing: -.05em;
 }
 .finish-panel .button { background: var(--ink); color: var(--paper); }
+.finish-actions {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+.finish-panel .text-link { color: var(--ink); }
 
 .related { padding-block: var(--section); background: var(--paper); }
 .related-head {
@@ -804,6 +810,8 @@ a.related-card:focus-visible h3 { color: var(--signal-dark); }
   .callout { padding: 24px; }
   .article-finish { margin-top: 50px; }
   .finish-panel { padding: 24px; }
+  .finish-actions,
+  .finish-actions .button { width: 100%; }
   .related-grid { grid-template-columns: 1fr; }
   .related-card,
   .related-card:nth-child(even) { min-height: 0; padding: 24px 0; border-left: 0; }

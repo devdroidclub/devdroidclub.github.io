@@ -22,6 +22,8 @@ the same page. Canonical public URL: https://devdroidclub.site/
 - [AI agents at work](https://devdroidclub.site/journal/ai-agents-in-production/): where autonomous agents are reliable and where the cost of chained actions demands human checkpoints.
 - [The real cost of AI](https://devdroidclub.site/journal/cost-of-ai/): why the token bill is the smallest part of AI cost — data, integration, review and errors.
 - [Dashboards and decisions](https://devdroidclub.site/journal/dashboards-decisions/): why metrics without alternatives don't change decisions.
+- [Describe a task](https://devdroidclub.site/journal/project-brief/): why a good brief is a result, constraints and a definition of done, not a feature list.
+- [Automation without AI](https://devdroidclub.site/journal/automation-without-ai/): where plain integrations and rules beat models on cost of error and maintainability.
 
 ## Journal scope
 

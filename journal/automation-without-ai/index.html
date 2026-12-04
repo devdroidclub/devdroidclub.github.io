@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <meta name="author" content="DDC">
+  <meta property="article:published_time" content="2026-12-04">
+  <meta property="article:section" content="ИИ в рабочих процессах">
+  <meta name="theme-color" content="#f2f0e9">
+  <title>Почему автоматизация без ИИ чаще выигрывает — DDC</title>
+  <link rel="canonical" href="https://devdroidclub.site/journal/automation-without-ai/">
+  <meta name="description" content="Когда обычная интеграция надёжнее ИИ: как оценить цену ошибки, поддерживаемость и границы правил до выбора технологии.">
+  <meta property="og:url" content="https://devdroidclub.site/journal/automation-without-ai/">
+  <meta property="og:site_name" content="DDC">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Почему автоматизация без ИИ чаще выигрывает — DDC">
+  <meta property="og:description" content="Когда обычная интеграция надёжнее ИИ: как оценить цену ошибки, поддерживаемость и границы правил до выбора технологии.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Почему автоматизация без ИИ чаще выигрывает — DDC">
+  <meta name="twitter:description" content="Когда обычная интеграция надёжнее ИИ: как оценить цену ошибки, поддерживаемость и границы правил до выбора технологии.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../journal.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://devdroidclub.site/journal/automation-without-ai/#article",
+      "headline": "Почему автоматизация без ИИ чаще выигрывает",
+      "description": "Когда обычная интеграция надёжнее ИИ: как оценить цену ошибки, поддерживаемость и границы правил до выбора технологии.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "inLanguage": "ru-RU",
+      "articleSection": "ИИ в рабочих процессах",
+      "author": {
+        "@type": "Organization",
+        "name": "DDC",
+        "url": "https://devdroidclub.site/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "DDC",
+        "url": "https://devdroidclub.site/"
+      },
+      "mainEntityOfPage": "https://devdroidclub.site/journal/automation-without-ai/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDC",
+          "item": "https://devdroidclub.site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Журнал",
+          "item": "https://devdroidclub.site/journal/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Автоматизация без ИИ"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" data-i18n="skip">Перейти к содержанию</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../" aria-label="DDC — на главную">
+        <img src="../../assets/ddc-wordmark.svg" alt="d.d.c." width="112" height="40">
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="../../cases/" data-i18n="nav.work">Кейсы</a></li>
+          <li><a href="../" aria-current="page" data-i18n="nav.journal">Журнал</a></li>
+          <li><a href="../../project/" data-i18n="nav.dossier">Проект</a></li>
+          <li><a href="../../#contact" data-i18n="nav.contact">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="top-actions">
+        <div class="language" aria-label="Язык">
+          <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+          <span>/</span>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="button button--signal" href="../../#contact" data-i18n="cta.short">Обсудить задачу</a>
+        <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav" data-i18n="menu.open">Меню</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <nav class="breadcrumbs container" aria-label="Хлебные крошки">
+      <ol>
+        <li><a href="../../" data-i18n="breadcrumbs.home">DDC</a></li>
+        <li><a href="../" data-i18n="breadcrumbs.journal">Журнал</a></li>
+        <li><span data-i18n="breadcrumbs.current">Автоматизация без ИИ</span></li>
+      </ol>
+    </nav>
+
+    <article>
+      <header class="article-hero container">
+        <div class="article-heading">
+          <div class="article-title-group reveal">
+            <p class="eyebrow signal" data-i18n="article.kicker">ИИ в рабочих процессах</p>
+            <h1 data-i18n="article.title">Почему автоматизация без ИИ чаще выигрывает</h1>
+            <p class="article-lead" data-i18n="article.lead">Прежде чем подключать модель, проверьте, не решает ли задачу обычная интеграция: у неё меньше неопределённости и не нужен цикл обучения.</p>
+          </div>
+          <aside class="article-aside reveal" aria-label="Сведения о статье">
+            <p class="meta" data-i18n="aside.label">О статье</p>
+            <dl>
+              <dt data-i18n="aside.published">Опубликовано</dt><dd data-i18n="aside.publishedValue">4 декабря 2026</dd>
+              <dt data-i18n="aside.category">Рубрика</dt><dd data-i18n="aside.categoryValue">ИИ в рабочих процессах</dd>
+              <dt data-i18n="aside.reading">Чтение</dt><dd data-i18n="aside.readingValue">5 минут</dd>
+              <dt data-i18n="aside.author">Автор</dt><dd data-i18n="aside.authorValue">DDC</dd>
+            </dl>
+          </aside>
+        </div>
+      </header>
+
+      <figure class="article-visual reveal">
+        <svg class="icon" aria-hidden="true"><use href="../../assets/ddc-icons.svg#i-code"></use></svg>
+        <strong data-i18n-html="visual.title">Без<br>ИИ</strong>
+        <span data-i18n="visual.label">ИИ и автоматизация</span>
+      </figure>
+
+      <div class="article-body container">
+        <div class="article-layout">
+          <aside class="article-toc reveal" aria-label="Содержание статьи">
+            <p class="meta" data-i18n="toc.label">Содержание</p>
+            <ol>
+              <li><a href="#fit" data-i18n="toc.fit">Задача, а не технология</a></li>
+              <li><a href="#rules" data-i18n="toc.rules">Где хватает правил</a></li>
+              <li><a href="#cost" data-i18n="toc.cost">Цена скрипта и ИИ</a></li>
+              <li><a href="#decide" data-i18n="toc.decide">Чек-лист выбора</a></li>
+            </ol>
+          </aside>
+
+          <div class="prose reveal-group">
+            <section id="fit">
+              <h2 data-i18n="section.fit.title">Инструмент должен решать задачу, а не демонстрировать технологию</h2>
+              <p data-i18n="section.fit.p1">Автоматизация нужна ради результата. Прежде чем выбирать инструмент, назовите задачу: что повторяется, где случается ошибка и что будет считаться готовым. Хороший выбор начинается не с модели, а с ответа на вопрос, есть ли в работе неопределённость, которую модель действительно должна снять.</p>
+              <p data-i18n="section.fit.p2">В исследовании Politecnico di Milano крупные компании используют роботизированную автоматизацию (RPA) в 40% случаев, а ИИ в автоматизации процессов — в 23%; на большом масштабе автоматизацию внедрили 8%. Это данные по крупным компаниям одной страны, а не универсальная статистика. Но они показывают важное: правила и интеграции остаются массовым рабочим инструментом, а не промежуточным этапом до ИИ.</p>
+            </section>
+
+            <section id="rules">
+              <h2 data-i18n="section.rules.title">Где правила и интеграция справляются без модели</h2>
+              <p data-i18n="section.rules.p1">Если процесс можно записать как последовательность «если — то», модель не нужна. Таких задач больше, чем кажется: перенос данных между системами, сверка, уведомления, перекладывание файлов, повторяющиеся расчёты.</p>
+              <ul>
+                <li data-i18n="section.rules.li1">Задача детерминирована: из одних и тех же входов всегда следует один и тот же выход.</li>
+                <li data-i18n="section.rules.li2">Правила можно записать словами и проверить на примерах.</li>
+                <li data-i18n="section.rules.li3">Сценарии отказа можно перечислить заранее и покрыть проверками.</li>
+              </ul>
+              <p data-i18n="section.rules.p2">Хороший признак того, что хватит скрипта или интеграции: вы можете объяснить процесс коллеге без слов «модель», «промпт» и «обучение». Если объяснение укладывается в правила — это и есть решение.</p>
+              <p data-i18n="section.rules.p3">В опубликованном разборе клиника автоматизировала повторную запись пациентов после неявки примерно двадцатью шагами в n8n — без вызовов модели и отдельной базы для смыслового поиска. Ручная перезапись ушла из работы фронт-офиса. Это личный опыт одного внедрения, а не отраслевой бенчмарк, но он показывает главное: повторяемая операция с понятными правилами не требует модели.</p>
+            </section>
+
+            <section id="cost">
+              <h2 data-i18n="section.cost.title">Скрытая цена ИИ против явной цены скрипта</h2>
+              <p data-i18n="section.cost.p1">Стоимость ИИ складывается не только из обращения к модели. В неё входят проверка ответа, обработка исключений, поддержка интеграций и цена ошибки. У скрипта или интеграции эти издержки проще оценить заранее: правила известны, а поведение на одинаковых входных данных можно воспроизвести.</p>
+              <p data-i18n="section.cost.p2">Есть и более прямой сигнал переоценки. Gartner прогнозирует, что к концу 2027 года отменят более 40% проектов агентного ИИ. По оценке MIT, которую приводит Virtualization Review, 95% организаций не увидели измеримой отдачи от генеративного ИИ. Эти данные не доказывают, что ИИ не работает. Они показывают цену выбора технологии раньше, чем определены задача, способ проверки и измеримый результат.</p>
+              <blockquote class="callout inverse">
+                <p data-i18n="section.cost.callout">Если задачу можно описать правилами и проверить на примерах, начните с них. Модель подключайте, когда без неё остаётся существенная часть неопределённости.</p>
+              </blockquote>
+            </section>
+
+            <section id="decide">
+              <h2 data-i18n="section.decide.title">Как выбирать: чек-лист до подключения ИИ</h2>
+              <p data-i18n="section.decide.p1">Перед подключением ИИ стоит пройти короткий чек-лист. Он не против технологий — он против дорогой автоматизации не той задачи.</p>
+              <ul>
+                <li data-i18n="section.decide.li1">Можно ли записать процесс правилами «если — то»? Если да — начните со скрипта или интеграции.</li>
+                <li data-i18n="section.decide.li2">Ошибка модели в этом процессе дорогая или необратимая? Тогда нужна проверка человеком, ограничение действий и путь отката. Без этой защиты модель не подходит.</li>
+                <li data-i18n="section.decide.li3">Есть ли данные и способ проверить каждый ответ? Если нет — сначала процесс, потом ИИ.</li>
+              </ul>
+              <p data-i18n="section.decide.p2">Если задача повторяется, детерминирована и проверяема, сначала оцените обычную автоматизацию. ИИ подключайте там, где правила не покрывают существенную часть случаев, а цена ошибки и способ проверки уже понятны.</p>
+            </section>
+
+            <section class="sources" id="sources">
+              <h2 data-i18n="sources.title">Источники</h2>
+              <ol data-i18n-html="sources.list">
+                <li><a href="https://www.osservatori.net/comunicato/intelligent-business-process-automation/robotic-process-automation-italia/">Politecnico di Milano — RPA и ИИ в автоматизации</a>, март 2025</li>
+                <li><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner — прогноз 40% отменённых проектов агентного ИИ</a>, 25.06.2025</li>
+                <li><a href="https://virtualizationreview.com/articles/2025/08/19/mit-report-finds-most-ai-business-investments-fail-reveals-genai-divide.aspx">Virtualization Review — отчёт MIT Project NANDA</a>, 19.08.2025</li>
+                <li><a href="https://sevandri.com/blog/boring-automations-lessons-laundry-robots-n8n">Ignasius Sevandri — «Why Your Next Automation Should Be Boring»</a>, 11.08.2026</li>
+              </ol>
+            </section>
+          </div>
+        </div>
+
+        <div class="article-finish reveal">
+          <div class="finish-panel">
+            <h2 data-i18n="finish.title">Есть процесс, который хочется автоматизировать, но неясно, нужен ли здесь ИИ?</h2>
+            <a class="button" href="../../#contact" data-i18n="finish.cta">Обсудить задачу</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="related">
+      <div class="container">
+        <div class="related-head reveal">
+          <h2 data-i18n="related.title">Продолжить чтение</h2>
+          <p class="meta" data-i18n="related.preview">Ещё статьи</p>
+        </div>
+        <div class="related-grid reveal-group">
+          <a class="related-card" href="../first-ai-workflow/">
+            <p class="story-type" data-i18n="related.first.type">ИИ в рабочих процессах</p>
+            <h3 data-i18n="related.first.title">Первый проект с ИИ: выбирайте по цене ошибки</h3>
+            <p data-i18n="related.first.excerpt">Надёжные данные, стоимость исправления и безопасный пилот.</p>
+          </a>
+          <a class="related-card" href="../cost-of-ai/">
+            <p class="story-type" data-i18n="related.cost.type">ИИ в рабочих процессах</p>
+            <h3 data-i18n="related.cost.title">Цена внедрения ИИ: считать не по токенам</h3>
+            <p data-i18n="related.cost.excerpt">Данные, интеграция, проверка и ошибки дороже модели.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer inverse">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../../assets/ddc-wordmark.svg" alt="d.d.c." width="132" height="47">
+          <p data-i18n="footer.description">Студия цифровых продуктов</p>
+        </div>
+        <nav class="footer-links" aria-label="Навигация в подвале">
+          <a href="../" data-i18n="nav.journal">Журнал</a>
+          <a href="../../project/" data-i18n="nav.dossier">Проект</a>
+          <a href="../../cases/" data-i18n="nav.work">Кейсы</a>
+          <a href="../../#contact" data-i18n="nav.contact">Контакты</a>
+          <a href="../../#ai" data-i18n="nav.ai">ИИ и данные</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer.note">Журнал DDC об ИИ и работе</span>
+        <span>© 2026 Dev Droid Club</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/json" id="journal-copy">
+{
+  "ru": {
+    "title": "Почему автоматизация без ИИ чаще выигрывает — DDC",
+    "description": "Когда обычная интеграция надёжнее ИИ: как оценить цену ошибки, поддерживаемость и границы правил до выбора технологии.",
+    "skip": "Перейти к содержанию",
+    "nav": { "work": "Кейсы", "journal": "Журнал", "dossier": "Проект", "contact": "Контакты", "ai": "ИИ и данные" },
+    "cta": { "short": "Обсудить задачу" },
+    "menu": { "open": "Меню", "close": "Закрыть" },
+    "breadcrumbs": { "home": "DDC", "journal": "Журнал", "current": "Автоматизация без ИИ" },
+    "article": {
+      "kicker": "ИИ в рабочих процессах",
+      "title": "Почему автоматизация без ИИ чаще выигрывает",
+      "lead": "Прежде чем подключать модель, проверьте, не решает ли задачу обычная интеграция: у неё меньше неопределённости и не нужен цикл обучения."
+    },
+    "aside": {
+      "label": "О статье",
+      "published": "Опубликовано",
+      "publishedValue": "4 декабря 2026",
+      "category": "Рубрика",
+      "categoryValue": "ИИ в рабочих процессах",
+      "reading": "Чтение",
+      "readingValue": "5 минут",
+      "author": "Автор",
+      "authorValue": "DDC"
+    },
+    "visual": { "title": "Без<br>ИИ", "label": "ИИ и автоматизация" },
+    "toc": {
+      "label": "Содержание",
+      "fit": "Задача, а не технология",
+      "rules": "Где хватает правил",
+      "cost": "Цена скрипта и ИИ",
+      "decide": "Чек-лист выбора"
+    },
+    "section": {
+      "fit": {
+        "title": "Инструмент должен решать задачу, а не демонстрировать технологию",
+        "p1": "Автоматизация нужна ради результата. Прежде чем выбирать инструмент, назовите задачу: что повторяется, где случается ошибка и что будет считаться готовым. Хороший выбор начинается не с модели, а с ответа на вопрос, есть ли в работе неопределённость, которую модель действительно должна снять.",
+        "p2": "В исследовании Politecnico di Milano крупные компании используют роботизированную автоматизацию (RPA) в 40% случаев, а ИИ в автоматизации процессов — в 23%; на большом масштабе автоматизацию внедрили 8%. Это данные по крупным компаниям одной страны, а не универсальная статистика. Но они показывают важное: правила и интеграции остаются массовым рабочим инструментом, а не промежуточным этапом до ИИ."
+      },
+      "rules": {
+        "title": "Где правила и интеграция справляются без модели",
+        "p1": "Если процесс можно записать как последовательность «если — то», модель не нужна. Таких задач больше, чем кажется: перенос данных между системами, сверка, уведомления, перекладывание файлов, повторяющиеся расчёты.",
+        "li1": "Задача детерминирована: из одних и тех же входов всегда следует один и тот же выход.",
+        "li2": "Правила можно записать словами и проверить на примерах.",
+        "li3": "Сценарии отказа можно перечислить заранее и покрыть проверками.",
+        "p2": "Хороший признак того, что хватит скрипта или интеграции: вы можете объяснить процесс коллеге без слов «модель», «промпт» и «обучение». Если объяснение укладывается в правила — это и есть решение.",
+        "p3": "В опубликованном разборе клиника автоматизировала повторную запись пациентов после неявки примерно двадцатью шагами в n8n — без вызовов модели и отдельной базы для смыслового поиска. Ручная перезапись ушла из работы фронт-офиса. Это личный опыт одного внедрения, а не отраслевой бенчмарк, но он показывает главное: повторяемая операция с понятными правилами не требует модели."
+      },
+      "cost": {
+        "title": "Скрытая цена ИИ против явной цены скрипта",
+        "p1": "Стоимость ИИ складывается не только из обращения к модели. В неё входят проверка ответа, обработка исключений, поддержка интеграций и цена ошибки. У скрипта или интеграции эти издержки проще оценить заранее: правила известны, а поведение на одинаковых входных данных можно воспроизвести.",
+        "p2": "Есть и более прямой сигнал переоценки. Gartner прогнозирует, что к концу 2027 года отменят более 40% проектов агентного ИИ. По оценке MIT, которую приводит Virtualization Review, 95% организаций не увидели измеримой отдачи от генеративного ИИ. Эти данные не доказывают, что ИИ не работает. Они показывают цену выбора технологии раньше, чем определены задача, способ проверки и измеримый результат.",
+        "callout": "Если задачу можно описать правилами и проверить на примерах, начните с них. Модель подключайте, когда без неё остаётся существенная часть неопределённости."
+      },
+      "decide": {
+        "title": "Как выбирать: чек-лист до подключения ИИ",
+        "p1": "Перед подключением ИИ стоит пройти короткий чек-лист. Он не против технологий — он против дорогой автоматизации не той задачи.",
+        "li1": "Можно ли записать процесс правилами «если — то»? Если да — начните со скрипта или интеграции.",
+        "li2": "Ошибка модели в этом процессе дорогая или необратимая? Тогда нужна проверка человеком, ограничение действий и путь отката. Без этой защиты модель не подходит.",
+        "li3": "Есть ли данные и способ проверить каждый ответ? Если нет — сначала процесс, потом ИИ.",
+        "p2": "Если задача повторяется, детерминирована и проверяема, сначала оцените обычную автоматизацию. ИИ подключайте там, где правила не покрывают существенную часть случаев, а цена ошибки и способ проверки уже понятны."
+      }
+    },
+    "sources": {
+      "title": "Источники",
+      "list": "<li><a href='https://www.osservatori.net/comunicato/intelligent-business-process-automation/robotic-process-automation-italia/'>Politecnico di Milano — RPA и ИИ в автоматизации</a>, март 2025</li><li><a href='https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027'>Gartner — прогноз 40% отменённых проектов агентного ИИ</a>, 25.06.2025</li><li><a href='https://virtualizationreview.com/articles/2025/08/19/mit-report-finds-most-ai-business-investments-fail-reveals-genai-divide.aspx'>Virtualization Review — отчёт MIT Project NANDA</a>, 19.08.2025</li><li><a href='https://sevandri.com/blog/boring-automations-lessons-laundry-robots-n8n'>Ignasius Sevandri — «Why Your Next Automation Should Be Boring»</a>, 11.08.2026</li>"
+    },
+    "finish": { "title": "Есть процесс, который хочется автоматизировать, но неясно, нужен ли здесь ИИ?", "cta": "Обсудить задачу" },
+    "related": {
+      "title": "Продолжить чтение",
+      "preview": "Ещё статьи",
+      "first": { "type": "ИИ в рабочих процессах", "title": "Первый проект с ИИ: выбирайте по цене ошибки", "excerpt": "Надёжные данные, стоимость исправления и безопасный пилот." },
+      "cost": { "type": "ИИ в рабочих процессах", "title": "Цена внедрения ИИ: считать не по токенам", "excerpt": "Данные, интеграция, проверка и ошибки дороже модели." }
+    },
+    "footer": { "description": "Студия цифровых продуктов", "note": "Журнал DDC об ИИ и работе" }
+  },
+  "en": {
+    "title": "Why automation without AI often wins — DDC",
+    "description": "When a plain integration is more reliable than AI: evaluate the cost of error, maintainability and rule boundaries before choosing the technology.",
+    "skip": "Skip to content",
+    "nav": { "work": "Case studies", "journal": "Journal", "dossier": "Project", "contact": "Contact", "ai": "AI & Data" },
+    "cta": { "short": "Discuss a task" },
+    "menu": { "open": "Menu", "close": "Close" },
+    "breadcrumbs": { "home": "DDC", "journal": "Journal", "current": "Automation without AI" },
+    "article": {
+      "kicker": "AI in daily work",
+      "title": "Why automation without AI often wins",
+      "lead": "Before adding a model, check whether a plain integration can solve the task with less uncertainty and no training cycle."
+    },
+    "aside": {
+      "label": "About this article",
+      "published": "Published",
+      "publishedValue": "December 4, 2026",
+      "category": "Category",
+      "categoryValue": "AI in daily work",
+      "reading": "Reading",
+      "readingValue": "5 minutes",
+      "author": "Author",
+      "authorValue": "DDC"
+    },
+    "visual": { "title": "Without<br>AI", "label": "AI and automation" },
+    "toc": {
+      "label": "Contents",
+      "fit": "The task, not the tech",
+      "rules": "Where rules are enough",
+      "cost": "The cost of a script vs AI",
+      "decide": "A selection checklist"
+    },
+    "section": {
+      "fit": {
+        "title": "A tool should solve the task, not show off the technology",
+        "p1": "Automation exists to produce a result. Before choosing a tool, name the task: what repeats, where errors occur and what will count as done. The right starting point is not the model, but the question of whether the work contains uncertainty that only a model can resolve.",
+        "p2": "In a Politecnico di Milano study, 40% of large companies used robotic process automation (RPA), while 23% used AI in process automation; only 8% had adopted automation at scale. The result covers large companies in one country and is not universal market data. It nevertheless shows that rules and integrations remain a standard operating tool, not a stepping stone to AI."
+      },
+      "rules": {
+        "title": "Where rules and integration handle it without a model",
+        "p1": "If a process can be written as an 'if — then' sequence, a model is unnecessary. There are more such tasks than it seems: moving data between systems, reconciliation, notifications, shuffling files, repeating calculations.",
+        "li1": "The task is deterministic: the same inputs always produce the same output.",
+        "li2": "The rules can be written in words and checked against examples.",
+        "li3": "Failure scenarios can be listed in advance and covered by checks.",
+        "p2": "A good sign that a script or integration is enough: you can explain the process to a colleague without the words 'model', 'prompt' and 'training'. If the explanation fits into rules, that is the solution.",
+        "p3": "In a published implementation note, a clinic automated patient rebooking after no-shows with about twenty n8n steps and no model calls or separate semantic-search database. That part of the front office's rebooking work became automated. This is one practitioner's account, not a market benchmark, but it shows the boundary: a repeated task with explicit rules does not require a model."
+      },
+      "cost": {
+        "title": "The hidden cost of AI versus the visible cost of a script",
+        "p1": "The cost of AI extends beyond model calls. It includes answer review, exception handling, integration maintenance and the cost of errors. With a script or integration, those costs are easier to estimate in advance: the rules are known and behaviour on identical inputs can be reproduced.",
+        "p2": "There is also a more direct signal of overreach. Gartner forecasts that more than 40% of agentic AI projects will be cancelled by the end of 2027. MIT estimated that 95% of organizations saw no measurable return from generative AI, as reported by Virtualization Review. These findings do not prove that AI fails. They show the cost of choosing technology before defining the task, the checks and a measurable result.",
+        "callout": "If a task can be described as rules and checked with examples, start there. Add a model when a material part of the work still falls outside those rules."
+      },
+      "decide": {
+        "title": "How to choose: a checklist before plugging in AI",
+        "p1": "Before adopting AI, run a short checklist. It is not against technology — it is against expensively automating the wrong task.",
+        "li1": "Can the process be written as 'if — then' rules? If yes, start with a script or an integration.",
+        "li2": "Is a model error in this process expensive or irreversible? If so, require human review, bounded actions and a rollback path. Without those safeguards, a model does not fit.",
+        "li3": "Is there data and a way to check every answer? If not, fix the process first, then add AI.",
+        "p2": "If a task repeats, is deterministic and checkable, evaluate ordinary automation first. Add AI where rules leave a material share of cases unresolved and the cost of error and verification method are already clear."
+      }
+    },
+    "sources": {
+      "title": "Sources",
+      "list": "<li><a href='https://www.osservatori.net/comunicato/intelligent-business-process-automation/robotic-process-automation-italia/'>Politecnico di Milano — RPA and AI in automation</a>, March 2025</li><li><a href='https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027'>Gartner — forecast of 40% of cancelled agentic AI projects</a>, 25.06.2025</li><li><a href='https://virtualizationreview.com/articles/2025/08/19/mit-report-finds-most-ai-business-investments-fail-reveals-genai-divide.aspx'>Virtualization Review — MIT Project NANDA report</a>, 19.08.2025</li><li><a href='https://sevandri.com/blog/boring-automations-lessons-laundry-robots-n8n'>Ignasius Sevandri — 'Why Your Next Automation Should Be Boring'</a>, 11.08.2026</li>"
+    },
+    "finish": { "title": "Have a process you want to automate, but it is unclear whether AI is needed?", "cta": "Discuss a task" },
+    "related": {
+      "title": "Continue reading",
+      "preview": "More articles",
+      "first": { "type": "AI in daily work", "title": "Your first AI project should be chosen by the cost of error", "excerpt": "Reliable data, correction cost and a safe pilot." },
+      "cost": { "type": "AI in daily work", "title": "The real cost of AI: don't measure it in tokens", "excerpt": "Data, integration, review and errors cost more than the model." }
+    },
+    "footer": { "description": "Digital product studio", "note": "DDC Journal on AI and work" }
+  }
+}
+  </script>
+  <script src="../journal.js"></script>
+</body>
+</html>

@@ -28,7 +28,7 @@ Follow the DDC global rules at `/Users/stasivstas/Documents/DDC/AGENTS.md`, then
 - `llms.txt` summarizes the public site and Journal for LLM discovery; page-level metadata and canonical HTML remain the factual source.
 - `automation/blog-autoposting/` is the source-controlled draft pipeline for the future Journal. Its primary category is `business-ai` / «Практика бизнеса и ИИ»; automation must keep output in `draft` and require human-approved pull requests.
 - `automation/journal-report/` is an independent scheduled research-and-delivery adapter. GitHub Actions runs it on Mondays at 10:00 Moscow time; it sends a review report to Telegram but cannot modify content, publish the site, or bypass human approval.
-- Canonical Journal pages live in `/journal/`: an editorial section index plus six released article pages (`first-ai-workflow`, `prototype-to-product`, `knowledge-base`, `ai-agents-in-production`, `cost-of-ai`, `dashboards-decisions`). Shared `journal.css` and `journal.js` provide the design system, RU/EN switching, staggered scroll reveal, canonical metadata and article structured data. `/alternative/journal/` and the legacy `/journal/business-ai/` path contain compatibility redirects to the canonical pages. The static pages are not yet generated from the Journal JSON renderer.
+- Canonical Journal pages live in `/journal/`. The public publication set is defined by `/journal/index.html`, not by the presence of an article directory on disk. Shared `journal.css` and `journal.js` provide the design system, RU/EN switching, staggered scroll reveal, canonical metadata and article structured data. `/alternative/journal/` and the legacy `/journal/business-ai/` path contain compatibility redirects to the canonical pages. The static pages are not yet generated from the Journal JSON renderer.
 - `.agents/skills/chief-editor/` is the DDC Journal editorial workflow for topic shaping, Russian-first drafting, expert-level rewriting, fact/claim review and final editorial acceptance. Its primary audience is thoughtful business and creative readers without an engineering background, so technical depth must be expressed in clear Russian; English jargon is used only when necessary. It complements, but does not replace, the publication safety rules in `devdroid-blog-publisher`.
 
 ## Design and interaction language
@@ -40,6 +40,13 @@ Follow the DDC global rules at `/Users/stasivstas/Documents/DDC/AGENTS.md`, then
 - Motion uses a 650 ms clipped heading reveal and a 500 ms fade/settle for grouped content. Project captures become visible on hover or keyboard focus. Reduced motion removes transforms, clipping, delays and smooth scrolling.
 - Preserve semantic landmarks, one H1, skip link, visible focus, keyboard/Escape behavior, mobile menu scroll lock, and readable content measure.
 - Responsive reference widths are 320, 360, 390, 768, 1024, 1440, and 1920 px, plus short laptop viewports. Headings must not split words to preserve a composition.
+
+## Journal publication gate
+
+- A file at `journal/<slug>/index.html` is not a published article. Treat it as prepared or draft until the Journal index and discovery surfaces are updated in the same change.
+- For every article approved for publication, update all public integration points together: the visible featured/story link in `journal/index.html`, the RU and EN card copy in `journal/index.html#journal-copy`, the `ItemList` JSON-LD in `journal/index.html`, `sitemap.xml`, `llms.txt`, and contextual `related` links between public articles.
+- Deferred articles may remain on disk, but they must not appear in the Journal index, `ItemList`, sitemap, `llms.txt` or related cards of public articles.
+- Validate `#journal-copy`, JSON-LD, i18n-key parity, source links and `git diff --check` before release. After deployment, verify that the article URL and its Journal card return from production; until then describe it as prepared, not published.
 
 ## Privacy and integrations
 

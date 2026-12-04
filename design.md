@@ -78,8 +78,10 @@ appear ad hoc outside the token block.
 - Secondary CTA: open text link with a bottom rule and an outward arrow.
 - Cards are structural groups formed by grids, borders and tonal fields rather
   than floating surfaces.
-- The hero pairs the display headline with a black three-stage project brief:
-  task, solution, product.
+- The homepage pairs one signal CTA for the project plan with a dark preview
+  of the plan's contents on desktop. On narrow screens the CTA and its short
+  PDF note lead into selected work. Contact is a standard navigation link,
+  and the case-study hub is linked from the selected-work heading.
 - Selected work contains Arena, TLK/PacificLog and Vokrug Doma in an asymmetric
   editorial grid. Each cover reveals an approved monochrome project capture on
   hover or keyboard focus; captions and partner attribution remain readable.
@@ -531,3 +533,16 @@ site typography alignment below.
 - Home hero exposes three entry intents and distinguishes “Собрать план” from
   “Обсудить задачу”. The AI-cost article adds an automation-plan deep link
   while preserving its direct contact action.
+
+## Homepage single-action hero — 4 December 2026
+
+- The homepage hero has one primary action, «Собрать план проекта», directly
+  below the short studio introduction. It supersedes the earlier three-intent
+  hero treatment.
+- Desktop uses the dark plan preview to show three outcomes: what is already
+  clear, what to check and where to start.
+- Mobile removes the dark preview and keeps the compact note “7 вопросов. План
+  можно сохранить в PDF.” The projects section follows immediately.
+- «Обсудить задачу» is a standard text link in the main navigation. The case
+  hub remains available from the projects heading instead of competing with
+  the primary action in the hero.

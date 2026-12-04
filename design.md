@@ -78,10 +78,12 @@ appear ad hoc outside the token block.
 - Secondary CTA: open text link with a bottom rule and an outward arrow.
 - Cards are structural groups formed by grids, borders and tonal fields rather
   than floating surfaces.
-- The homepage pairs one signal CTA for the project plan with a dark preview
-  of the plan's contents on desktop. On narrow screens the CTA and its short
-  PDF note lead into selected work. Contact is a standard navigation link,
-  and the case-study hub is linked from the selected-work heading.
+- The homepage pairs one signal CTA for the project plan with a dark
+  project-start block on desktop. Its task, solution and product stages scroll
+  into a closing CTA above a fixed experience line and wordmark; a signal rail
+  tracks the position. On narrow screens the CTA and its short PDF note lead
+  into selected work. Contact is a standard navigation link, and the case-study
+  hub is linked from the selected-work heading.
 - Selected work contains Arena, TLK/PacificLog and Vokrug Doma in an asymmetric
   editorial grid. Each cover reveals an approved monochrome project capture on
   hover or keyboard focus; captions and partner attribution remain readable.
@@ -539,8 +541,13 @@ site typography alignment below.
 - The homepage hero has one primary action, «Собрать план проекта», directly
   below the short studio introduction. It supersedes the earlier three-intent
   hero treatment.
-- Desktop uses the dark plan preview to show three outcomes: what is already
-  clear, what to check and where to start.
+- Desktop uses the dark project-start block for task, solution and product.
+  The three stages, a short outcome summary and «Начать проект» scroll
+  independently; the experience line and DDC wordmark stay fixed.
+- The orange rail tracks the internal scroll position and strengthens when the
+  pointer is over the block or keyboard focus is inside it. The scroll region
+  has its own visible focus state, a descriptive accessible name and exposes a
+  current stage counter.
 - Mobile removes the dark preview and keeps the compact note “7 вопросов. План
   можно сохранить в PDF.” The projects section follows immediately.
 - «Обсудить задачу» is a standard text link in the main navigation. The case

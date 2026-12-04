@@ -9,7 +9,7 @@ the same page. Canonical public URL: https://devdroidclub.site/
 
 ## Canonical pages
 
-- [DDC home](https://devdroidclub.site/): studio positioning, services, selected work and contact.
+- [DDC home](https://devdroidclub.site/): studio positioning, services, selected work, the seven-question project-plan entry point and contact.
 - [DDC case studies](https://devdroidclub.site/cases/): three project narratives covering a live sports-centre platform, a logistics website and knowledge system, and a new brand and website prototype.
 - [Arena Solntsevo case](https://devdroidclub.site/cases/arena/): a sports-centre website created from scratch, later redesigned and evolved with product, UX/UI, MODX, enquiry and subscription workflows, reporting, SEO and ongoing support.
 - [TLK / PacificLog case](https://devdroidclub.site/cases/tlk/): corporate website, branded service iconography, presentation and a 12-chapter Logistics Book with professional reference material.

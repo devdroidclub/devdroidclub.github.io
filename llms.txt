@@ -9,12 +9,12 @@ the same page. Canonical public URL: https://devdroidclub.site/
 
 ## Canonical pages
 
-- [DDC home](https://devdroidclub.site/): studio positioning, services, selected work, the seven-question project-plan entry point and contact.
+- [DDC home](https://devdroidclub.site/): studio positioning, services, selected work, the two-step project-plan entry point and contact.
 - [DDC case studies](https://devdroidclub.site/cases/): three project narratives covering a live sports-centre platform, a logistics website and knowledge system, and a new brand and website prototype.
 - [Arena Solntsevo case](https://devdroidclub.site/cases/arena/): a sports-centre website created from scratch, later redesigned and evolved with product, UX/UI, MODX, enquiry and subscription workflows, reporting, SEO and ongoing support.
 - [TLK / PacificLog case](https://devdroidclub.site/cases/tlk/): corporate website, branded service iconography, presentation and a 12-chapter Logistics Book with professional reference material.
 - [Vokrug Doma case](https://devdroidclub.site/cases/vokrug-doma/): a content prototype covering brand direction, service architecture, UX/UI and responsive frontend for a structures manufacturer. It is not presented as a launched public website.
-- [Start a project](https://devdroidclub.site/project/): an interactive seven-question project intake that produces a starting brief with the intended result, users, constraints, key risk and recommended next step without requiring an account.
+- [Start a project](https://devdroidclub.site/project/): an interactive two-step project intake that produces a starting brief with the decision to make, a practical check, two conditional next steps and optional visitor notes without requiring an account.
 - [Journal](https://devdroidclub.site/journal/): practical articles about digital products, AI and data.
 - [First AI project](https://devdroidclub.site/journal/first-ai-workflow/): choosing a first AI project by the cost of error, reliable data and a safe pilot.
 - [From prototype to product](https://devdroidclub.site/journal/prototype-to-product/): what a prototype must survive before it becomes a working product.

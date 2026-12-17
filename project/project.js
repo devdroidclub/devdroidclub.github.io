@@ -472,6 +472,7 @@
     handoffStatus.textContent = "";
     $("#resultActionFeedback").textContent = "";
     showStep(3, "Ваш проект", resultStep);
+    window.ddcGoal?.("project_complete");
   }
 
   function updateBrief() {
@@ -518,6 +519,7 @@
         throw new Error("Не удалось отправить проект.");
       }
       handoffForm.hidden = true;
+      window.ddcGoal?.("lead_success");
       handoffSuccess.hidden = false;
       handoffSuccess.focus({ preventScroll: true });
     } catch (error) {

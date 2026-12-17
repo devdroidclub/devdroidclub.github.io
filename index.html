@@ -1149,41 +1149,6 @@
     .privacy-document p, .privacy-document li { max-width: 72ch; font-size: 15px; }
     .privacy-document ul { display: grid; gap: 8px; padding-left: 20px; }
 
-    .consent-banner {
-      position: fixed;
-      z-index: 120;
-      right: 18px;
-      bottom: 18px;
-      left: 18px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 28px;
-      align-items: center;
-      width: min(calc(100% - 36px), 920px);
-      margin-inline: auto;
-      padding: 18px;
-      border: 1px solid var(--ink);
-      background: var(--paper);
-      color: var(--ink);
-    }
-    .consent-banner[hidden] { display: none; }
-    .consent-copy { display: grid; gap: 6px; padding-right: 38px; }
-    .consent-copy p { max-width: 65ch; font-size: 14px; }
-    .consent-copy .meta { color: var(--muted); font-size: 9px; }
-    .consent-actions { display: flex; gap: 10px; }
-    .consent-actions .button { min-height: 44px; padding-inline: 14px; font-size: 11px; }
-    .consent-close {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      width: 40px;
-      height: 40px;
-      border: 0;
-      background: transparent;
-      font-size: 20px;
-      cursor: pointer;
-    }
-
     [data-reveal] {
       opacity: 0;
       transform: translateY(12px);
@@ -1270,8 +1235,6 @@
       .principle { min-height: 0; }
       .principle-marker { margin-bottom: 32px; }
       .footer-columns { gap: 18px; }
-      .consent-banner { grid-template-columns: 1fr; }
-      .consent-actions { align-items: stretch; }
     }
 
     @media (min-width: 721px) and (max-height: 850px) {
@@ -1356,10 +1319,6 @@
       .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .footer-column:last-child { grid-column: 1 / -1; }
       .footer-bottom { flex-direction: column; }
-      .consent-banner { right: 10px; bottom: 10px; left: 10px; width: calc(100% - 20px); padding: 16px; }
-      .consent-copy { padding-right: 32px; }
-      .consent-actions { flex-direction: column; }
-      .consent-actions .button { width: 100%; }
       .ddc-watermark-mark { right: -28%; bottom: -6%; width: 105vw; }
       .partners .ddc-watermark-mark { right: -20%; bottom: -10%; width: 74vw; }
       .ai .ddc-watermark-mark { right: -22%; bottom: 0; width: 96vw; }
@@ -1373,6 +1332,8 @@
       [data-reveal-heading] > * { clip-path: inset(0); transition: none; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/analytics.css">
+  <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
   <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -1794,7 +1755,7 @@
           </div>
         </div>
 
-        <form class="contact-form" id="contactForm" action="https://formgong.com/submit" method="POST" accept-charset="UTF-8">
+        <form class="ym-hide-content ym-disable-keys contact-form" id="contactForm" action="https://formgong.com/submit" method="POST" accept-charset="UTF-8">
           <input type="hidden" name="access_key" value="fk_SSbMeSn5w9BKW5oZz2udsyFF">
           <input id="formLanguage" type="hidden" name="_lang" value="ru">
           <input id="formSubject" type="hidden" name="subject" value="DDC — новая заявка">
@@ -1914,30 +1875,17 @@
     </div>
     <article class="privacy-document">
       <h2 id="privacyTitle">Политика обработки персональных данных</h2>
-      <p class="legal-meta">Редакция от 30 ноября 2026 года · devdroidclub.site</p>
+      <p class="legal-meta">Редакция от 17 декабря 2026 года · devdroidclub.site</p>
       <section><h3>1. Общие положения</h3><p>Настоящая политика определяет порядок обработки и защиты персональных данных посетителей сайта devdroidclub.site. Оператор: Стасив С.В.; место нахождения: Москва; email для обращений: <a href="mailto:stas.stasiv@gmail.com">stas.stasiv@gmail.com</a>. Политика подготовлена с учётом Федерального закона № 152-ФЗ «О персональных данных».</p></section>
       <section><h3>2. Какие данные обрабатываются</h3><ul><li>данные из формы: имя, email, компания (если указана), выбранные параметры проекта и текст обращения;</li><li>при отдельном согласии на аналитику: IP-адрес, сведения о браузере и устройстве, источник перехода, просмотренные страницы, действия на сайте и идентификаторы браузера, используемые Яндекс Метрикой.</li></ul><p>Сайт не предназначен для обработки специальных категорий и биометрических персональных данных. Просим не указывать их в свободном поле формы.</p></section>
       <section><h3>3. Цели и основания обработки</h3><ul><li>обработка обращения, обратная связь и подготовка предложения — на основании согласия, выраженного отдельной отметкой под формой;</li><li>оценка посещаемости и улучшение сайта — только после отдельного разрешения аналитики в плашке настроек.</li></ul></section>
       <section><h3>4. Порядок обработки и срок хранения</h3><p>Оператор может осуществлять сбор, запись, систематизацию, хранение, уточнение, использование, передачу в необходимых для заявленной цели случаях, блокирование и удаление данных с применением автоматизированных средств или без них. Данные хранятся не дольше, чем требуется для цели обработки, исполнения требований закона или разрешения возможных споров, после чего удаляются или обезличиваются.</p></section>
       <section><h3>5. Форма и сторонние сервисы</h3><p>После отправки форма передаёт указанные пользователем данные сервису обработки форм Formgong. Сервис сохраняет заявку и направляет уведомление оператору в Telegram; при подключённой резервной доставке уведомление также может быть отправлено на служебную почту оператора. Данные заявок размещаются сервисом в ЕС. Собственной базы заявок на сайте нет. Formgong и Telegram обрабатывают данные по собственным условиям.</p><p>После согласия подключается Яндекс Метрика, счётчик № 110906380, включая Вебвизор и карту кликов. Сервис может использовать cookie и локальное хранилище браузера. До согласия код Метрики не загружается.</p></section>
-      <section><h3>6. Cookie и настройки аналитики</h3><p>Сайт локально сохраняет выбранный язык и решение об аналитике. Эти записи нужны для работы настроек сайта. Разрешение аналитики можно отозвать, удалив данные сайта в настройках браузера; при следующем визите сайт снова запросит выбор.</p></section>
+      <section><h3>6. Cookie и настройки аналитики</h3><p>Сайт локально сохраняет выбранный язык и решение об аналитике. Эти записи нужны для работы настроек сайта. После разрешения на страницах сайта работают Яндекс Метрика и Вебвизор. Они учитывают просмотры, движения мыши, прокрутку, клики, открытие и заполнение плана, успешную отправку заявки и переходы в Telegram. Запись содержимого полей отключена. Чтобы изменить выбор, откройте «Настройки аналитики» внизу страницы. Для отзыва разрешения выберите «Только необходимые».</p></section>
       <section><h3>7. Защита и права пользователя</h3><p>Оператор принимает разумные правовые, организационные и технические меры для защиты данных, ограничивает доступ к ним и использует защищённое соединение сайта. Пользователь вправе запросить сведения об обработке, уточнение, блокирование или удаление данных, а также отозвать согласие. Для этого направьте письмо на <a href="mailto:stas.stasiv@gmail.com">stas.stasiv@gmail.com</a> с информацией, достаточной для идентификации обращения.</p></section>
       <section><h3>8. Изменение политики</h3><p>Политика может обновляться при изменении сайта, состава сервисов или законодательства. Актуальная редакция всегда доступна по ссылке в подвале сайта.</p></section>
     </article>
   </dialog>
-
-  <aside class="consent-banner" id="consentBanner" hidden role="dialog" aria-labelledby="consentTitle">
-    <button class="consent-close" id="consentClose" type="button" aria-label="Закрыть и использовать только необходимые настройки">×</button>
-    <div class="consent-copy">
-      <p class="meta" id="consentTitle">Настройки конфиденциальности</p>
-      <p>Мы используем необязательную аналитику, чтобы улучшать сайт. Она включается только с вашего разрешения.</p>
-      <button class="privacy-link" type="button" data-privacy-open>Подробнее в политике</button>
-    </div>
-    <div class="consent-actions">
-      <button class="button" id="analyticsAccept" type="button">Разрешить аналитику</button>
-      <button class="text-link" id="analyticsReject" type="button">Только необходимые</button>
-    </div>
-  </aside>
 
   <script>
     (() => {
@@ -2669,6 +2617,7 @@
             form.reset();
             form.hidden = true;
             successPanel.hidden = false;
+            window.ddcGoal?.("lead_success");
             successPanel.focus({ preventScroll: true });
             successPanel.scrollIntoView({ block: "center", behavior: "smooth" });
           } catch (error) {
@@ -2693,41 +2642,6 @@
           updateFormMetadata();
           form.elements.name.focus();
         });
-      }
-
-      const analyticsKey = "ddc-analytics-consent";
-      let metrikaLoaded = false;
-      function loadMetrika() {
-        if (metrikaLoaded) return;
-        metrikaLoaded = true;
-        (function (m, e, t, r, i, k, a) {
-          m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
-          m[i].l = 1 * new Date();
-          for (let j = 0; j < document.scripts.length; j++) {
-            if (document.scripts[j].src === r) return;
-          }
-          k = e.createElement(t);
-          a = e.getElementsByTagName(t)[0];
-          k.async = 1;
-          k.src = r;
-          a.parentNode.insertBefore(k, a);
-        })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=110906380", "ym");
-        window.ym(110906380, "init", { ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
-      }
-
-      function setAnalyticsChoice(choice) {
-        localStorage.setItem(analyticsKey, choice);
-        $("#consentBanner").hidden = true;
-        if (choice === "accepted") loadMetrika();
-      }
-
-      function initializeConsent() {
-        const choice = localStorage.getItem(analyticsKey);
-        if (choice === "accepted") loadMetrika();
-        else if (choice !== "rejected") $("#consentBanner").hidden = false;
-        $("#analyticsAccept").addEventListener("click", () => setAnalyticsChoice("accepted"));
-        $("#analyticsReject").addEventListener("click", () => setAnalyticsChoice("rejected"));
-        $("#consentClose").addEventListener("click", () => setAnalyticsChoice("rejected"));
       }
 
       let revealObserver;
@@ -2773,7 +2687,6 @@
       initializeNavigation();
       initializePrivacy();
       initializeForm();
-      initializeConsent();
       initializeReveal();
     })();
   </script>

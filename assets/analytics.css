@@ -1,0 +1,42 @@
+.ddc-settings, #consentBanner button {
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  min-height: 36px;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ddc-settings { font-size: 13px; }
+#consentBanner {
+  position: fixed;
+  z-index: 120;
+  inset: auto 0 16px;
+  margin: auto;
+  width: min(940px, calc(100% - 24px));
+  box-sizing: border-box;
+  max-height: 85vh;
+  overflow: auto;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 20px 46px 20px 20px;
+  border: 1px solid #181818;
+  background: var(--paper, #faf9f5);
+  color: #181818;
+  font: 14px/1.45 Arial, sans-serif;
+}
+#consentBanner[hidden] { display: none; }
+#consentBanner p { margin: 4px 0; }
+#consentBanner a { text-decoration: underline; color: inherit; }
+#consentBanner button { white-space: nowrap; min-height: 44px; }
+#consentBanner #analyticsAccept { background: #181818; color: white; padding: 0 14px; text-decoration: none; }
+#consentBanner #consentClose { position: absolute; top: 0; right: 0; width: 44px; font-size: 22px; text-decoration: none; }
+#consentBanner :focus-visible, .ddc-settings:focus-visible { outline: 2px solid #4386ee; outline-offset: 2px; }
+@media (max-width: 760px) {
+  #consentBanner { flex-direction: column; align-items: stretch; gap: 8px; padding: 16px; }
+  #consentBanner strong { display: block; padding-right: 28px; }
+}
+@media print { #consentBanner, .ddc-settings { display: none; } }

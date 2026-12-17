@@ -126,6 +126,8 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="/assets/analytics.css">
+  <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
   <a class="skip" href="#project">Перейти к началу проекта</a>
@@ -245,7 +247,7 @@
                   </button>
                 </div>
                 <h2 id="questionTitle" tabindex="-1">Какая ситуация ближе к вашей?</h2>
-                <form id="projectForm">
+                <form class="ym-hide-content ym-disable-keys" id="projectForm">
                   <div class="choice-list" id="choiceList" role="radiogroup" aria-labelledby="questionTitle"></div>
                   <details class="project-note" id="projectNote">
                     <summary>Добавить пару слов о задаче</summary>
@@ -258,7 +260,7 @@
                 </form>
               </section>
 
-              <section class="result-step" id="resultStep" hidden aria-labelledby="resultTitle" tabindex="-1">
+              <section class="result-step ym-hide-content" id="resultStep" hidden aria-labelledby="resultTitle" tabindex="-1">
                 <article class="result-document" id="resultDocument">
                   <header class="print-header" aria-hidden="true">
                     <img src="../assets/ddc-wordmark.svg" alt="" width="118" height="41">
@@ -315,7 +317,7 @@
                     <h3 id="handoffTitle">Что предложит DDC для вашего проекта?</h3>
                     <p>Бриф уже приложен. Оставьте почту — мы прочитаем вашу задачу и ответим, с чего начали бы работу и что для этого понадобится.</p>
                   </div>
-                  <form class="handoff-form" id="handoffForm" action="https://formgong.com/submit" method="POST" accept-charset="UTF-8">
+                  <form class="ym-hide-content ym-disable-keys handoff-form" id="handoffForm" action="https://formgong.com/submit" method="POST" accept-charset="UTF-8">
                     <input type="hidden" name="access_key" value="fk_SSbMeSn5w9BKW5oZz2udsyFF">
                     <input type="hidden" name="_lang" value="ru">
                     <input type="hidden" name="subject" value="DDC — предварительный план проекта">
@@ -413,6 +415,6 @@
     </div>
   </footer>
 
-  <script src="project.js?v=20261207b"></script>
+  <script src="project.js?v=20261217a"></script>
 </body>
 </html>

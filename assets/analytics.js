@@ -10,11 +10,67 @@
     document.head.append(beacon);
   }
   const key = "ddc-analytics-consent";
+  // The earlier "accepted" choice only covered site analytics, not linking a visit to a brief.
+  const accepted = "accepted-v2";
   const getChoice = () => {
-    try { return localStorage.getItem(key); } catch { return null; }
+    try {
+      const saved = localStorage.getItem(key);
+      return saved === accepted || saved === "rejected" ? saved : null;
+    } catch { return null; }
   };
   let choice = getChoice();
   let active = false;
+  const entryKey = "ddc-lead-entry";
+  const tags = ["utm_source", "utm_medium", "utm_campaign"];
+  let entry;
+
+  function readEntry() {
+    try { return JSON.parse(sessionStorage.getItem(entryKey)); } catch { return null; }
+  }
+
+  function captureEntry() {
+    const referrer = /^https?:\/\//i.test(document.referrer) ? new URL(document.referrer) : null;
+    const internal = referrer?.origin === location.origin;
+    const navigation = performance.getEntriesByType?.("navigation")[0]?.type;
+    if (internal || navigation === "reload" || navigation === "back_forward") {
+      const previous = readEntry();
+      if (previous?.landing) return previous;
+    }
+    const params = new URLSearchParams(location.search);
+    const result = {
+      landing: new URL(document.querySelector('link[rel="canonical"]')?.href || location.href).pathname,
+      host: internal ? "" : referrer?.hostname.replace(/^www\./, "") || "",
+      click: params.get("gclid") ? "Google Ads" : params.get("yclid") ? "Яндекс (yclid)" : ""
+    };
+    for (const tag of tags) {
+      const value = params.get(tag)?.trim();
+      if (/^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,79}$/u.test(value || "") && !/\d{10,}/.test(value)) {
+        result[tag] = value;
+      }
+    }
+    try { sessionStorage.setItem(entryKey, JSON.stringify(result)); } catch { /* This page only. */ }
+    return result;
+  }
+
+  function sourceLabel({ utm_source, utm_medium, utm_campaign, click, host }) {
+    if (utm_source) return "UTM · " + [utm_source, utm_medium, utm_campaign].filter(Boolean).join(" / ");
+    if (click) return click;
+    if (!host) return "Прямой переход или источник неизвестен";
+    if (/^(google\.(com|ru|co\.uk)|yandex\.(ru|com|by|kz)|ya\.ru|bing\.com|duckduckgo\.com)$/.test(host)) {
+      return "Поисковая система · " + host;
+    }
+    if (/^(t\.me|telegram\.me|web\.telegram\.org)$/.test(host)) return "Telegram · " + host;
+    return "Переход с " + host;
+  }
+
+  // Both forms use new FormData(form). Keep the source above potentially long project text.
+  document.querySelector("#contactForm, #handoffForm")?.addEventListener("formdata", ({ formData }) => {
+    if (choice !== accepted || !entry) return;
+    formData.set("lead_source", sourceLabel(entry) + " · Вход " + entry.landing);
+    for (const tag of tags) {
+      if (entry[tag]) formData.set(tag, entry[tag]);
+    }
+  });
   const project = location.pathname.startsWith("/project/");
   const settings = document.createElement("button");
   settings.type = "button";
@@ -37,8 +93,8 @@
     settings.textContent = en ? "Analytics settings" : "Настройки аналитики";
     find("strong").textContent = settings.textContent;
     find("p").textContent = en
-      ? (basicToken ? "We count page views without cookies. With your permission, Yandex Metrika and Webvisor help us improve the site." : "With your permission, Yandex Metrika and Webvisor help us improve the site. Choose necessary only to keep optional analytics off.")
-      : (basicToken ? "Мы считаем просмотры страниц без cookies. С вашего разрешения подключим Яндекс Метрику и Вебвизор, чтобы улучшать сайт." : "С вашего разрешения Яндекс Метрика и Вебвизор помогут нам улучшать сайт. Выберите «Только необходимые», чтобы отключить необязательную аналитику.");
+      ? (basicToken ? "We count views without cookies. " : "") + "With your permission, we analyse visits and include how you found us with your enquiry."
+      : (basicToken ? "Считаем просмотры без cookies. " : "") + "С вашего разрешения анализируем визиты и добавляем к заявке сведения о том, откуда вы пришли.";
     find("a").textContent = en ? "Privacy policy (RU)" : "Политика конфиденциальности";
     find("#analyticsAccept").textContent = en ? "Allow analytics" : "Разрешить аналитику";
     find("#analyticsReject").textContent = en ? "Necessary only" : "Только необходимые";
@@ -67,8 +123,14 @@
   }
   function apply(nextChoice) {
     choice = nextChoice;
-    if (choice === "accepted") start();
-    else if (active) {
+    if (choice === accepted) {
+      if (!entry) entry = captureEntry();
+      start();
+      return;
+    }
+    entry = null;
+    try { sessionStorage.removeItem(entryKey); } catch { /* Storage unavailable. */ }
+    if (active) {
       active = false;
       window.ym(id, "destruct");
       window["disableYaCounter" + id] = true;
@@ -88,10 +150,10 @@
     panel.hidden = false;
     find("#analyticsAccept").focus();
   };
-  find("#analyticsAccept").onclick = () => choose("accepted");
+  find("#analyticsAccept").onclick = () => choose(accepted);
   find("#analyticsReject").onclick = () => choose("rejected");
   function dismiss() {
-    if (choice === "accepted" || choice === "rejected") close();
+    if (choice) close();
     else choose("rejected");
   }
   find("#consentClose").onclick = dismiss;
@@ -109,6 +171,6 @@
   window.addEventListener("pageshow", event => {
     if (event.persisted) apply(getChoice());
   });
-  panel.hidden = choice === "accepted" || choice === "rejected";
+  panel.hidden = Boolean(choice);
   apply(choice);
 })();

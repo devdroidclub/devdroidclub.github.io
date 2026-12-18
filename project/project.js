@@ -466,7 +466,7 @@
     $("#articleLink").textContent = scenario.articleLabel;
     updateBrief();
     $("#handoffScenario").value = scenario.title;
-    $("#handoffPageUrl").value = location.href;
+    $("#handoffPageUrl").value = location.origin + location.pathname;
     handoffForm.hidden = false;
     handoffSuccess.hidden = true;
     handoffStatus.textContent = "";

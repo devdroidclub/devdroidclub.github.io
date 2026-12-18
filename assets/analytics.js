@@ -1,9 +1,19 @@
 (() => {
   const id = 110906380;
+  // Public site token from Cloudflare Web Analytics, not an API credential.
+  const basicToken = "4c980717529a4d3892bb9ce12e3f27cf";
+  if (basicToken) {
+    const beacon = document.createElement("script");
+    beacon.type = "module";
+    beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    beacon.dataset.cfBeacon = JSON.stringify({ token: basicToken, spa: false });
+    document.head.append(beacon);
+  }
   const key = "ddc-analytics-consent";
   const getChoice = () => {
     try { return localStorage.getItem(key); } catch { return null; }
   };
+  let choice = getChoice();
   let active = false;
   const project = location.pathname.startsWith("/project/");
   const settings = document.createElement("button");
@@ -27,12 +37,12 @@
     settings.textContent = en ? "Analytics settings" : "Настройки аналитики";
     find("strong").textContent = settings.textContent;
     find("p").textContent = en
-      ? "With your permission, Yandex Metrika and Webvisor help us understand how you use this site."
-      : "С вашего разрешения Яндекс Метрика и Вебвизор помогут нам понять, как вы пользуетесь сайтом.";
+      ? (basicToken ? "We count page views without cookies. With your permission, Yandex Metrika and Webvisor help us improve the site." : "With your permission, Yandex Metrika and Webvisor help us improve the site. Choose necessary only to keep optional analytics off.")
+      : (basicToken ? "Мы считаем просмотры страниц без cookies. С вашего разрешения подключим Яндекс Метрику и Вебвизор, чтобы улучшать сайт." : "С вашего разрешения Яндекс Метрика и Вебвизор помогут нам улучшать сайт. Выберите «Только необходимые», чтобы отключить необязательную аналитику.");
     find("a").textContent = en ? "Privacy policy (RU)" : "Политика конфиденциальности";
     find("#analyticsAccept").textContent = en ? "Allow analytics" : "Разрешить аналитику";
     find("#analyticsReject").textContent = en ? "Necessary only" : "Только необходимые";
-    find("#consentClose").ariaLabel = en ? "Close without changes" : "Закрыть без изменений";
+    find("#consentClose").ariaLabel = en ? "Close with current settings" : "Закрыть с текущими настройками";
   }
   translate();
   new MutationObserver(translate).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
@@ -44,6 +54,7 @@
   function start() {
     if (active) return;
     active = true;
+    window["disableYaCounter" + id] = false;
     window.ym = window.ym || function () { (window.ym.a ||= []).push(arguments); };
     window.ym.l = Date.now();
     const script = document.createElement("script");
@@ -54,11 +65,13 @@
       referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
     if (project) goal("project_open");
   }
-  function apply(choice) {
+  function apply(nextChoice) {
+    choice = nextChoice;
     if (choice === "accepted") start();
     else if (active) {
       active = false;
       window.ym(id, "destruct");
+      window["disableYaCounter" + id] = true;
     }
   }
   function close() {
@@ -77,8 +90,12 @@
   };
   find("#analyticsAccept").onclick = () => choose("accepted");
   find("#analyticsReject").onclick = () => choose("rejected");
-  find("#consentClose").onclick = close;
-  panel.onkeydown = event => { if (event.key === "Escape") close(); };
+  function dismiss() {
+    if (choice === "accepted" || choice === "rejected") close();
+    else choose("rejected");
+  }
+  find("#consentClose").onclick = dismiss;
+  panel.onkeydown = event => { if (event.key === "Escape") dismiss(); };
   window.addEventListener("storage", event => {
     if (event.key === key || event.key === null) {
       panel.hidden = Boolean(getChoice());
@@ -92,7 +109,6 @@
   window.addEventListener("pageshow", event => {
     if (event.persisted) apply(getChoice());
   });
-  const choice = getChoice();
-  panel.hidden = Boolean(choice);
+  panel.hidden = choice === "accepted" || choice === "rejected";
   apply(choice);
 })();

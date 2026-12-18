@@ -1,0 +1,17 @@
+.spam-check { min-width: 0; font: 14px/1.5 Arial, sans-serif; }
+.spam-check [hidden], .spam-check[hidden] { display: none; }
+.spam-check:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.spam-check button, .spam-check a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.spam-check button { margin-right: 16px; }

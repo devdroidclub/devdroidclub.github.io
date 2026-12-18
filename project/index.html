@@ -128,6 +128,8 @@
   </script>
   <link rel="stylesheet" href="/assets/analytics.css">
   <script defer src="/assets/analytics.js"></script>
+  <link rel="stylesheet" href="/assets/form-protection.css">
+  <script defer src="/assets/form-protection.js"></script>
 </head>
 <body>
   <a class="skip" href="#project">Перейти к началу проекта</a>
@@ -342,11 +344,18 @@
                     </label>
                     <label class="consent">
                       <input name="consent" type="checkbox" required>
-                      <span>Даю согласие на обработку персональных данных в соответствии с <a href="../?privacy=1#privacy" target="_blank" rel="noopener">политикой</a>. <b>обязательно</b></span>
+                      <span>Согласен на обработку данных и проверку на спам в соответствии с <a href="../?privacy=1#privacy" target="_blank" rel="noopener">политикой</a>. <b>обязательно</b></span>
                     </label>
                     <div class="honeypot" aria-hidden="true">
                       <label>Leave this field empty <input name="botcheck" tabindex="-1" autocomplete="off"></label>
                     </div>
+                    <div class="spam-check" hidden tabindex="-1">
+                      <div data-turnstile></div>
+                      <p role="status"></p>
+                      <button type="button" hidden>Повторить проверку</button>
+                      <a href="https://t.me/stasivstas" target="_blank" rel="noopener">Написать в Telegram</a>
+                    </div>
+                    <noscript>Для проверки на спам нужен JavaScript. Можно <a href="https://t.me/stasivstas">написать в Telegram</a>.</noscript>
                     <button class="primary-action" id="handoffSubmit" type="submit">Отправить бриф <span aria-hidden="true">↗</span></button>
                     <p class="form-status" id="handoffStatus" role="alert" aria-live="assertive" tabindex="-1"></p>
                   </form>
@@ -416,6 +425,6 @@
     </div>
   </footer>
 
-  <script src="project.js?v=20261217a"></script>
+  <script src="project.js?v=20261218-protection"></script>
 </body>
 </html>

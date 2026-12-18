@@ -531,6 +531,7 @@
     } finally {
       window.clearTimeout(timeout);
       handoffForm.removeAttribute("aria-busy");
+      handoffForm.dispatchEvent(new Event("ddc:form-finished"));
       handoffSubmit.disabled = false;
       handoffSubmit.textContent = "Отправить бриф ↗";
     }

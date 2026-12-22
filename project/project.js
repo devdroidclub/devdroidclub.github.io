@@ -605,7 +605,7 @@
     $("#project").setAttribute("aria-labelledby", complete ? "resultTitle" : "hero-title");
     $("#progressLabel").textContent = label;
     const value = Math.min(step, 2);
-    const progress = complete ? "План готов" : `Вопрос ${value} из 2`;
+    const progress = complete ? tr("План готов", "Plan ready") : tr(`Вопрос ${value} из 2`, `Question ${value} of 2`);
     $("#progressValue").textContent = progress;
     $(".progress-track").setAttribute("aria-valuenow", value);
     $(".progress-track").setAttribute("aria-valuetext", progress);
@@ -630,10 +630,10 @@
     path.searchParams.delete("scenario");
     path.searchParams.delete("focus");
     history.replaceState({ step: 1, depth: 0 }, "", path);
-    showStep(1, "План проекта", scenarioId ? $(`[data-scenario="${scenarioId}"]`) : $("#scenarioTitle"));
+    showStep(1, tr("План проекта", "Project plan"), scenarioId ? $(`[data-scenario="${scenarioId}"]`) : $("#scenarioTitle"));
   }
 
-  function startScenario(id) {
+  function startScenario(id, switching = false) {
     if (id !== scenarioId) {
       selectedOption = answers.get(id);
       goalInput.value = goals.get(id) || "";
@@ -660,7 +660,7 @@
       });
       choiceList.append(button);
     }
-    showStep(2, scenario.title, $("#questionTitle"));
+    showStep(2, scenario.title, switching ? null : $("#questionTitle"));
   }
 
   function updatePriority() {
@@ -680,12 +680,12 @@
     updateBrief();
   });
 
-  function renderResult() {
+  function renderResult(switching = false) {
     const scenario = scenarios[scenarioId];
     const priority = chosenPriorities.get(selectedOption);
-    goalInput.placeholder = selectedOption.id === "brand" ? "Нужны логотип и страница для студии мебели." : scenario.placeholder;
+    goalInput.placeholder = selectedOption.id === "brand" ? tr("Нужны логотип и страница для студии мебели.", "We need a logo and a landing page for a furniture studio.") : scenario.placeholder;
     const goal = goalInput.value.trim();
-    if (planOption !== selectedOption || handoffForm.hidden) {
+    if (!switching && (planOption !== selectedOption || handoffForm.hidden)) {
       handoffForm.reset();
       handoff.open = false;
       $(".plan-preview").open = false;
@@ -696,21 +696,21 @@
     $("#printedContext").textContent = scenario.title + " · " + selectedOption.label;
     $("#printedDecision").textContent = selectedOption.decision;
     $("#printedReason").textContent = selectedOption.reason;
-    $(".plan-context").open = false;
+    if (!switching) $(".plan-context").open = false;
     $("#briefReason").textContent = selectedOption.reason;
     $("#briefContext").textContent = selectedOption.label;
     const saved = chapters.get(selectedOption);
     chapterFields.forEach((field, i) => {
       field.value = saved?.values[i] || "";
-      field.setCustomValidity(field.value && !field.value.trim() ? "Заполните поле." : "");
+      field.setCustomValidity(field.value && !field.value.trim() ? tr("Заполните поле.", "Please fill in this field.") : "");
     });
     $("#chapterOpen").hidden = scenarioId !== "knowledge";
-    setChapterMode(saved?.complete ? "preview" : "closed");
+    setChapterMode(switching ? (chapter.hidden ? "closed" : $("#chapterForm").hidden ? "preview" : "editor") : saved?.complete ? "preview" : "closed");
     $("#chapterFeedback").textContent = "";
     $("#sampleText").textContent = selectedOption.example;
     taskText.textContent = selectedOption.assignment;
-    $("#teamTask").open = false;
-    prioritySelect.replaceChildren(new Option("Без уточнений", ""));
+    if (!switching) $("#teamTask").open = false;
+    prioritySelect.replaceChildren(new Option(tr("Без уточнений", "No preference"), ""));
     priorities[scenarioId].forEach((item, index) => {
       prioritySelect.add(new Option(item[0], String(index), false, item === priority));
     });
@@ -721,7 +721,7 @@
       choice.type = "button";
       choice.className = "route-option";
       choice.innerHTML = `<strong>${escapeHTML(route.signal)}</strong><span>${escapeHTML(route.action)}</span>
-        <span class="print-details">Как проверить — ${escapeHTML(route.check)}</span>`;
+        <span class="print-details">${tr("Как проверить", "How to check")} — ${escapeHTML(route.check)}</span>`;
       choice.setAttribute("aria-controls", "outcome");
       choice.addEventListener("click", () => {
         if (outcomes.get(selectedOption) === route) outcomes.delete(selectedOption);
@@ -737,7 +737,7 @@
     updateOutcome();
     $("#notePrompt").textContent = selectedOption.prompt;
     $("#briefNote").value = workingNotes.get(selectedOption) || "";
-    $("#noteEditor").open = false;
+    if (!switching) $("#noteEditor").open = false;
     $("#resultGoal").textContent = goal;
     $("#goalBlock").hidden = !goal;
     $("#nextAction").textContent = selectedOption.action;
@@ -748,51 +748,53 @@
     if (branding) image.src = "../assets/projects/case-details/vokrug-logo.svg";
     else if (scenario.image) image.src = `../assets/projects/case-details/${scenario.image}`;
     else image.removeAttribute("src");
-    $("#practiceLabel").textContent = "По теме";
+    $("#practiceLabel").textContent = tr("По теме", "Related reading");
     $("#caseLink").href = scenario.caseHref;
     $("#caseLink").textContent = scenario.caseLabel;
-    if (branding) $("#caseLink").textContent = "Как создавали бренд «Вокруг дома»";
+    if (branding) $("#caseLink").textContent = tr("Как создавали бренд «Вокруг дома»", "How we built the Vokrug Doma brand");
     const agent = selectedOption.id === "agent";
     if (agent) {
       $("#caseLink").href = "../#model";
-      $("#caseLink").textContent = "Как ИИ помогает с заказами";
+      $("#caseLink").textContent = tr("Как ИИ помогает с заказами", "How AI helps with orders");
     }
     $("#articleLink").href = agent ? "../journal/ai-agents-in-production/" : scenario.articleHref;
-    $("#articleLink").textContent = agent ? "Когда агенту нужен человек" : scenario.articleLabel;
+    $("#articleLink").textContent = agent ? tr("Когда агенту нужен человек", "When an agent needs a person") : scenario.articleLabel;
     if (branding) {
       $("#articleLink").href = "../journal/project-brief/";
-      $("#articleLink").textContent = "Как описать задачу";
+      $("#articleLink").textContent = tr("Как описать задачу", "How to describe your task");
     }
     updateBrief();
     $("#handoffScenario").value = scenario.title;
     $("#handoffPageUrl").value = location.origin + location.pathname + "?scenario=" + scenarioId;
-    handoffForm.hidden = false;
-    $(".handoff-copy").hidden = false;
-    handoffSuccess.hidden = true;
-    handoffStatus.textContent = "";
-    showStep(3, "Ваш план", $("#resultTitle"));
+    if (!switching) {
+      handoffForm.hidden = false;
+      $(".handoff-copy").hidden = false;
+      handoffSuccess.hidden = true;
+      setHandoffError();
+    }
+    showStep(3, tr("Ваш план", "Your plan"), switching ? null : $("#resultTitle"));
   }
 
   function updateOutcome() {
     const selected = outcomes.get(selectedOption);
     const instruction = chapters.get(selectedOption);
     $("#routesTitle").textContent = instruction?.revised
-      ? "Что изменилось?"
-      : "Что дальше?";
+      ? tr("Что изменилось?", "What changed?")
+      : tr("Что дальше?", "What next?");
     [...routeOptions.children].forEach((choice, i) => {
       choice.setAttribute("aria-pressed", String(selected === selectedOption.routes[i]));
     });
     $("#outcomeHint").textContent = selected
-      ? "В плане останется этот вариант. Нажмите ещё раз, чтобы вернуть оба."
-      : "Можно ничего не выбирать. Оба варианта сохранятся в плане.";
+      ? tr("В плане останется этот вариант. Нажмите ещё раз, чтобы вернуть оба.", "Only this option will be saved. Select it again to keep both.")
+      : tr("Можно ничего не выбирать. Оба варианта сохранятся в плане.", "Both options will stay in the plan unless you choose one.");
     $("#outcome").hidden = !selected;
     $("#outcomeCheck").textContent = selected?.check || "";
     const edit = $("#outcomeEdit");
     edit.hidden = !selected || scenarioId !== "knowledge";
     if (!edit.hidden) {
-      edit.textContent = selected.template && instruction?.complete ? "Скопировать образец"
-        : instruction?.complete ? "Изменить инструкцию ↑"
-        : instruction ? "Продолжить инструкцию ↑" : (selected.editor || "Составить инструкцию") + " ↑";
+      edit.textContent = selected.template && instruction?.complete ? tr("Скопировать образец", "Copy template")
+        : instruction?.complete ? tr("Изменить инструкцию ↑", "Edit guide ↑")
+        : instruction ? tr("Продолжить инструкцию ↑", "Continue guide ↑") : (selected.editor || tr("Составить инструкцию", "Create a guide")) + " ↑";
     }
   }
 
@@ -807,8 +809,8 @@
     $("#chapterPreview").hidden = mode !== "preview";
     $("#chapterOpen").setAttribute("aria-expanded", String(!chapter.hidden));
     $("#chapterOpen").textContent = chapter.hidden
-      ? (chapterFields.some(field => field.value.trim()) ? "Продолжить инструкцию →" : "Составить инструкцию →")
-      : "Свернуть инструкцию ↑";
+      ? (chapterFields.some(field => field.value.trim()) ? tr("Продолжить инструкцию →", "Continue guide →") : tr("Составить инструкцию →", "Create a guide →"))
+      : tr("Свернуть инструкцию ↑", "Hide guide ↑");
   }
 
   function editChapter() {
@@ -821,7 +823,7 @@
     const values = chapterFields.map(field => field.value.trim());
     if (!values.some(Boolean)) return "";
     return values.map((value, i) =>
-      `${["Вопрос", "Действие", "Проверка"][i]}: ${value || "Уточнить с коллегой"}`
+      `${[tr("Вопрос", "Question"), tr("Действие", "Action"), tr("Проверка", "Check")][i]}: ${value || tr("Уточнить с коллегой", "Ask a colleague")}`
     ).join("\n");
   }
 
@@ -832,7 +834,7 @@
   function assignmentText() {
     const goal = goalInput.value.trim();
     const instruction = chapterText();
-    return [goal && `Задача: ${goal}`, teamTask(), instruction].filter(Boolean).join("\n\n");
+    return [goal && `${tr("Задача", "Task")}: ${goal}`, teamTask(), instruction].filter(Boolean).join("\n\n");
   }
 
   function updateChapter() {
@@ -840,7 +842,7 @@
     const text = chapterText();
     const complete = chapters.get(selectedOption)?.complete;
     print.hidden = !text;
-    $("h3", print).textContent = complete ? "Инструкция" : "Черновик инструкции";
+    $("h3", print).textContent = complete ? tr("Инструкция", "Guide") : tr("Черновик инструкции", "Draft guide");
     $("p", print).textContent = text;
     $("#chapterHeading").textContent = chapterFields[0].value.trim();
     $("#chapterBody").textContent = chapterFields[1].value.trim();
@@ -851,26 +853,26 @@
   function updateBrief() {
     const note = $("#briefNote").value.trim();
     workingNotes.set(selectedOption, note);
-    $("#printedNote").textContent = note ? `Заметка к плану\n${note}` : "";
+    $("#printedNote").textContent = note ? `${tr("Заметка к плану", "Plan note")}\n${note}` : "";
     $("#printedNote").hidden = !note;
     const selected = outcomes.get(selectedOption);
     const sections = [
-      "DDC / План проекта",
+      tr("DDC / План проекта", "DDC / Project plan"),
       [scenarios[scenarioId].title, selectedOption.label].join(" · "),
-      chosenPriorities.has(selectedOption) && `Цель\n${chosenPriorities.get(selectedOption)[0]}`,
-      goalInput.value.trim() && `Задача\n${goalInput.value.trim()}`,
-      note && `Заметка к плану\n${note}`,
+      chosenPriorities.has(selectedOption) && `${tr("Цель", "Goal")}\n${chosenPriorities.get(selectedOption)[0]}`,
+      goalInput.value.trim() && `${tr("Задача", "Task")}\n${goalInput.value.trim()}`,
+      note && `${tr("Заметка к плану", "Plan note")}\n${note}`,
       `${selectedOption.title}\n${selectedOption.action}`,
-      `Пример\n${selectedOption.example}`,
+      `${tr("Пример", "Example")}\n${selectedOption.example}`,
       `${selectedOption.decision}\n${selectedOption.reason}`,
       ...(selected ? [
-        `Результат проверки\n${selected.signal}`,
-        `Следующий шаг\n${selected.action}\nКак проверить: ${selected.check}`
-      ] : ["Возможные результаты", ...selectedOption.routes.map(route =>
-        `${route.signal}\n${route.action}\nКак проверить: ${route.check}`
+        `${tr("Результат проверки", "Test result")}\n${selected.signal}`,
+        `${tr("Следующий шаг", "Next step")}\n${selected.action}\n${tr("Как проверить", "How to check")}: ${selected.check}`
+      ] : [tr("Возможные результаты", "Possible outcomes"), ...selectedOption.routes.map(route =>
+        `${route.signal}\n${route.action}\n${tr("Как проверить", "How to check")}: ${route.check}`
       )])
     ];
-    sections.push(`Задание для коллеги\n${teamTask()}`);
+    sections.push(`${tr("Задание для коллеги", "Task for a colleague")}\n${teamTask()}`);
     const instruction = updateChapter();
     if (instruction) sections.push(`${$("#chapterPrint h3").textContent}\n${instruction}`);
     $("#resultActionFeedback").textContent = "";
@@ -879,12 +881,22 @@
     $("#handoffPreview").textContent = handoffSummary.value;
   }
 
+  const handoffErrors = {
+    invalid: ["Проверьте почту и подтвердите согласие.", "Check your email address and tick the consent box."],
+    timeout: ["Сервер не ответил вовремя. План остался на странице.", "The request timed out. Your plan is still on this page."],
+    failed: ["Не удалось отправить план. Проверьте соединение и попробуйте ещё раз.", "We couldn’t send your plan. Check your connection and try again."]
+  };
+  function setHandoffError(key = "") {
+    handoffStatus.dataset.error = key;
+    handoffStatus.textContent = key ? tr(...handoffErrors[key]) : "";
+  }
+
   async function handleHandoffSubmit(event) {
     event.preventDefault();
-    handoffStatus.textContent = "";
+    setHandoffError();
     if (!handoffForm.checkValidity()) {
       handoffForm.reportValidity();
-      handoffStatus.textContent = "Проверьте почту и подтвердите согласие.";
+      setHandoffError("invalid");
       return;
     }
     if (handoffForm.elements.botcheck.value) return;
@@ -892,8 +904,9 @@
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 15000);
     handoffForm.setAttribute("aria-busy", "true");
+    for (const button of languageButtons) button.disabled = true;
     handoffSubmit.disabled = true;
-    handoffSubmit.textContent = "Отправляем…";
+    handoffSubmit.textContent = tr("Отправляем…", "Sending…");
 
     try {
       const response = await fetch(handoffForm.action, {
@@ -904,7 +917,7 @@
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok || payload.success !== true) {
-        throw new Error("Не удалось отправить проект.");
+        throw new Error(tr("Не удалось отправить проект.", "Could not send your plan."));
       }
       handoffForm.hidden = true;
       $(".handoff-copy").hidden = true;
@@ -912,17 +925,15 @@
       handoffSuccess.hidden = false;
       if (handoff.open && !resultStep.hidden) focusSection(handoffSuccess);
     } catch (error) {
-      handoffStatus.textContent =
-        error.name === "AbortError"
-          ? "Сервер не ответил вовремя. План остался на странице."
-          : "Не удалось отправить план. Проверьте соединение и попробуйте ещё раз.";
+      setHandoffError(error.name === "AbortError" ? "timeout" : "failed");
       if (handoff.open && !resultStep.hidden) focusSection(handoffStatus);
     } finally {
       window.clearTimeout(timeout);
       handoffForm.dispatchEvent(new Event("ddc:form-finished"));
       handoffForm.removeAttribute("aria-busy");
+      for (const button of languageButtons) button.disabled = false;
       handoffSubmit.disabled = false;
-      handoffSubmit.textContent = "Отправить план ↗";
+      handoffSubmit.textContent = tr("Отправить план ↗", "Send plan ↗");
     }
   }
 
@@ -943,7 +954,7 @@
         if (!document.execCommand("copy")) throw new Error();
         feedback.textContent = message;
       } catch {
-        feedback.textContent = "Не удалось скопировать. Выделите текст вручную.";
+        feedback.textContent = tr("Не удалось скопировать. Выделите текст вручную.", "Couldn’t copy. Select the text manually.");
       } finally {
         area.remove();
         trigger?.focus({ preventScroll: true });
@@ -962,19 +973,21 @@
     cards[(index + direction + cards.length) % cards.length].focus();
   });
 
-  scenarioGrid.innerHTML = Object.entries(scenarios).map(([id, scenario]) => `
-    <button class="scenario-card" type="button" data-scenario="${id}">
-      <svg class="scenario-icon" aria-hidden="true"><use href="../assets/ddc-icons.svg#${scenario.icon}"></use></svg>
-      <span><span class="scenario-title">${escapeHTML(scenario.title)}</span>
-      <span class="scenario-description">${escapeHTML(scenario.description)}</span></span>
-      <span class="scenario-arrow" aria-hidden="true">↗</span>
-    </button>
-  `).join("");
-  for (const button of $$(".scenario-card", scenarioGrid)) {
-    button.addEventListener("click", () => {
-      navigate(2);
-      startScenario(button.dataset.scenario);
-    });
+  function renderScenarios() {
+    scenarioGrid.innerHTML = Object.entries(scenarios).map(([id, scenario]) => `
+      <button class="scenario-card" type="button" data-scenario="${id}">
+        <svg class="scenario-icon" aria-hidden="true"><use href="../assets/ddc-icons.svg#${scenario.icon}"></use></svg>
+        <span><span class="scenario-title">${escapeHTML(scenario.title)}</span>
+        <span class="scenario-description">${escapeHTML(scenario.description)}</span></span>
+        <span class="scenario-arrow" aria-hidden="true">↗</span>
+      </button>
+    `).join("");
+    for (const button of $$(".scenario-card", scenarioGrid)) {
+      button.addEventListener("click", () => {
+        navigate(2);
+        startScenario(button.dataset.scenario);
+      });
+    }
   }
   $("#backButton").addEventListener("click", () => {
     if (entryStep === 1) return history.back();
@@ -1054,7 +1067,7 @@
   $("#chapterEdit").addEventListener("click", editChapter);
   $("#outcomeEdit").addEventListener("click", () => {
     if (outcomes.get(selectedOption)?.template && chapters.get(selectedOption)?.complete) {
-      copyText(chapterText(), $("#finishFeedback"), "Образец инструкции скопирован.");
+      copyText(chapterText(), $("#finishFeedback"), tr("Образец инструкции скопирован.", "Guide template copied."));
       return;
     }
     editChapter();
@@ -1072,7 +1085,7 @@
     updateBrief();
   }
   chapter.addEventListener("input", event => {
-    event.target.setCustomValidity(event.target.value.trim() ? "" : "Заполните поле.");
+    event.target.setCustomValidity(event.target.value.trim() ? "" : tr("Заполните поле.", "Please fill in this field."));
     saveChapter(false);
   });
   $("#chapterForm").addEventListener("submit", event => {
@@ -1082,7 +1095,7 @@
     focusSection($("#chapterHeading"));
   });
   $("#copyChapter").addEventListener("click", () =>
-    copyText(updateChapter(), $("#chapterFeedback"), "Инструкция скопирована.")
+    copyText(updateChapter(), $("#chapterFeedback"), tr("Инструкция скопирована.", "Guide copied."))
   );
   for (const button of $$("#resultPrint, #resultPrintTop")) {
     button.addEventListener("click", () => window.print());
@@ -1090,11 +1103,11 @@
   for (const button of $$("#resultCopy, #resultCopyTop")) {
     button.addEventListener("click", () => {
       const feedback = button.id === "resultCopy" ? $("#finishFeedback") : $("#resultActionFeedback");
-      copyText(handoffSummary.value, feedback, "План скопирован.");
+      copyText(handoffSummary.value, feedback, tr("План скопирован.", "Plan copied."));
     });
   }
   $("#copyTask").addEventListener("click", () =>
-    copyText(assignmentText(), $("#taskFeedback"), "Задание скопировано.")
+    copyText(assignmentText(), $("#taskFeedback"), tr("Задание скопировано.", "Task copied."))
   );
   handoffForm.addEventListener("submit", handleHandoffSubmit);
   exampleOpen.addEventListener("click", openExamplePlan);
@@ -1103,7 +1116,57 @@
     if (event.target === examplePlan) examplePlan.close();
   });
 
-  showStep(1, "План проекта");
+  // Keep the option and route objects stable: they key the visitor's drafts.
+  const english = JSON.parse($("#project-en").textContent);
+  const fields = [];
+  function registerCopy(target, translation) {
+    for (const [key, en] of Object.entries(translation)) {
+      if (typeof en === "string") fields.push({ target, key, ru: target[key], en });
+      else registerCopy(target[key], en);
+    }
+  }
+  registerCopy({ scenarios, priorities }, english);
+
+  const labels = $$("[data-en]").map(el => ({ el, ru: el.textContent, en: el.dataset.en }));
+  const attributes = ["aria-label", "placeholder", "title"].flatMap(key =>
+    $$("[data-en-" + key + "]").map(el => ({
+      el, key, ru: el.getAttribute(key), en: el.getAttribute("data-en-" + key)
+    }))
+  );
+  const languageButtons = $$("[data-lang]");
+  const titleRU = document.title;
+  const descRU = $('meta[name="description"]').content;
+  let lang = "ru";
+  function tr(ru, en) { return lang === "en" ? en : ru; }
+
+  function setLanguage(next, initial = false) {
+    if (!initial && next === lang) return;
+    lang = next === "en" ? "en" : "ru";
+    if (!initial) {
+      try { localStorage.setItem("ddc-language", lang); } catch { /* Tab only. */ }
+    }
+    document.documentElement.lang = lang;
+    document.title = tr(titleRU, "Start a project — a plan in two steps | DDC");
+    const description = tr(descRU, "Answer two questions for a practical first step. Copy your plan or save it as a PDF without signing up.");
+    for (const meta of $$('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')) meta.content = description;
+    for (const meta of $$('meta[property="og:title"], meta[name="twitter:title"]')) meta.content = document.title;
+    for (const button of languageButtons) button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+    for (const item of fields) item.target[item.key] = item[lang];
+    for (const item of labels) item.el.textContent = item[lang];
+    for (const item of attributes) item.el.setAttribute(item.key, item[lang]);
+    handoffForm.elements._lang.value = lang;
+    handoffForm.elements.subject.value = tr("DDC — предварительный план проекта", "DDC — preliminary project plan");
+    handoffSubmit.textContent = tr("Отправить план ↗", "Send plan ↗");
+    setHandoffError(handoffStatus.dataset.error);
+    renderScenarios();
+    if (!resultStep.hidden && selectedOption) renderResult(true);
+    else if (!questionStep.hidden && scenarioId) startScenario(scenarioId, true);
+    else showStep(1, tr("План проекта", "Project plan"));
+  }
+  let savedLanguage;
+  try { savedLanguage = localStorage.getItem("ddc-language"); } catch { /* Default to Russian. */ }
+  for (const button of languageButtons) button.addEventListener("click", () => setLanguage(button.dataset.lang));
+  setLanguage(savedLanguage, true);
   const params = new URLSearchParams(location.search);
   const requestedScenario = params.get("scenario");
   if (Object.hasOwn(scenarios, requestedScenario)) {

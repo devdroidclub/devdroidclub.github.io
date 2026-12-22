@@ -7,7 +7,8 @@
   document.documentElement.classList.add("js");
 
   const copy = JSON.parse(source.textContent);
-  const saved = localStorage.getItem("ddc-language");
+  let saved;
+  try { saved = localStorage.getItem("ddc-language"); } catch { /* Default to Russian. */ }
   let lang = saved === "en" ? "en" : "ru";
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
   const get = (object, path) => path.split(".").reduce((value, key) => value?.[key], object);
@@ -87,8 +88,21 @@
 
   function setLanguage(next) {
     lang = next === "en" ? "en" : "ru";
-    localStorage.setItem("ddc-language", lang);
+    try { localStorage.setItem("ddc-language", lang); } catch { /* Tab only. */ }
     document.documentElement.lang = lang;
+    const en = lang === "en";
+    const labels = [
+      [".brand", en ? "DDC home" : "DDC — на главную"],
+      ["#mainNav", en ? "Main navigation" : "Основная навигация"],
+      [".language", en ? "Language" : "Язык"],
+      [".breadcrumbs", en ? "Breadcrumbs" : "Хлебные крошки"],
+      [".footer-links", en ? "Footer navigation" : "Навигация в подвале"]
+    ];
+    for (const [selector, label] of labels) {
+      document.querySelector(selector)?.setAttribute("aria-label", label);
+    }
+    const locale = document.querySelector('meta[property="og:locale"]');
+    if (locale) locale.content = en ? "en_GB" : "ru_RU";
     document.title = copy[lang].title;
     document.querySelector('meta[name="description"]').content = copy[lang].description;
     document.querySelector('meta[property="og:title"]').content = copy[lang].title;

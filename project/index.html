@@ -18,7 +18,7 @@
   <meta name="twitter:title" content="Начать проект — предварительный план проекта">
   <meta name="twitter:description" content="Ответьте на два вопроса и узнайте, с чего начать. План можно скопировать или сохранить в PDF без регистрации.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="project.css?v=20261222c">
+  <link rel="stylesheet" href="project.css?v=20261222-en1">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,7 +53,7 @@
       "description": "Ответьте на два вопроса и узнайте, с чего начать. План можно скопировать или сохранить в PDF без регистрации.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any",
-      "inLanguage": "ru",
+      "inLanguage": ["ru", "en"],
       "isPartOf": {
         "@id": "https://devdroidclub.site/#website"
       },
@@ -138,19 +138,25 @@
   <script defer src="/assets/form-protection.js"></script>
 </head>
 <body>
-  <a class="skip" href="#project">Перейти к началу проекта</a>
+  <a class="skip" href="#project" data-en="Skip to the project planner">Перейти к началу проекта</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="../" aria-label="DDC — на главную">
+      <a class="brand" href="../" aria-label="DDC — на главную" data-en-aria-label="DDC home">
         <img src="../assets/ddc-wordmark.svg" alt="d.d.c." width="112" height="39">
       </a>
-      <nav class="site-nav" aria-label="Навигация">
-        <a href="../cases/">Кейсы</a>
-        <a href="../journal/">Журнал</a>
-        <a href="./" aria-current="page">Проект</a>
+      <nav class="site-nav" aria-label="Навигация" data-en-aria-label="Main navigation">
+        <a href="../cases/" data-en="Case studies">Кейсы</a>
+        <a href="../journal/" data-en="Journal">Журнал</a>
+        <a href="./" aria-current="page" data-en="Project">Проект</a>
       </nav>
-      <a class="header-cta" href="../#contact">Обсудить задачу</a>
+      <div class="project-actions">
+        <div class="language" role="group" aria-label="Язык" data-en-aria-label="Language">
+          <button type="button" data-lang="ru" aria-pressed="true" lang="ru">RU</button>
+          <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <a class="header-cta" href="../#contact" data-en="Discuss a project">Обсудить задачу</a>
+      </div>
     </div>
   </header>
 
@@ -159,44 +165,44 @@
       <div class="container">
         <header class="example-plan-head">
           <div>
-            <p class="eyebrow">Пример плана</p>
-            <h2 id="examplePlanTitle" tabindex="-1">Как упростить запись на занятие?</h2>
+            <p class="eyebrow" data-en="Example plan">Пример плана</p>
+            <h2 id="examplePlanTitle" tabindex="-1" data-en="How can we make booking a class easier?">Как упростить запись на занятие?</h2>
           </div>
-          <button class="secondary-action" id="exampleClose" type="button">Закрыть пример ×</button>
+          <button class="secondary-action" id="exampleClose" type="button" data-en="Close example ×">Закрыть пример ×</button>
         </header>
-        <p class="example-summary">Улучшить сайт или сервис · Клиентам трудно оформить заказ или записаться</p>
+        <p class="example-summary" data-en="Improve a website or service · Customers struggle to order or book">Улучшить сайт или сервис · Клиентам трудно оформить заказ или записаться</p>
         <div class="example-action-grid">
           <article>
-            <span>Задача</span>
-            <p>Родители открывают расписание с телефона, но звонят администратору, чтобы записать ребёнка.</p>
+            <span data-en="The task">Задача</span>
+            <p data-en="Parents check the timetable on their phones but call the administrator to book a class for their child.">Родители открывают расписание с телефона, но звонят администратору, чтобы записать ребёнка.</p>
           </article>
           <article>
-            <span>Первый шаг</span>
-            <p>Попросите одного из родителей пройти запись с телефона. Отметьте, где пришлось искать подсказку или звонить.</p>
+            <span data-en="First step">Первый шаг</span>
+            <p data-en="Ask a parent to try booking on their phone. Note where they look for help or reach for the phone to call.">Попросите одного из родителей пройти запись с телефона. Отметьте, где пришлось искать подсказку или звонить.</p>
           </article>
         </div>
-        <p class="example-verdict"><strong>Что дальше.</strong> Если родители не понимают, какую группу выбрать, добавьте возраст и уровень подготовки рядом с расписанием. Если группу выбирают, а записаться не получается, проверьте форму на том же телефоне.</p>
-        <p class="example-note">Это пример. Ваши ответы сохранятся, когда вы его закроете.</p>
+        <p class="example-verdict"><strong data-en="What next?">Что дальше.</strong> <span data-en="If parents can’t tell which group to choose, add age and experience requirements next to the timetable. If they can choose a group but can’t book, test the form on the same phone.">Если родители не понимают, какую группу выбрать, добавьте возраст и уровень подготовки рядом с расписанием. Если группу выбирают, а записаться не получается, проверьте форму на том же телефоне.</span></p>
+        <p class="example-note" data-en="This is an example. Closing it keeps your answers intact.">Это пример. Ваши ответы сохранятся, когда вы его закроете.</p>
       </div>
     </dialog>
 
     <section class="tool-section" id="project" aria-labelledby="hero-title">
       <div class="container project-layout">
         <header class="hero">
-          <h1 id="hero-title">С чего начать <em>ваш проект?</em></h1>
-          <p class="hero-lead">Ответьте на два вопроса. Покажем на примере, что можно сделать уже сейчас.</p>
+          <h1 id="hero-title"><span data-en="Where should your">С чего начать</span> <em data-en="project start?">ваш проект?</em></h1>
+          <p class="hero-lead" data-en="Answer two questions. Get a first step and a practical example you can try today.">Ответьте на два вопроса. Покажем на примере, что можно сделать уже сейчас.</p>
           <div class="hero-actions">
-            <button type="button" class="hero-cases-link" id="exampleOpen" aria-haspopup="dialog" aria-controls="examplePlan">Посмотреть пример <span aria-hidden="true">↗</span></button>
-            <p>PDF без регистрации</p>
+            <button type="button" class="hero-cases-link" id="exampleOpen" aria-haspopup="dialog" aria-controls="examplePlan"><span data-en="See an example">Посмотреть пример</span> <span aria-hidden="true">↗</span></button>
+            <p data-en="PDF without signing up">PDF без регистрации</p>
           </div>
         </header>
         <div class="tool-shell">
           <div class="progress">
             <div class="progress-copy">
-              <p id="progressLabel">Начало</p>
-              <p id="progressValue">Вопрос 1 из 2</p>
+              <p id="progressLabel" data-en="Start">Начало</p>
+              <p id="progressValue" data-en="Question 1 of 2">Вопрос 1 из 2</p>
             </div>
-            <div class="progress-track" role="progressbar" aria-label="Прогресс проекта" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1">
+            <div class="progress-track" role="progressbar" aria-label="Прогресс проекта" data-en-aria-label="Project progress" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1">
               <span id="progressFill"></span>
             </div>
           </div>
@@ -204,18 +210,18 @@
           <div class="tool-layout">
             <div class="tool-stage">
               <section class="scenario-step" id="scenarioStep" aria-labelledby="scenarioTitle">
-                <h2 id="scenarioTitle" tabindex="-1">Что хотите сделать?</h2>
+                <h2 id="scenarioTitle" tabindex="-1" data-en="What would you like to do?">Что хотите сделать?</h2>
                 <div class="scenario-grid" id="scenarioGrid"></div>
               </section>
 
               <section class="question-step" id="questionStep" hidden aria-labelledby="questionTitle">
                 <div class="question-nav">
                   <button class="back-button" id="backButton" type="button">
-                    <span aria-hidden="true">←</span> Назад
+                    <span aria-hidden="true">←</span> <span data-en="Back">Назад</span>
                   </button>
                 </div>
-                <h2 id="questionTitle" tabindex="-1">Какая ситуация ближе к вашей?</h2>
-                <p class="choice-hint">Нажмите на ответ, и план откроется.</p>
+                <h2 id="questionTitle" tabindex="-1" data-en="Which situation sounds familiar?">Какая ситуация ближе к вашей?</h2>
+                <p class="choice-hint" data-en="Choose one answer to see your plan.">Нажмите на ответ, и план откроется.</p>
                 <div class="choice-list ym-hide-content ym-disable-keys" id="choiceList"></div>
               </section>
 
@@ -223,61 +229,61 @@
                 <article class="result-document" id="resultDocument">
                   <header class="print-header" aria-hidden="true">
                     <img src="../assets/ddc-wordmark.svg" alt="" width="118" height="41">
-                    <span>План проекта / DDC</span>
+                    <span data-en="Project plan / DDC">План проекта / DDC</span>
                   </header>
-                  <nav class="plan-nav no-print" aria-label="Ваш план">
-                    <button class="back-button" id="editAnswersButton" type="button">← Изменить ответ</button>
-                    <button class="secondary-action" id="resultCopyTop" type="button" aria-label="Скопировать план">Скопировать</button>
-                    <button class="primary-action" id="resultPrintTop" type="button" aria-label="Сохранить план в PDF" title="В окне печати выберите «Сохранить как PDF»">PDF <span aria-hidden="true">↓</span></button>
+                  <nav class="plan-nav no-print" aria-label="Ваш план" data-en-aria-label="Your plan">
+                    <button class="back-button" id="editAnswersButton" type="button" data-en="← Edit answer">← Изменить ответ</button>
+                    <button class="secondary-action" id="resultCopyTop" type="button" aria-label="Скопировать план" data-en-aria-label="Copy plan" data-en="Copy">Скопировать</button>
+                    <button class="primary-action" id="resultPrintTop" type="button" aria-label="Сохранить план в PDF" data-en-aria-label="Save plan as PDF" title="В окне печати выберите «Сохранить как PDF»" data-en-title="Select Save as PDF in the print dialog">PDF <span aria-hidden="true">↓</span></button>
                     <p id="resultActionFeedback" role="status"></p>
                   </nav>
                   <p id="printedContext" class="print-details"></p>
                   <div class="plan-opening">
                     <header class="brief-header">
-                      <p class="eyebrow"><span class="no-print">Первый шаг / <span id="briefContext"></span></span><span class="print-details">Первый шаг</span></p>
+                      <p class="eyebrow"><span class="no-print"><span data-en="First step /">Первый шаг /</span> <span id="briefContext"></span></span><span class="print-details" data-en="First step">Первый шаг</span></p>
                       <h2 id="resultTitle" tabindex="-1"></h2>
                       <p id="nextAction"></p>
                       <div id="goalBlock" class="brief-quote" hidden>
-                        <p class="eyebrow">Ваша задача</p>
+                        <p class="eyebrow" data-en="Your task">Ваша задача</p>
                         <p id="resultGoal"></p>
                       </div>
                       <div class="brief-quote" id="priorityBlock" hidden>
-                        <p class="eyebrow">Ваша цель</p>
+                        <p class="eyebrow" data-en="Your goal">Ваша цель</p>
                         <p id="priorityValue"></p>
                       </div>
-                      <button class="primary-action no-print" id="chapterOpen" type="button" aria-controls="chapter" aria-expanded="false" hidden>Составить инструкцию →</button>
+                      <button class="primary-action no-print" id="chapterOpen" type="button" aria-controls="chapter" aria-expanded="false" hidden data-en="Create a guide →">Составить инструкцию →</button>
                     </header>
                     <section class="plan-example" aria-labelledby="sampleLabel">
-                      <h3 class="eyebrow" id="sampleLabel">Например</h3>
+                      <h3 class="eyebrow" id="sampleLabel" data-en="Example">Например</h3>
                       <p id="sampleText"></p>
                     </section>
                   </div>
                   <section id="chapter" class="chapter no-print" hidden aria-labelledby="chapterTitle">
                     <form id="chapterForm" class="chapter-fields ym-disable-keys">
-                      <h3 id="chapterTitle" tabindex="-1">Ваша инструкция</h3>
-                      <label class="field"><span>Вопрос сотрудника</span>
-                        <textarea rows="2" maxlength="180" required id="chapterQuestion" placeholder="Где найти статус заказа?"></textarea>
+                      <h3 id="chapterTitle" tabindex="-1" data-en="Your guide">Ваша инструкция</h3>
+                      <label class="field"><span data-en="A colleague’s question">Вопрос сотрудника</span>
+                        <textarea rows="2" maxlength="180" required id="chapterQuestion" placeholder="Где найти статус заказа?" data-en-placeholder="Where can I check an order’s status?"></textarea>
                       </label>
-                      <label class="field"><span>Что сделать</span>
-                        <textarea rows="3" maxlength="450" required id="chapterAction" placeholder="Откройте «Заказы» и введите номер из письма."></textarea>
+                      <label class="field"><span data-en="What to do">Что сделать</span>
+                        <textarea rows="3" maxlength="450" required id="chapterAction" placeholder="Откройте «Заказы» и введите номер из письма." data-en-placeholder="Open Orders and enter the reference from the email."></textarea>
                       </label>
-                      <label class="field"><span>Как проверить результат</span>
-                        <textarea rows="2" maxlength="240" required id="chapterCheck" placeholder="Сверьте номер заказа и дату последнего изменения."></textarea>
+                      <label class="field"><span data-en="How to check the result">Как проверить результат</span>
+                        <textarea rows="2" maxlength="240" required id="chapterCheck" placeholder="Сверьте номер заказа и дату последнего изменения." data-en-placeholder="Check the order number and the last update date."></textarea>
                       </label>
                       <div class="plan-actions">
-                        <button class="primary-action" type="submit">Собрать инструкцию <span aria-hidden="true">→</span></button>
-                        <button class="back-button" id="chapterClose" type="button">Свернуть</button>
+                        <button class="primary-action" type="submit"><span data-en="Create guide">Собрать инструкцию</span> <span aria-hidden="true">→</span></button>
+                        <button class="back-button" id="chapterClose" type="button" data-en="Close">Свернуть</button>
                       </div>
                     </form>
                     <div class="chapter-preview" id="chapterPreview" hidden>
-                      <p class="eyebrow">Инструкция готова</p>
+                      <p class="eyebrow" data-en="Your guide is ready">Инструкция готова</p>
                       <h3 id="chapterHeading" tabindex="-1"></h3>
                       <p id="chapterBody"></p>
-                      <p class="eyebrow">Как проверить</p>
+                      <p class="eyebrow" data-en="How to check">Как проверить</p>
                       <p id="chapterTest"></p>
                       <div class="plan-actions">
-                        <button type="button" class="primary-action" id="copyChapter">Скопировать инструкцию</button>
-                        <button type="button" class="back-button" id="chapterEdit">Исправить</button>
+                        <button type="button" class="primary-action" id="copyChapter" data-en="Copy guide">Скопировать инструкцию</button>
+                        <button type="button" class="back-button" id="chapterEdit" data-en="Edit">Исправить</button>
                       </div>
                       <p id="chapterFeedback" role="status"></p>
                     </div>
@@ -287,80 +293,80 @@
                     <p id="printedReason"></p>
                   </div>
                   <section class="brief-decision" aria-labelledby="routesTitle">
-                    <h3 id="routesTitle" tabindex="-1">Что дальше?</h3>
-                    <p id="outcomeHint" class="no-print">Можно ничего не выбирать. Оба варианта сохранятся в плане.</p>
+                    <h3 id="routesTitle" tabindex="-1" data-en="What next?">Что дальше?</h3>
+                    <p id="outcomeHint" class="no-print" data-en="Both options will stay in the plan unless you choose one.">Можно ничего не выбирать. Оба варианта сохранятся в плане.</p>
                     <div id="briefRoutes" class="route-options" role="group" aria-labelledby="routesTitle" aria-describedby="outcomeHint"></div>
                     <div class="plan-outcome" id="outcome" hidden>
                       <div role="status" aria-atomic="true">
-                        <p class="eyebrow">Как понять, что получилось</p>
+                        <p class="eyebrow" data-en="How to tell it worked">Как понять, что получилось</p>
                         <p id="outcomeCheck"></p>
                       </div>
                       <button class="back-button no-print" type="button" id="outcomeEdit" hidden></button>
                     </div>
                   </section>
                   <details id="noteEditor" class="brief-note no-print">
-                    <summary>Добавить детали к плану</summary>
+                    <summary data-en="Add details to your plan">Добавить детали к плану</summary>
                     <label class="field" for="goalInput">
-                      <span>Ваша задача</span>
+                      <span data-en="Your task">Ваша задача</span>
                       <textarea id="goalInput" class="ym-disable-keys" rows="2" maxlength="500"></textarea>
                     </label>
                     <label class="field" for="briefNote">
                       <span id="notePrompt"></span>
-                      <textarea id="briefNote" class="ym-disable-keys" rows="2" maxlength="500" placeholder="Заметка для себя или коллеги"></textarea>
+                      <textarea id="briefNote" class="ym-disable-keys" rows="2" maxlength="500" placeholder="Заметка для себя или коллеги" data-en-placeholder="A note for yourself or a colleague"></textarea>
                     </label>
-                    <p>Ваш текст попадёт в PDF, копию плана и заявку, если решите её отправить.</p>
+                    <p data-en="Your text will appear in the PDF, the copied plan and the enquiry if you send it.">Ваш текст попадёт в PDF, копию плана и заявку, если решите её отправить.</p>
                   </details>
                   <details class="brief-note no-print" id="teamTask">
-                    <summary>Задание для коллеги</summary>
+                    <summary data-en="Task for a colleague">Задание для коллеги</summary>
                     <label class="field" for="prioritySelect">
-                      <span>Что особенно важно?</span>
+                      <span data-en="What matters most?">Что особенно важно?</span>
                       <select id="prioritySelect" class="ym-disable-keys"></select>
                     </label>
                     <p id="taskText"></p>
                     <p id="priorityTask" role="status" hidden></p>
-                    <button class="back-button" id="copyTask" type="button">Скопировать задание</button>
+                    <button class="back-button" id="copyTask" type="button" data-en="Copy task">Скопировать задание</button>
                     <p id="taskFeedback" role="status"></p>
                   </details>
                   <details class="brief-note plan-context no-print">
-                    <summary>Почему стоит начать с этого?</summary>
+                    <summary data-en="Why start here?">Почему стоит начать с этого?</summary>
                     <h3 id="decisionTitle"></h3>
                     <p id="briefReason"></p>
                   </details>
-                  <div class="print-details print-task"><h3>Задание для коллеги</h3><p id="printedTask"></p></div>
+                  <div class="print-details print-task"><h3 data-en="Task for a colleague">Задание для коллеги</h3><p id="printedTask"></p></div>
                   <div id="planFinish" class="plan-finish no-print">
                     <div class="plan-actions">
-                      <button class="primary-action" id="resultPrint" type="button">Сохранить PDF <span aria-hidden="true">↓</span></button>
-                      <button class="secondary-action" id="resultCopy" type="button">Скопировать план</button>
+                      <button class="primary-action" id="resultPrint" type="button"><span data-en="Save as PDF">Сохранить PDF</span> <span aria-hidden="true">↓</span></button>
+                      <button class="secondary-action" id="resultCopy" type="button" data-en="Copy plan">Скопировать план</button>
                     </div>
-                    <button class="back-button" id="restartButton" type="button">Начать заново</button>
+                    <button class="back-button" id="restartButton" type="button" data-en="Start over">Начать заново</button>
                     <p id="finishFeedback" role="status"></p>
                   </div>
-                  <aside class="brief-reference no-print" aria-label="По теме">
+                  <aside class="brief-reference no-print" aria-label="По теме" data-en-aria-label="Related reading">
                     <img id="practiceImage" alt="" width="160" height="100" loading="lazy" hidden>
                     <div><p class="eyebrow" id="practiceLabel"></p>
-                      <nav class="result-links" aria-label="Материалы DDC">
+                      <nav class="result-links" aria-label="Материалы DDC" data-en-aria-label="DDC resources">
                         <a id="caseLink" target="_blank" rel="noopener"></a><a id="articleLink" target="_blank" rel="noopener"></a>
                       </nav>
                     </div>
                   </aside>
                   <div class="print-end">
                     <section id="chapterPrint" class="chapter-print" hidden>
-                      <h3>Инструкция / 01</h3>
+                      <h3 data-en="Guide / 01">Инструкция / 01</h3>
                       <p></p>
                     </section>
                     <p id="printedNote" class="brief-print-note" hidden></p>
-                    <footer class="print-footer"><span>DDC / Студия цифровых продуктов</span><span>devdroidclub.site/project</span></footer>
+                    <footer class="print-footer"><span data-en="DDC / Digital Product Studio">DDC / Студия цифровых продуктов</span><span>devdroidclub.site/project</span></footer>
                   </div>
                 </article>
 
                 <details class="handoff-toggle no-print" id="handoff">
-                  <summary>Обсудить план с DDC <span aria-hidden="true"></span></summary>
+                  <summary><span data-en="Discuss this plan with DDC">Обсудить план с DDC</span> <span aria-hidden="true"></span></summary>
                   <div class="handoff">
                     <div class="handoff-copy ym-hide-content">
-                      <h3>Куда вам ответить?</h3>
-                      <p>Вместе с заявкой отправим план и ваши заметки.</p>
+                      <h3 data-en="Where should we reply?">Куда вам ответить?</h3>
+                      <p data-en="We’ll include your plan and notes with your enquiry.">Вместе с заявкой отправим план и ваши заметки.</p>
                       <details class="plan-preview">
-                        <summary>Что получит DDC?</summary>
+                        <summary data-en="What will DDC receive?">Что получит DDC?</summary>
                         <p id="handoffPreview"></p>
                       </details>
                     </div>
@@ -375,21 +381,21 @@
                       <textarea id="handoffSummary" name="project_summary" hidden></textarea>
                       <div class="field-grid">
                         <label class="field">
-                          <span>Имя</span>
+                          <span data-en="Name">Имя</span>
                           <input name="name" autocomplete="name">
                         </label>
                         <label class="field">
-                          <span>Почта <b>обязательно</b></span>
+                          <span><span data-en="Email">Почта</span> <b data-en="required">обязательно</b></span>
                           <input name="email" type="email" autocomplete="email" required>
                         </label>
                       </div>
                       <label class="field">
-                        <span>Комментарий для DDC</span>
-                        <textarea name="comment" rows="3" placeholder="Необязательно"></textarea>
+                        <span data-en="Message for DDC">Комментарий для DDC</span>
+                        <textarea name="comment" rows="3" placeholder="Необязательно" data-en-placeholder="Optional"></textarea>
                       </label>
                       <label class="consent">
                         <input name="consent" type="checkbox" required>
-                        <span>Согласен на обработку данных и защиту от спама по <a href="../?privacy=1#privacy" target="_blank" rel="noopener">политике</a>. <b>обязательно</b></span>
+                        <span><span data-en="I agree to data processing and spam protection as described in the">Согласен на обработку данных и защиту от спама по</span> <a href="../?privacy=1#privacy" target="_blank" rel="noopener" data-en="privacy policy">политике</a>. <b data-en="required">обязательно</b></span>
                       </label>
                       <div class="honeypot" aria-hidden="true">
                         <label>Leave this field empty <input name="botcheck" tabindex="-1" autocomplete="off"></label>
@@ -397,18 +403,18 @@
                       <div class="spam-check" hidden tabindex="-1">
                         <div data-turnstile></div>
                         <p role="status"></p>
-                        <button type="button" hidden>Повторить проверку</button>
-                        <a href="https://t.me/stasivstas" target="_blank" rel="noopener">Написать в Telegram</a>
+                        <button type="button" hidden data-en="Retry check">Повторить проверку</button>
+                        <a href="https://t.me/stasivstas" target="_blank" rel="noopener" data-en="Message us on Telegram">Написать в Telegram</a>
                       </div>
                       <noscript>Для проверки на спам нужен JavaScript. Можно <a href="https://t.me/stasivstas">написать в Telegram</a>.</noscript>
-                      <button class="primary-action" id="handoffSubmit" type="submit">Отправить план <span aria-hidden="true">↗</span></button>
+                      <button class="primary-action" id="handoffSubmit" type="submit"><span data-en="Send plan">Отправить план</span> <span aria-hidden="true">↗</span></button>
                       <p class="form-status" id="handoffStatus" role="alert" aria-live="assertive" tabindex="-1"></p>
                     </form>
                     <div class="handoff-success" id="handoffSuccess" hidden tabindex="-1" role="status" aria-live="polite">
                       <span class="success-check" aria-hidden="true">✓</span>
                       <div>
-                        <h4>План отправлен.</h4>
-                        <p>Мы прочитаем план и ответим на вашу почту.</p>
+                        <h4 data-en="Plan sent.">План отправлен.</h4>
+                        <p data-en="We’ll review your plan and reply by email.">Мы прочитаем план и ответим на вашу почту.</p>
                       </div>
                     </div>
                   </div>
@@ -425,29 +431,29 @@
       <div class="container">
         <section class="faq-block" aria-labelledby="faq-title">
           <header>
-            <p class="eyebrow">Частые вопросы</p>
-            <h2 id="faq-title">О плане</h2>
+            <p class="eyebrow" data-en="Frequently asked questions">Частые вопросы</p>
+            <h2 id="faq-title" data-en="About the plan">О плане</h2>
           </header>
           <div class="faq-list">
             <details>
-              <summary>Что будет в плане?</summary>
-              <p>Первый шаг, пример и подсказки, что делать дальше. Можно добавить свои заметки или подготовить задание для коллеги.</p>
+              <summary data-en="What does the plan include?">Что будет в плане?</summary>
+              <p data-en="A first step, an example and suggestions for what to do next. You can add notes or prepare a task for a colleague.">Первый шаг, пример и подсказки, что делать дальше. Можно добавить свои заметки или подготовить задание для коллеги.</p>
             </details>
             <details>
-              <summary>Нужно оставлять почту?</summary>
-              <p>Нет. Почта нужна, только если хотите получить ответ от DDC.</p>
+              <summary data-en="Do I need to leave my email?">Нужно оставлять почту?</summary>
+              <p data-en="No. We only need your email if you want a reply from DDC.">Нет. Почта нужна, только если хотите получить ответ от DDC.</p>
             </details>
             <details>
-              <summary>Как сохранить план?</summary>
-              <p>Нажмите «Скопировать» или «PDF». В окне печати выберите «Сохранить как PDF». Если обновить страницу, ответы сотрутся.</p>
+              <summary data-en="How do I save the plan?">Как сохранить план?</summary>
+              <p data-en="Choose Copy or PDF. In the print dialog, select Save as PDF. Reloading the page clears your answers.">Нажмите «Скопировать» или «PDF». В окне печати выберите «Сохранить как PDF». Если обновить страницу, ответы сотрутся.</p>
             </details>
             <details>
-              <summary>Как изменить ответ?</summary>
-              <p>Нажмите «Изменить ответ». Чтобы выбрать другую задачу, нажмите «Назад» ещё раз.</p>
+              <summary data-en="Can I change my answer?">Как изменить ответ?</summary>
+              <p data-en="Choose Edit answer. To change the task, select Back once more.">Нажмите «Изменить ответ». Чтобы выбрать другую задачу, нажмите «Назад» ещё раз.</p>
             </details>
             <details>
-              <summary>Кто увидит ответы?</summary>
-              <p>До отправки они остаются в этой вкладке. DDC получит план, заметки и контакты, только если вы дадите согласие и отправите заявку.</p>
+              <summary data-en="Who can see my answers?">Кто увидит ответы?</summary>
+              <p data-en="Your answers stay in this tab until you send them. DDC only receives your plan, notes and contact details if you give consent and submit the form.">До отправки они остаются в этой вкладке. DDC получит план, заметки и контакты, только если вы дадите согласие и отправите заявку.</p>
             </details>
           </div>
         </section>
@@ -462,20 +468,634 @@
   <footer class="site-footer inverse">
     <div class="container">
       <div class="footer-inner">
-        <a href="../" aria-label="DDC — на главную"><img src="../assets/ddc-wordmark.svg" alt="d.d.c." width="132" height="46"></a>
-        <nav aria-label="Навигация в подвале">
-          <a href="../cases/">Кейсы</a>
-          <a href="../journal/">Журнал</a>
-          <a href="../#contact">Контакты</a>
+        <a href="../" aria-label="DDC — на главную" data-en-aria-label="DDC home"><img src="../assets/ddc-wordmark.svg" alt="d.d.c." width="132" height="46"></a>
+        <nav aria-label="Навигация в подвале" data-en-aria-label="Footer navigation">
+          <a href="../cases/" data-en="Case studies">Кейсы</a>
+          <a href="../journal/" data-en="Journal">Журнал</a>
+          <a href="../#contact" data-en="Contact">Контакты</a>
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>План предварительный. Сроки и стоимость обсудим отдельно.</span>
+        <span data-en="This is a preliminary plan. We’ll discuss timing and costs separately.">План предварительный. Сроки и стоимость обсудим отдельно.</span>
         <span>© 2026 Dev Droid Club</span>
       </div>
     </div>
   </footer>
 
-  <script src="project.js?v=20261222c"></script>
+  <script type="application/json" id="project-en">
+{
+  "scenarios": {
+    "launch": {
+      "title": "Start from scratch",
+      "description": "A brand, website or app",
+      "question": "Where are you starting from?",
+      "placeholder": "We want guests to book a table without calling.",
+      "caseLabel": "Vokrug Doma case study",
+      "articleLabel": "From prototype to product",
+      "options": [
+        {
+          "label": "We need a logo and a landing page",
+          "title": "Describe your business in one sentence",
+          "action": "Say what you do and who it’s for. Choose a photo that shows the work clearly.",
+          "example": "A gate manufacturer could show a finished driveway, its logo and a “Get a quote” button on the first screen.",
+          "decision": "What should visitors understand at a glance?",
+          "reason": "The name and photo should help visitors tell what you offer and whether it suits them.",
+          "assignment": "Choose a photo and describe the person this work is for. Ask a customer what they think they can order on the page.",
+          "prompt": "What is the company called and what does it offer?",
+          "routes": [
+            {
+              "signal": "The customer understood right away",
+              "action": "Put the logo, photo and one button on the first screen.",
+              "check": "The customer can describe the service and show how to enquire."
+            },
+            {
+              "signal": "It needed an explanation",
+              "action": "Name the specific service and show the page to someone else.",
+              "check": "They understand what they can order without help."
+            }
+          ]
+        },
+        {
+          "label": "We have an idea",
+          "title": "Find out how people manage today",
+          "action": "Ask a potential customer to show how they last placed an order or booked a service. Where did it get awkward?",
+          "example": "To book a table, a guest has to call and wait for an answer.",
+          "decision": "What belongs in the first version?",
+          "reason": "The first version should make the most time-consuming step easier. Find that step before building.",
+          "assignment": "Find out how someone does the task today, what slows them down and what they wish were easier. Bring one example.",
+          "prompt": "How does the person get the result today?",
+          "routes": [
+            {
+              "signal": "There is a specific problem",
+              "action": "Sketch a simpler way to do that step. Let the person try it.",
+              "check": "They reach the result in the mockup without help."
+            },
+            {
+              "signal": "There is no recent example",
+              "action": "Find someone who did the task recently. Ask what took longest.",
+              "check": "You have a recent example of time or money lost."
+            }
+          ]
+        },
+        {
+          "label": "We have a wish list",
+          "title": "Choose one task for launch",
+          "action": "Pick the main thing a customer needs to do. Remove features one by one and see which ones they can do without.",
+          "example": "Booking a class takes a time slot and a way to contact the customer. Attendance history can wait.",
+          "decision": "What must be ready at launch?",
+          "reason": "If people can get the result without a feature, you can postpone it and check demand later.",
+          "assignment": "Choose one customer task. Remove one feature at a time and record where the customer can no longer finish.",
+          "prompt": "What should someone be able to finish in the first version?",
+          "routes": [
+            {
+              "signal": "The task depends on this feature",
+              "action": "Include it in the first mockup and test the whole journey.",
+              "check": "The person can finish the task with the feature in place."
+            },
+            {
+              "signal": "The task works without it",
+              "action": "Postpone it and agree what would justify bringing it back.",
+              "check": "The customer can finish without it."
+            }
+          ]
+        },
+        {
+          "label": "We have a mockup",
+          "title": "Let someone try the mockup",
+          "action": "Ask a potential customer to complete one task. Watch where they get stuck without telling them what to tap.",
+          "example": "Ask someone to book a class on Saturday. Can they choose a time and tell if the booking went through?",
+          "decision": "Is it ready to build?",
+          "reason": "A confusing screen is easier to fix before development. A short test will show where it needs work.",
+          "assignment": "Give someone the mockup and one task. Note where they stop or ask what to do next.",
+          "prompt": "Where did they need help?",
+          "routes": [
+            {
+              "signal": "They finished on their own",
+              "action": "Show the developer how they did it. Repeat the test before launch.",
+              "check": "The team can repeat the example in the working product."
+            },
+            {
+              "signal": "They needed an explanation",
+              "action": "Change the wording or the step that caused trouble and try again.",
+              "check": "A new participant can finish without a hint."
+            }
+          ]
+        }
+      ],
+      "fallback": {
+        "label": "We’re not sure yet",
+        "title": "Start with one person",
+        "action": "Think of someone who could use this service. Ask when they last faced the problem and how they handled it.",
+        "example": "Ask how the customer made their last booking before suggesting an app.",
+        "decision": "Which example should we start with?",
+        "reason": "A real situation helps identify who needs the product and what it could change.",
+        "assignment": "Find someone who might use the service. Ask when they last had this problem and how they solved it.",
+        "prompt": "Who would use the product, and when?",
+        "routes": [
+          {
+            "signal": "You know who had the problem",
+            "action": "Discuss their most recent example and write down the outcome they wanted.",
+            "check": "The person recognises the situation and the outcome."
+          },
+          {
+            "signal": "The audience is still unclear",
+            "action": "Pick one likely user and find someone to ask about the task.",
+            "check": "A potential user can give an example from their own work."
+          }
+        ]
+      }
+    },
+    "evolve": {
+      "title": "Improve a website or service",
+      "description": "Make it easier to book or order",
+      "question": "What’s getting in the way?",
+      "placeholder": "Parents check the timetable online but have to call to book.",
+      "caseLabel": "Arena Solntsevo case study",
+      "articleLabel": "How to describe a task",
+      "options": [
+        {
+          "label": "Customers struggle to order or book",
+          "title": "Watch where a customer stops",
+          "action": "Ask someone to repeat the process on their phone. Note the first moment they need help.",
+          "example": "A parent finds the timetable but has to call to ask which group takes beginners.",
+          "decision": "Where does the customer need help?",
+          "reason": "One confusing step can make the whole site feel difficult. Seeing where it happens tells you how much needs to change.",
+          "assignment": "Ask a customer to book on their phone. Note where they needed help and what they expected to happen.",
+          "prompt": "What were they trying to do and where did they stop?",
+          "routes": [
+            {
+              "signal": "They can’t tell what to choose",
+              "action": "Add the missing information next to the options and test with another customer.",
+              "check": "They can make the choice on their own."
+            },
+            {
+              "signal": "The choice is clear, but the service fails",
+              "action": "Repeat the problem on the same device. Give the developer the steps, a screenshot and the expected result.",
+              "check": "The team can reproduce the issue and check the fix."
+            }
+          ]
+        },
+        {
+          "label": "Even minor changes take too long",
+          "title": "Review the last change",
+          "action": "Pick a recent change. How long did the work take, and how long did the team wait for a reply?",
+          "example": "Editing a price takes five minutes. Approval takes two days. Start with approval.",
+          "decision": "What slows down changes?",
+          "reason": "Waiting for a decision and fixing code can take equally long. Each needs a different remedy.",
+          "assignment": "Show a recent change that took longer than expected. Where did we wait for a decision, and where did the code slow us down?",
+          "prompt": "Which stage took the most time?",
+          "routes": [
+            {
+              "signal": "Approval took longest",
+              "action": "Find out who decides and what they needed to respond.",
+              "check": "The next request reaches the right person with all the details."
+            },
+            {
+              "signal": "A technical dependency got in the way",
+              "action": "Find out what else had to change. Try making the edit on its own in a test copy.",
+              "check": "The change works without disrupting nearby features."
+            }
+          ]
+        },
+        {
+          "label": "We need a new feature",
+          "title": "Find out what customers want to do",
+          "action": "Ask how they manage without the feature. They may already have the right tool but struggle to find it.",
+          "example": "Someone asks for an account area to repeat a previous order. A link in the confirmation email might be enough.",
+          "decision": "Is a new feature necessary?",
+          "reason": "The existing product may already solve part of the problem behind the request.",
+          "assignment": "Find a recent feature request. Show what the customer wanted, what they do today and where they get stuck.",
+          "prompt": "What customer request led to the idea?",
+          "routes": [
+            {
+              "signal": "It’s possible already",
+              "action": "Make the existing option easier to find and test it with the customer.",
+              "check": "The customer can find the action without help."
+            },
+            {
+              "signal": "There is no way to do it",
+              "action": "Sketch how it might work and show the customer.",
+              "check": "They confirm the proposed steps solve their problem."
+            }
+          ]
+        }
+      ],
+      "fallback": {
+        "label": "We’re not sure yet",
+        "title": "Open a recent support enquiry",
+        "action": "Repeat the customer’s steps. Note the first difference between what happened and what they expected.",
+        "example": "A customer didn’t get a confirmation. Check whether the administrator received the request.",
+        "decision": "What should we improve first?",
+        "reason": "A real enquiry gives the team a starting point for choosing priorities.",
+        "assignment": "Pick a recent enquiry and repeat the customer’s steps. Record the first unexpected result and the conditions in which it happened.",
+        "prompt": "Which enquiry should we look at first?",
+        "routes": [
+          {
+            "signal": "You can reproduce the problem",
+            "action": "Write down the steps and the expected outcome. Discuss a specific fix.",
+            "check": "The issue is clear enough for someone else to reproduce."
+          },
+          {
+            "signal": "Everything works on your device",
+            "action": "Ask which device and data the customer used and when the problem occurred.",
+            "check": "You can describe the conditions that trigger the problem."
+          }
+        ]
+      }
+    },
+    "automation": {
+      "title": "Reduce manual work",
+      "description": "Enquiries, reports and customer replies",
+      "question": "Which situation sounds familiar?",
+      "placeholder": "Every Friday a manager combines three spreadsheets by hand.",
+      "caseLabel": "How Arena updates its timetable from Excel",
+      "articleLabel": "When simple rules are enough",
+      "options": [
+        {
+          "label": "We want to speed up repetitive tasks",
+          "title": "Find the slowest step",
+          "action": "Pick a routine task. List the steps and time each one.",
+          "example": "Gathering figures from several files might take longer than writing the report. Start there.",
+          "decision": "Which step is worth automating?",
+          "reason": "Automation can save time on repeated work. First check which steps follow the same rule each time.",
+          "assignment": "Take a recent example. Record the steps, the time each takes and where someone makes a decision. Compare with another example.",
+          "prompt": "Which step does the team repeat most often?",
+          "routes": [
+            {
+              "signal": "The same rule applies every time",
+              "action": "Try it on a copy of the data and compare with the manual result.",
+              "check": "The automatic and manual results match for the same example."
+            },
+            {
+              "signal": "Someone has to decide each time",
+              "action": "Prepare the data or a draft and leave the decision to a person.",
+              "check": "The person can decide faster and correct the draft."
+            }
+          ]
+        },
+        {
+          "label": "We copy data between systems",
+          "title": "Compare an email with the customer record",
+          "action": "Mark the details that staff copy from the email unchanged. Start with those.",
+          "example": "A phone number can be copied as it is. An address may need checking with the customer.",
+          "decision": "Which fields can move automatically?",
+          "reason": "One record can show which fields need no manual entry before you connect the entire systems.",
+          "assignment": "Send a sample without personal details. Name both systems and show what the field looks like before and after the transfer.",
+          "prompt": "Which field moves between which systems?",
+          "routes": [
+            {
+              "signal": "The value stays the same",
+              "action": "Try transferring these details automatically on one test enquiry.",
+              "check": "All the required fields match in both systems."
+            },
+            {
+              "signal": "Some details need checking",
+              "action": "Show what a member of staff corrects. Leave that part with them for now.",
+              "check": "The team knows what to fix and when to ask for help."
+            }
+          ]
+        },
+        {
+          "label": "We want AI to help answer customers",
+          "title": "Test AI on a familiar question",
+          "action": "Take a question you have already answered. Remove personal details. Give the assistant an approved guide and ask for a draft that cites the relevant passage.",
+          "example": "If the guide lacks a delivery date, the assistant should ask for clarification. A person reviews the reply before sending.",
+          "decision": "What can the assistant do on its own?",
+          "reason": "A closed ticket lets you compare the draft with a verified answer without putting a customer at risk.",
+          "assignment": "Check each claim against the guide. Remove one key fact and see whether the assistant asks for clarification.",
+          "prompt": "When should the assistant stop and involve a person?",
+          "routes": [
+            {
+              "signal": "The answer is accurate and flags gaps",
+              "action": "Try other tickets, including unusual ones. Keep a person in charge of review.",
+              "check": "Staff can see the sources and edit the reply before sending."
+            },
+            {
+              "signal": "The assistant invents details",
+              "action": "Limit AI to finding the relevant passages. Let a person write the reply.",
+              "check": "When information is missing, the assistant identifies the gap and passes the question to a person."
+            }
+          ]
+        },
+        {
+          "label": "We want to measure time saved",
+          "title": "Time the same task twice",
+          "action": "Complete one task by hand and with the tool. Measure both from start to finish, including checks and corrections.",
+          "example": "A program creates a report in one minute. If fixes take another ten, count all eleven.",
+          "decision": "Should the whole team use it?",
+          "reason": "A successful example shows what the tool can do. Errors and the time to correct them also matter when expanding the trial.",
+          "assignment": "Compare both methods on one task. Record time spent working, checking and correcting errors. What still needs human review?",
+          "prompt": "What do you have to fix after the tool runs?",
+          "routes": [
+            {
+              "signal": "It’s faster even with checks",
+              "action": "Repeat the test on several tasks. If errors increase, review them with the team.",
+              "check": "Time savings hold up across examples, including corrections."
+            },
+            {
+              "signal": "It takes just as long",
+              "action": "Try automating one simple step and time the entire task again.",
+              "check": "The task takes less time than doing it by hand, including fixes."
+            }
+          ]
+        }
+      ],
+      "fallback": {
+        "label": "We’re not sure yet",
+        "title": "Look for work that repeats",
+        "action": "Ask a colleague what they did several times yesterday. Have them walk you through one example.",
+        "example": "Before each call, a manager may look up an order in one system and copy its number into another.",
+        "decision": "Where should we look for automation opportunities?",
+        "reason": "A task you can watch and repeat is a useful starting point.",
+        "assignment": "Show something you did several times yesterday. Which steps stayed the same and which varied?",
+        "prompt": "Which task would the team most like to stop doing by hand?",
+        "routes": [
+          {
+            "signal": "One task comes up regularly",
+            "action": "Count how often it happens in a typical week and time one run.",
+            "check": "You know how much time the team spends on it each week."
+          },
+          {
+            "signal": "Every case is different",
+            "action": "Check whether gathering the information for the decision follows a common pattern.",
+            "check": "The same set of inputs can be prepared for different cases."
+          }
+        ]
+      }
+    },
+    "data": {
+      "title": "Make sense of reports",
+      "description": "Check figures or combine data",
+      "question": "What’s wrong with the numbers?",
+      "placeholder": "Monday’s report and our CRM show different numbers of paid orders.",
+      "caseLabel": "An example of matching payments",
+      "articleLabel": "How reports support decisions",
+      "options": [
+        {
+          "label": "Two reports show different figures",
+          "title": "Compare the same day",
+          "action": "Choose one metric. Find an order that appears in only one report and check which date was used.",
+          "example": "An order placed on Friday may be paid on Monday. The reports may count it on different days.",
+          "decision": "Is it the calculation or the data transfer?",
+          "reason": "The order and payment dates can fall on different days. Both reports may be correct.",
+          "assignment": "Pick a disputed record. List its status, time and the rule that determines whether each report includes it.",
+          "prompt": "Which figures differ, and over what period?",
+          "routes": [
+            {
+              "signal": "The counting rules differ",
+              "action": "Agree which event to count and which time zone defines the day.",
+              "check": "Both reports show the same total using the agreed rule."
+            },
+            {
+              "signal": "Records go missing",
+              "action": "Follow one record from its source to the report. Find the first place it disappears.",
+              "check": "The record appears exactly once after a repeat import."
+            }
+          ]
+        },
+        {
+          "label": "Records arrive late or appear twice",
+          "title": "Follow one record",
+          "action": "Pick an order number. Check when it appeared in each system and how many times it appears in the report.",
+          "example": "If a payment confirmation arrives twice, the report should still show one payment.",
+          "decision": "Where do we need a data check?",
+          "reason": "Late and duplicate records require different fixes. A single total can hide the difference.",
+          "assignment": "Trace one event by its reference number. Record the time at every step and mark duplicates.",
+          "prompt": "When does the team expect to see an update?",
+          "routes": [
+            {
+              "signal": "The same record arrives twice",
+              "action": "Compare order and payment references. Use a copy to distinguish a duplicate from a second payment.",
+              "check": "A duplicate leaves the total unchanged. A new payment counts."
+            },
+            {
+              "signal": "The update is late",
+              "action": "Find the slowest step. Ask the report user how long they can wait.",
+              "check": "If data is late, staff see a warning and the last successful update."
+            }
+          ]
+        },
+        {
+          "label": "We combine several spreadsheets",
+          "title": "Find a common field",
+          "action": "Pick an order and find its payment. Can you link them by order number?",
+          "example": "If the customer paid in instalments, the payments table will have two rows. Avoid counting the full order value twice.",
+          "decision": "Can we match these records automatically?",
+          "reason": "One order may have several payments. Combining rows without a rule can double the order amount.",
+          "assignment": "Show how an order links to payments for a standard purchase and a partial payment. Check the totals by hand.",
+          "prompt": "Which records should match and where are they stored?",
+          "routes": [
+            {
+              "signal": "There’s a shared reference",
+              "action": "Decide how to count related rows and build a test report.",
+              "check": "Totals match for both full and partial payments."
+            },
+            {
+              "signal": "The match is unclear",
+              "action": "Set aside ambiguous rows for manual review. Find out where a shared reference could be added.",
+              "check": "Uncertain matches remain visible and separate."
+            }
+          ]
+        }
+      ],
+      "fallback": {
+        "label": "We’re not sure yet",
+        "title": "Find a figure people double-check",
+        "action": "Ask a colleague to open a report they questioned recently. Pick one number and trace it back to its source.",
+        "example": "A manager counts sales by hand before a meeting. Compare that list with the report for the same day.",
+        "decision": "What makes the figure hard to trust?",
+        "reason": "Start with a time someone had to seek confirmation or delay a decision.",
+        "assignment": "Show a number you had to verify, how you checked it and which decision depended on it.",
+        "prompt": "Which number do you usually double-check?",
+        "routes": [
+          {
+            "signal": "The source is clear",
+            "action": "Write down the calculation and repeat it for another day.",
+            "check": "A colleague can reproduce the result independently."
+          },
+          {
+            "signal": "Nobody knows the source",
+            "action": "Ask the report author to show where the number came from.",
+            "check": "You know the source, last update and person responsible."
+          }
+        ]
+      }
+    },
+    "knowledge": {
+      "title": "Create a team guide",
+      "description": "Make answers easy to find",
+      "question": "Where do people look for answers?",
+      "placeholder": "New staff keep asking how to process a return.",
+      "caseLabel": "The Logistics Handbook",
+      "articleLabel": "How to test a handbook",
+      "options": [
+        {
+          "label": "They ask an experienced colleague",
+          "title": "Write down one common answer",
+          "action": "Ask a colleague to demonstrate the task. Write down the steps and let a new team member try them without help.",
+          "example": "How do you check an order? Open Orders, enter the number from the email and check the date.",
+          "decision": "How can we turn experience into instructions?",
+          "reason": "A good explanation lets someone else complete the task independently.",
+          "assignment": "Show how you handle a frequent question. Write down the steps and the way you check the result, then let a new colleague try.",
+          "prompt": "Which question does the same colleague hear most often?",
+          "routes": [
+            {
+              "signal": "The new colleague succeeded",
+              "action": "Keep the guide as a template for the next question.",
+              "check": "Another person can follow the same steps without help.",
+              "editor": "Save as a template"
+            },
+            {
+              "signal": "They needed help",
+              "action": "Add an example where they stopped. Ask another person to try again.",
+              "check": "The next reader can complete the step independently.",
+              "editor": "Write the revised version"
+            }
+          ]
+        },
+        {
+          "label": "They search files and chats",
+          "title": "Compare two answers",
+          "action": "Find an answer in a chat and in a guide. Ask the person responsible to show which procedure is current.",
+          "example": "A chat asks for a spreadsheet but the guide links to a form. Check which method still works.",
+          "decision": "Which source should the team use?",
+          "reason": "Searching all files may return conflicting answers. One question can reveal who keeps the current instructions up to date.",
+          "assignment": "Find two answers to the same question. Note where they differ and who can confirm the correct version.",
+          "prompt": "Which sources give different answers?",
+          "routes": [
+            {
+              "signal": "A specialist confirmed the answer",
+              "action": "Publish it with the source and the name of the person who will keep it updated.",
+              "check": "Staff can find the confirmed answer and see who maintains it."
+            },
+            {
+              "signal": "The sources disagree",
+              "action": "Ask the person responsible to demonstrate how the task is done today.",
+              "check": "There is one agreed procedure and the older version is clearly marked."
+            }
+          ]
+        },
+        {
+          "label": "The instructions are out of date",
+          "title": "Follow the guide step by step",
+          "action": "Ask someone to try the task using the guide. Mark the first place they can’t continue.",
+          "example": "If a button moved to another section, update that step and let a colleague try it again.",
+          "decision": "What should we update first?",
+          "reason": "Start with a guide people use today. A mistake in it affects work straight away.",
+          "assignment": "Follow the current guide for a real task. Note where the steps differ or where you need to ask for help.",
+          "prompt": "Which guide did you recently have to explain?",
+          "routes": [
+            {
+              "signal": "The steps have changed",
+              "action": "Rewrite the affected step. Name a person responsible and a date for review.",
+              "check": "A colleague can follow the new steps unaided."
+            },
+            {
+              "signal": "The instructions are correct but hard to find",
+              "action": "Use the reader’s own wording in the title and repeat their search.",
+              "check": "The reader can find the page with their original search terms."
+            }
+          ]
+        }
+      ],
+      "fallback": {
+        "label": "We’re not sure yet",
+        "title": "Pick a question from the team chat",
+        "action": "Find one people have asked more than once. See whether they can find the answer without a specialist.",
+        "example": "People often ask for a link to a form. Find out what they call it and where they look for it.",
+        "decision": "How do we pick the first topic?",
+        "reason": "A reader’s question gives the guide a clear scope and a way to test it.",
+        "assignment": "What did you have to ask a colleague yesterday? Show where you searched, what you found and who helped.",
+        "prompt": "Which question should the guide answer?",
+        "routes": [
+          {
+            "signal": "The answer already exists",
+            "action": "Ask the author whether it is current. Give the reader a direct link.",
+            "check": "The reader finds the answer and finishes the task."
+          },
+          {
+            "signal": "Only a specialist knows",
+            "action": "Write down one worked example and let the reader try it.",
+            "check": "Someone else can follow the example independently."
+          }
+        ]
+      }
+    }
+  },
+  "priorities": {
+    "launch": [
+      [
+        "Test demand",
+        "Ask the person to take a concrete step, such as booking a trial. Note what they agreed to and what they actually did."
+      ],
+      [
+        "Pick the essentials for launch",
+        "Identify the step the user cannot finish without and what the team can still do by hand."
+      ],
+      [
+        "Prepare to launch",
+        "Follow the journey from enquiry to delivery. Who takes the request and what happens if something goes wrong?"
+      ]
+    ],
+    "evolve": [
+      [
+        "Help customers complete an enquiry",
+        "Compare the customer’s last action with what the administrator received. Note any missing requests or confirmations."
+      ],
+      [
+        "Reduce support requests",
+        "Write down the first question that required help. Check whether the customer can find the answer on that screen."
+      ],
+      [
+        "Speed up team work",
+        "Separate working time from waiting. Identify the longest handover between people or systems."
+      ]
+    ],
+    "automation": [
+      [
+        "Save time",
+        "Measure the whole task including checks and corrections. Record how often it happens each week."
+      ],
+      [
+        "Reduce errors",
+        "Compare with a verified example. Try a missing field and note whether the team spotted the problem."
+      ],
+      [
+        "Keep a person in control",
+        "Identify the action that needs approval. Test on a copy that declining it leaves everything unchanged."
+      ]
+    ],
+    "data": [
+      [
+        "Trust the totals",
+        "Recalculate a small sample by hand. Explain each record behind the difference."
+      ],
+      [
+        "Spot delays early",
+        "Agree when fresh data is needed and who should hear about delays. Test the alert with a sample."
+      ],
+      [
+        "Prepare for higher demand",
+        "Compare record numbers and processing delays in a regular hour and at peak time. Find where the queue builds up."
+      ]
+    ],
+    "knowledge": [
+      [
+        "Train new staff",
+        "Ask a new colleague to try the task without hints. Write down the first question they ask."
+      ],
+      [
+        "Find an answer on a phone",
+        "Open the guide on your phone. Search in your own words. Can you see the value and explanation together?"
+      ],
+      [
+        "Avoid outdated answers",
+        "Identify who approves the guide and when it needs reviewing. Can a colleague tell the current version from an older one?"
+      ]
+    ]
+  }
+}
+  </script>
+  <script src="project.js?v=20261222-en1"></script>
 </body>
 </html>

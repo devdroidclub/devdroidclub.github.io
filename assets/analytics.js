@@ -101,7 +101,7 @@
     find("p").textContent = en
       ? (basicToken ? "We count views without cookies. " : "") + "With your permission, we analyse visits and include how you found us with your enquiry."
       : (basicToken ? "Считаем просмотры без cookies. " : "") + "С вашего разрешения анализируем визиты и добавляем к заявке сведения о том, откуда вы пришли.";
-    find("a").textContent = en ? "Privacy policy (RU)" : "Политика конфиденциальности";
+    find("a").textContent = en ? "Privacy policy" : "Политика конфиденциальности";
     find("#analyticsAccept").textContent = en ? "Allow analytics" : "Разрешить аналитику";
     find("#analyticsReject").textContent = en ? "Necessary only" : "Только необходимые";
     find("#consentClose").ariaLabel = en ? "Close with current settings" : "Закрыть с текущими настройками";

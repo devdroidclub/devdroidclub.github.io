@@ -1971,6 +1971,55 @@
       <section><h3>8. Изменение политики</h3><p>Политика может обновляться при изменении сайта, состава сервисов или законодательства. Актуальная редакция всегда доступна по ссылке в подвале сайта.</p></section>
     </article>
   </dialog>
+  <template id="privacyEnglish">
+    <h2 id="privacyTitle">Personal data processing policy</h2>
+    <p class="legal-meta">English translation · 18 December 2026 · devdroidclub.site</p>
+    <section>
+      <h3>1. General information</h3>
+      <p>This policy explains how devdroidclub.site processes and protects visitors’ personal data. The operator is S. V. Stasiv, based in Moscow. Contact <a href="mailto:stas.stasiv@gmail.com">stas.stasiv@gmail.com</a>. The policy takes account of Russian Federal Law No. 152-FZ on Personal Data.</p>
+    </section>
+    <section>
+      <h3>2. Data we process</h3>
+      <ul>
+        <li>Form information includes the page you submitted from, your name, email, company if provided, project selections and message. It also includes the plan and any notes or instructions you choose to send.</li>
+        <li>For basic statistics, Cloudflare Web Analytics counts page views and measures loading performance without cookies or visitor identifiers.</li>
+        <li>If you separately agree to detailed analytics, Yandex Metrika processes your IP address, browser and device information, referral source, pages visited, actions on the site and browser identifiers.</li>
+      </ul>
+      <p>This site is not designed to process special categories of personal data or biometric data. Please leave them out of free-text fields.</p>
+    </section>
+    <section>
+      <h3>3. Purposes and basis for processing</h3>
+      <ul>
+        <li>We process enquiries, respond to you and prepare proposals based on your consent through the checkbox below the form.</li>
+        <li>We measure visits and page speed using cookie-free Cloudflare Web Analytics. We analyse visitor behaviour and enquiry sources only after you grant separate permission in analytics settings.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>4. Processing and retention</h3>
+      <p>The operator may collect, record, organise, store, update, use, restrict and delete data, and transfer it when necessary for the stated purpose. Processing may be automated or manual. Data is kept only as long as needed for the purpose, to comply with the law or to resolve potential disputes. It is then deleted or anonymised.</p>
+    </section>
+    <section>
+      <h3>5. Forms and third-party services</h3>
+      <p>After you tick the form consent box, Cloudflare Turnstile may load to prevent spam. It processes your IP address, technical details about your browser and connection, and the website address. When verification is enabled, Formgong checks a single-use token with your enquiry. See <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Cloudflare’s Turnstile privacy policy</a>.</p>
+      <p>When you submit a form, the details you enter go to Formgong. If you have enabled analytics, your enquiry also includes the first page opened with analytics enabled, the referring domain or channel name, and available campaign tags (utm_source, utm_medium and utm_campaign). Formgong stores submissions in the EU and notifies the operator on Telegram. If backup delivery is connected, a notification may also go to the operator’s business email. This website has no submission database of its own. Formgong and Telegram process data under their respective terms.</p>
+      <p>Cloudflare Web Analytics receives page addresses and loading metrics for basic statistics. It uses no cookies and does not create visitor profiles. Data goes to Cloudflare. Cloudflare receives the IP address as part of the network request. According to its documentation, it does not store it for analytics. The service does not record form contents or on-screen activity. See <a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener">Cloudflare’s documentation</a>.</p>
+      <p>With your permission, we load Yandex Metrika, counter 110906380, including session replay and click maps. It may use cookies and local browser storage. Its code does not load before you agree.</p>
+    </section>
+    <section>
+      <h3>6. Cookies and analytics settings</h3>
+      <p>The site stores your language and analytics choices locally to remember your settings. With “Necessary only”, basic cookie-free Cloudflare analytics remains active. Closing the banner the first time saves that choice. Closing it later leaves the current choice unchanged.</p>
+      <p>Choosing “Allow analytics” also enables Yandex Metrika and session replay. These record page views, mouse movements, scrolling, clicks, opening and completing the plan, successful enquiries and visits to Telegram. Recording the contents of form fields is disabled.</p>
+      <p>With analytics enabled, enquiry source details are kept temporarily in the current tab’s sessionStorage until the session ends, a new visit begins or you withdraw permission. If you decline analytics, we do not attach the source to the enquiry. To change your choice, open “Analytics settings” at the bottom of the page. Select “Necessary only” to withdraw permission.</p>
+    </section>
+    <section>
+      <h3>7. Protection and your rights</h3>
+      <p>The operator uses reasonable legal, organisational and technical safeguards, limits data access and uses a secure connection. You can ask for information about processing, correction, restriction or deletion of your data, or withdraw consent. Email <a href="mailto:stas.stasiv@gmail.com">stas.stasiv@gmail.com</a> with enough information to identify your enquiry.</p>
+    </section>
+    <section>
+      <h3>8. Changes to this policy</h3>
+      <p>This policy may change as the site, services or laws change. The latest version is available from the link in the footer.</p>
+    </section>
+  </template>
 
   <script>
     (() => {
@@ -2134,7 +2183,7 @@
             title: '<span class="title-line">From a business</span> <span class="title-line">need to a <em>working</em></span> <span class="title-line">digital product.</span>',
             body: "We design, build and improve websites and digital services. We connect data across systems, automate manual work and build AI agents for teams.",
             plan: "Build a project plan",
-            note: "No sign-up · PDF in Russian"
+            note: "Two questions · PDF without signing up"
           },
           expertise: {
             link: "Big Data, automation and AI agents",
@@ -2219,8 +2268,8 @@
           principles: { title: "Working together" },
           journal: {
             label: "Journal",
-            title: "Business<br>and AI practice.",
-            cta: "Read journal"
+            title: "Business and AI<br>in practice.",
+            cta: "Read the journal"
           },
           contact: {
             label: "Contact",
@@ -2603,6 +2652,8 @@
         $("#formPageUrl").value = location.origin + location.pathname;
       }
 
+      const privacyArticle = $(".privacy-document");
+      const privacyRussian = privacyArticle.cloneNode(true);
       function setLanguage(next) {
         lang = next === "en" ? "en" : "ru";
         try { localStorage.setItem("ddc-language", lang); } catch { /* Use this page's language only. */ }
@@ -2622,7 +2673,26 @@
         });
 
         $$("[data-lang]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.lang === lang)));
+        const en = lang === "en";
+        $(".brand").setAttribute("aria-label", en ? "DDC home" : "DDC — на главную");
+        $(".footer-lockup").setAttribute("aria-label", en ? "DDC — devdroid.club — home" : "DDC — devdroid.club — на главную");
+        $("#mainNav").setAttribute("aria-label", en ? "Main navigation" : "Основная навигация");
+        $(".language").setAttribute("aria-label", en ? "Language" : "Язык");
+        const locale = $('meta[property="og:locale"]');
+        if (locale) locale.content = en ? "en_GB" : "ru_RU";
+        for (const meta of $$('meta[property="og:image:alt"], meta[name="twitter:image:alt"]')) {
+          meta.content = en ? "DDC — Digital Product Studio" : "DDC — студия цифровых продуктов";
+        }
+        $(".privacy-head p").textContent = en ? "DDC / Legal information" : "DDC / Правовая информация";
+        const policy = en ? $("#privacyEnglish").content : privacyRussian;
+        privacyArticle.replaceChildren(...policy.cloneNode(true).childNodes);
         $("#privacyClose").setAttribute("aria-label", lang === "ru" ? "Закрыть" : "Close");
+        const currentStatus = $("#formStatus");
+        if (currentStatus.textContent) {
+          const previous = copy[en ? "ru" : "en"].form;
+          const key = Object.keys(previous).find(k => previous[k] === currentStatus.textContent);
+          if (key) currentStatus.textContent = copy[lang].form[key];
+        }
         renderContent();
         updateFormMetadata();
         updateMenuButton();

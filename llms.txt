@@ -9,21 +9,22 @@ the same page. Canonical public URL: https://devdroidclub.site/
 
 ## Canonical pages
 
-- [DDC home](https://devdroidclub.site/): studio positioning, services, selected work, the two-step project-plan entry point and contact.
+- [DDC home](https://devdroidclub.site/): studio positioning, services, selected work, the project planner and a worked example of data reconciliation, automation and AI agents and contact.
 - [DDC case studies](https://devdroidclub.site/cases/): three project narratives covering a live sports-centre platform, a logistics website and knowledge system, and a new brand and website prototype.
 - [Arena Solntsevo case](https://devdroidclub.site/cases/arena/): a sports-centre website created from scratch, later redesigned and evolved with product, UX/UI, MODX, enquiry and subscription workflows, reporting, SEO and ongoing support.
 - [TLK / PacificLog case](https://devdroidclub.site/cases/tlk/): corporate website, branded service iconography, presentation and a 12-chapter Logistics Book with professional reference material.
 - [Vokrug Doma case](https://devdroidclub.site/cases/vokrug-doma/): a content prototype covering brand direction, service architecture, UX/UI and responsive frontend for a structures manufacturer. It is not presented as a launched public website.
-- [Start a project](https://devdroidclub.site/project/): an interactive two-step project intake that produces a starting brief with the decision to make, a practical check, two conditional next steps and optional visitor notes without requiring an account.
+- [Start a project](https://devdroidclub.site/project/): an interactive two-step intake with an optional goal for a more specific team assignment that produces a starting brief with the decision to make, a practical check, two conditional next steps and optional visitor notes without requiring an account.
 - [Journal](https://devdroidclub.site/journal/): practical articles about digital products, AI and data.
-- [First AI project](https://devdroidclub.site/journal/first-ai-workflow/): choosing a first AI project by the cost of error, reliable data and a safe pilot.
-- [From prototype to product](https://devdroidclub.site/journal/prototype-to-product/): what a prototype must survive before it becomes a working product.
-- [Useful knowledge base](https://devdroidclub.site/journal/knowledge-base/): current sources, access rules, verifiable answers and the ability to decline an answer.
-- [AI agents at work](https://devdroidclub.site/journal/ai-agents-in-production/): where autonomous agents are reliable and where the cost of chained actions demands human checkpoints.
-- [The real cost of AI](https://devdroidclub.site/journal/cost-of-ai/): why the token bill is the smallest part of AI cost — data, integration, review and errors.
-- [Dashboards and decisions](https://devdroidclub.site/journal/dashboards-decisions/): why metrics without alternatives don't change decisions.
-- [Describe a task](https://devdroidclub.site/journal/project-brief/): why a good brief is a result, constraints and a definition of done, not a feature list.
-- [Automation without AI](https://devdroidclub.site/journal/automation-without-ai/): where plain integrations and rules beat models on cost of error and maintainability.
+- [How much time goes into manual work?](https://devdroidclub.site/journal/manual-work-time/): Why we removed a field from our calculator and what a team can measure before development starts.
+- [Where I would start with AI](https://devdroidclub.site/journal/first-ai-workflow/): A timetable tells you when a class starts. What would an assistant need to know before inviting a family to attend?
+- [When is a prototype ready for customers?](https://devdroidclub.site/journal/prototype-to-product/): What happens when someone submits twice, who picks up the request and how to test both sides before launch.
+- [Does the handbook help people do the job?](https://devdroidclub.site/journal/knowledge-base/): How I would test an instruction using a real question from the TLK Logistics Handbook.
+- [What I would let an AI agent do](https://devdroidclub.site/journal/ai-agents-in-production/): Rescheduling a lesson shows where an agent can help and when the customer needs to confirm.
+- [What does one AI-assisted reply cost?](https://devdroidclub.site/journal/cost-of-ai/): How to include review, corrections and integration support when calculating the cost of AI-assisted work.
+- [What to do when bookings fall](https://devdroidclub.site/journal/dashboards-decisions/): How to distinguish weaker demand from a shortage of places and what to add to the report.
+- [How I brief a development team](https://devdroidclub.site/journal/project-brief/): How a request for an export becomes a task the team can test with a real example.
+- [When simple rules are enough](https://devdroidclub.site/journal/automation-without-ai/): What a spreadsheet import can handle, when to stop for a decision and where AI could help.
 
 ## Journal scope
 

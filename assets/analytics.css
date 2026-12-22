@@ -39,4 +39,12 @@
   #consentBanner { flex-direction: column; align-items: stretch; gap: 8px; padding: 16px; }
   #consentBanner strong { display: block; padding-right: 28px; }
 }
+#consentBanner.consent-inline {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  width: min(940px, 100% - 2 * var(--gutter, 20px));
+  max-height: none;
+  margin-bottom: 24px;
+}
 @media print { #consentBanner, .ddc-settings { display: none; } }

@@ -21,7 +21,9 @@
   <meta name="twitter:image" content="https://devdroidclub.site/assets/projects/arena-hover.png">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../journal/journal.css">
-  <link rel="stylesheet" href="../cases.css?v=20261204">
+  <link rel="stylesheet" href="../cases.css?v=20261218b">
+  <link rel="stylesheet" href="../../assets/project-motion.css">
+  <script defer src="../../assets/project-motion.js"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,7 +93,7 @@
         <div class="case-title-group reveal">
           <p class="eyebrow signal" data-i18n="hero.kicker">Создание с нуля / редизайн / развитие</p>
           <h1 data-i18n-html="hero.title"><span>Arena</span><em>Солнцево</em></h1>
-          <p class="case-lead" data-i18n="hero.lead">Сначала создали сайт ледовой арены с нуля. Затем вместе с DDC прошли редизайн и продолжили развитие: школы, расписание, заявки, абонементы, контент и внутренние сценарии.</p>
+          <p class="case-lead" data-i18n="hero.lead">Создали сайт ледовой арены с нуля и провели редизайн. Когда открывались новые школы и площадки, запускали лендинги, подключали запись и настраивали приём заявок.</p>
         </div>
         <aside class="case-facts inverse reveal" aria-labelledby="facts-title">
           <p class="meta" id="facts-title" data-i18n="facts.label">Карточка проекта</p>
@@ -114,8 +116,8 @@
     <section class="case-opening container" aria-labelledby="context-title">
       <p class="case-section-label" data-i18n="context.label">01 / Контекст</p>
       <div class="case-opening-copy reveal">
-        <h2 id="context-title" data-i18n-html="context.title">Один сайт прошёл<br>несколько этапов развития.</h2>
-        <p class="case-lead" data-i18n="context.lead">Первая версия собрала публичное присутствие арены. Редизайн упорядочил опыт для посетителей и команды. Дальнейшие изменения добавляются в работающий продукт, когда меняются задачи школ и комплекса.</p>
+        <h2 id="context-title" data-i18n-html="context.title">Как рос сайт арены</h2>
+        <p class="case-lead" data-i18n="context.lead">Родителям нужно выбрать школу и тренера. Администратору — увидеть заявку и связаться с семьёй. При запуске каждого направления мы продумывали обе стороны записи.</p>
         <div class="case-summary-grid reveal-group">
           <article>
             <strong data-i18n="context.item1.title">Несколько аудиторий</strong>
@@ -137,18 +139,18 @@
       <div class="container">
         <header class="case-section-head reveal">
           <p class="case-section-label" data-i18n="work.label">02 / Работа</p>
-          <h2 id="work-title" data-i18n-html="work.title">От публичных страниц<br>до внутреннего контура.</h2>
+          <h2 id="work-title" data-i18n-html="work.title">Сайт, лендинги<br>и онлайн-запись</h2>
         </header>
         <div class="case-work-grid reveal-group">
           <article class="case-work-item">
             <svg class="icon" aria-hidden="true"><use href="../../assets/ddc-icons.svg#i-design"></use></svg>
-            <h3 data-i18n="work.item1.title">Дизайн и структура</h3>
-            <p data-i18n="work.item1.body">Сначала полностью создали сайт, затем провели редизайн: новая визуальная система, ясная навигация и адаптивные шаблоны для школ и услуг.</p>
+            <h3 data-i18n="work.item1.title">Запуск и редизайн</h3>
+            <p data-i18n="work.item1.body">Создали первую версию сайта. При редизайне пересобрали навигацию и сделали общие шаблоны для школ и услуг.</p>
           </article>
           <article class="case-work-item">
             <svg class="icon" aria-hidden="true"><use href="../../assets/ddc-icons.svg#i-module"></use></svg>
-            <h3 data-i18n="work.item2.title">Сценарии посетителя</h3>
-            <p data-i18n="work.item2.body">Расписание, описания школ, тренеры, новости, вакансии, заявки, абонементы и отдельные промо-лендинги.</p>
+            <h3 data-i18n="work.item2.title">Школы и площадки</h3>
+            <p data-i18n="work.item2.body">Для новых направлений запускали страницы с программами, тренерами и формами записи. Для спортивных сборов сделали отдельный лендинг.</p>
           </article>
           <article class="case-work-item">
             <svg class="icon" aria-hidden="true"><use href="../../assets/ddc-icons.svg#i-data"></use></svg>
@@ -164,27 +166,40 @@
       </div>
     </section>
 
-    <section class="case-detail case-detail--arena" aria-labelledby="schedule-title">
+    <section class="case-detail case-detail--arena" aria-labelledby="schedule-heading">
       <div class="container">
-        <header class="case-section-head reveal">
-          <p class="case-section-label" data-i18n="schedule.label">03 / Расписание</p>
-          <h2 id="schedule-title" data-i18n-html="schedule.title">Расписание, которое<br>сотрудники обновляют сами.</h2>
-        </header>
-        <div class="case-detail-layout reveal">
-          <div class="case-detail-copy">
-            <p data-i18n="schedule.body1">У арены не было своего IT-специалиста. Мы помогли запустить сайт, затем провели редизайн и продолжили развивать его вместе с командой. Для массовых катаний сделали модуль импорта расписания из Excel в MODX и подготовили инструкцию для сотрудников. Посетители видят сеансы на сайте, а команда арены может обновлять их в админке.</p>
-            <p data-i18n="schedule.body2">Добавили отдельные страницы хоккейной школы и школы фигурного катания, карточки тренеров и формы записи. Для пробных занятий по фигурному катанию предусмотрели отдельный раздел заявок в MODX. Также сделали лендинг сборов, помогали с продвижением и поддерживали контент сайта.</p>
+        <header class="case-section-head reveal" id="schedule-title">
+          <div class="schedule-plate">
+            <div class="schedule-heading">
+              <p class="case-section-label" data-i18n="schedule.label">03 / Школы и площадки</p>
+              <button type="button" class="schedule-replay" data-replay hidden data-i18n-aria="schedule.replay" aria-label="Повторить анимацию">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M4 10a8.2 8.2 0 1 1 1.5 7M4 4v6h6"/>
+                </svg>
+              </button>
+            </div>
+            <svg class="schedule-rink" data-drawing="arena" viewBox="0 0 520 228" aria-hidden="true" focusable="false">
+              <image width="520" height="228" href="../../assets/projects/arena-plan.svg"/>
+            </svg>
           </div>
-          <figure class="case-media case-media--schedule">
-            <a class="case-media-link" href="../../assets/projects/case-details/arena-schedule.webp" data-case-lightbox aria-describedby="arena-schedule-caption">
-              <img src="../../assets/projects/case-details/arena-schedule.webp" alt="Расписание массовых катаний с карточками дней и временем сеансов" width="1010" height="432" loading="lazy" decoding="async" data-i18n-alt="schedule.alt">
-            </a>
-            <figcaption id="arena-schedule-caption">
-              <span data-i18n="schedule.caption">Публичное расписание массовых катаний. Снимок интерфейса</span>
-              <span data-i18n="schedule.note">Исторический снимок. Даты и тарифы могут быть неактуальны.</span>
-            </figcaption>
-          </figure>
-        </div>
+          <div class="case-detail-copy">
+            <h2 id="schedule-heading" data-i18n="schedule.title">Как открывали набор в школы арены</h2>
+            <p data-i18n="schedule.body1">Для новых площадок запустили лендинги. На страницах школ хоккея и фигурного катания родители могут выбрать тренера и записать ребёнка на занятие. Заявки на пробное занятие по фигурному катанию поступают в отдельный раздел в MODX.</p>
+            <details class="schedule-example">
+              <summary data-i18n="schedule.toggle">Как команда обновляет расписание</summary>
+              <p data-i18n="schedule.body2">Сотрудники арены загружают таблицу Excel в MODX. Сайт показывает новые сеансы массовых катаний без ручного ввода каждой строки.</p>
+              <figure class="case-media case-media--schedule">
+                <a class="case-media-link" href="../../assets/projects/case-details/arena-schedule.webp" data-case-lightbox aria-describedby="arena-schedule-caption">
+                  <img src="../../assets/projects/case-details/arena-schedule.webp" alt="Расписание массовых катаний с карточками дней и временем сеансов" width="1010" height="432" loading="lazy" decoding="async" data-i18n-alt="schedule.alt">
+                </a>
+                <figcaption id="arena-schedule-caption">
+                  <span data-i18n="schedule.caption">Публичное расписание массовых катаний. Снимок интерфейса</span>
+                  <span data-i18n="schedule.note">Исторический снимок. Даты и тарифы могут быть неактуальны.</span>
+                </figcaption>
+              </figure>
+            </details>
+          </div>
+        </header>
       </div>
     </section>
 
@@ -192,7 +207,7 @@
       <div class="container">
         <header class="case-section-head reveal">
           <p class="case-section-label" data-i18n="decisions.label">04 / Решения</p>
-          <h2 id="decisions-title" data-i18n-html="decisions.title">Развивать продукт,<br>а не начинать заново.</h2>
+          <h2 id="decisions-title" data-i18n-html="decisions.title">Что менялось<br>после запуска</h2>
         </header>
         <div class="case-decisions reveal-group">
           <article class="case-decision">
@@ -224,9 +239,9 @@
         <header class="case-flow-head reveal">
           <div>
             <p class="case-section-label" data-i18n="flow.label">05 / Поток</p>
-            <h2 id="flow-title" data-i18n-html="flow.title">Один контур<br>от интереса до отчёта.</h2>
+            <h2 id="flow-title" data-i18n-html="flow.title">От выбора школы<br>до заявки</h2>
           </div>
-          <p data-i18n="flow.lead">Кейс важен не количеством отдельных экранов, а связью между публичным опытом и работой команды арены.</p>
+          <p data-i18n="flow.lead">Для семьи запись заканчивается отправкой формы. Для команды арены с этого начинается работа с заявкой.</p>
         </header>
         <div class="case-flow-grid reveal-group">
           <article class="case-flow-step"><span>01</span><strong data-i18n="flow.step1.title">Посетитель</strong><p data-i18n="flow.step1.body">Ищет занятие, школу или информацию об арене.</p></article>
@@ -271,6 +286,7 @@
         <h2 data-i18n-html="cta.title">Нужен сайт,<br>который будет расти?</h2>
         <div class="case-cta-actions">
           <a class="button" href="../../#contact" data-i18n="cta.contact">Обсудить задачу</a>
+          <a class="text-link" href="../../project/?scenario=evolve" data-i18n="cta.plan">Составить план улучшений</a>
           <a class="text-link" href="https://arena-solntsevo.ru" target="_blank" rel="noopener" data-i18n="cta.site">Открыть сайт Арены</a>
         </div>
       </div>
@@ -304,13 +320,14 @@
       "short": "Обсудить задачу",
       "title": "Нужен сайт,<br>который будет расти?",
       "contact": "Обсудить задачу",
+      "plan": "Составить план улучшений",
       "site": "Открыть сайт Арены"
     },
     "breadcrumbs": { "home": "DDC", "cases": "Кейсы", "current": "Arena Солнцево" },
     "hero": {
       "kicker": "Создание с нуля / редизайн / развитие",
       "title": "<span>Arena</span><em>Солнцево</em>",
-      "lead": "Сначала создали сайт ледовой арены с нуля. Затем вместе с DDC прошли редизайн и продолжили развитие: школы, расписание, заявки, абонементы, контент и внутренние сценарии."
+      "lead": "Создали сайт ледовой арены с нуля и провели редизайн. Когда открывались новые школы и площадки, запускали лендинги, подключали запись и настраивали приём заявок."
     },
     "facts": {
       "label": "Карточка проекта",
@@ -323,32 +340,34 @@
     "cover": { "caption": "Публичный сайт / первый экран", "status": "Production · 2026", "alt": "Первый экран сайта Arena Солнцево" },
     "context": {
       "label": "01 / Контекст",
-      "title": "Один сайт прошёл<br>несколько этапов развития.",
-      "lead": "Первая версия собрала публичное присутствие арены. Редизайн упорядочил опыт для посетителей и команды. Дальнейшие изменения добавляются в работающий продукт, когда меняются задачи школ и комплекса.",
+      "title": "Как рос сайт арены",
+      "lead": "Родителям нужно выбрать школу и тренера. Администратору — увидеть заявку и связаться с семьёй. При запуске каждого направления мы продумывали обе стороны записи.",
       "item1": { "title": "Несколько аудиторий", "body": "Родители, взрослые посетители, школы, тренеры и сотрудники арены." },
       "item2": { "title": "Живые данные", "body": "Расписание, программы, цены, события и новости меняются постоянно." },
       "item3": { "title": "Непрерывная работа", "body": "Новые функции появляются поверх действующего сайта, без остановки продукта." }
     },
     "work": {
       "label": "02 / Работа",
-      "title": "От публичных страниц<br>до внутреннего контура.",
-      "item1": { "title": "Создание и редизайн", "body": "Сначала полностью создали сайт, затем провели редизайн: новая визуальная система, ясная навигация и адаптивные шаблоны для школ и услуг." },
-      "item2": { "title": "Сценарии посетителя", "body": "Расписание, описания школ, тренеры, новости, вакансии, заявки, абонементы и отдельные промо-лендинги." },
+      "title": "Сайт, лендинги<br>и онлайн-запись",
+      "item1": { "title": "Запуск и редизайн", "body": "Создали первую версию сайта. При редизайне пересобрали навигацию и сделали общие шаблоны для школ и услуг." },
+      "item2": { "title": "Школы и площадки", "body": "Для новых направлений запускали страницы с программами, тренерами и формами записи. Для спортивных сборов сделали отдельный лендинг." },
       "item3": { "title": "Управление и отчётность", "body": "Заявки, заказы абонементов, управление расписанием и содержанием, выгрузка данных для отчётности." },
       "item4": { "title": "Поддержка и развитие", "body": "Исправления, обновления, SEO-шаблоны, улучшение форм и последовательная реализация новых задач в MODX." }
     },
     "schedule": {
-      "label": "03 / Расписание",
-      "title": "Расписание, которое<br>сотрудники обновляют сами.",
-      "body1": "У арены не было своего IT-специалиста. Мы помогли запустить сайт, затем провели редизайн и продолжили развивать его вместе с командой. Для массовых катаний сделали модуль импорта расписания из Excel в MODX и подготовили инструкцию для сотрудников. Посетители видят сеансы на сайте, а команда арены может обновлять их в админке.",
-      "body2": "Добавили отдельные страницы хоккейной школы и школы фигурного катания, карточки тренеров и формы записи. Для пробных занятий по фигурному катанию предусмотрели отдельный раздел заявок в MODX. Также сделали лендинг сборов, помогали с продвижением и поддерживали контент сайта.",
+      "label": "03 / Школы и площадки",
+      "replay": "Повторить анимацию",
+      "toggle": "Как команда обновляет расписание",
+      "title": "Как открывали набор в школы арены",
+      "body1": "Для новых площадок запустили лендинги. На страницах школ хоккея и фигурного катания родители могут выбрать тренера и записать ребёнка на занятие. Заявки на пробное занятие по фигурному катанию поступают в отдельный раздел в MODX.",
+      "body2": "Сотрудники арены загружают таблицу Excel в MODX. Сайт показывает новые сеансы массовых катаний без ручного ввода каждой строки.",
       "alt": "Расписание массовых катаний с карточками дней и временем сеансов",
       "caption": "Публичное расписание массовых катаний. Снимок интерфейса",
       "note": "Исторический снимок. Даты и тарифы могут быть неактуальны."
     },
     "decisions": {
       "label": "04 / Решения",
-      "title": "Развивать продукт,<br>а не начинать заново.",
+      "title": "Что менялось<br>после запуска",
       "item1": { "tag": "Развитие", "title": "Сначала создать, потом улучшать", "body": "Сайт прошёл путь от первой полноценной версии до редизайна. Работающий продукт остаётся основой, а изменения решают конкретные задачи посетителя или команды." },
       "item2": { "tag": "Связь разделов", "title": "Единый путь между школами и услугами", "body": "Пользователь должен понимать разницу между направлениями и быстро переходить к расписанию, описанию программы или заявке." },
       "item3": { "tag": "Абонементы", "title": "Онлайн-оформление было частью истории", "body": "Сайт поддерживал оформление абонементов и онлайн-оплату. Сейчас публичный сценарий снова начинается с заявки, а расписание и программы остаются основой выбора." },
@@ -356,8 +375,8 @@
     },
     "flow": {
       "label": "05 / Поток",
-      "title": "Один контур<br>от интереса до отчёта.",
-      "lead": "Кейс важен не количеством отдельных экранов, а связью между публичным опытом и работой команды арены.",
+      "title": "От выбора школы<br>до заявки",
+      "lead": "Для семьи запись заканчивается отправкой формы. Для команды арены с этого начинается работа с заявкой.",
       "step1": { "title": "Посетитель", "body": "Ищет занятие, школу или информацию об арене." },
       "step2": { "title": "Выбор", "body": "Сравнивает программы, расписание и условия." },
       "step3": { "title": "Заявка", "body": "Оставляет обращение или выбирает абонемент." },
@@ -382,13 +401,14 @@
       "short": "Discuss a task",
       "title": "Need a website<br>built to grow?",
       "contact": "Discuss a task",
+      "plan": "Plan improvements",
       "site": "Open the Arena website"
     },
     "breadcrumbs": { "home": "DDC", "cases": "Work", "current": "Arena Solntsevo" },
     "hero": {
       "kicker": "New build / redesign / evolution",
       "title": "<span>Arena</span><em>Solntsevo</em>",
-      "lead": "We first built the ice arena’s website from scratch. With DDC, it then went through a redesign and continued to evolve across schools, schedules, enquiries, subscriptions, content and internal workflows."
+      "lead": "We built the ice arena’s website from scratch and later redesigned it. As new schools and venues opened, we launched landing pages and set up online enrolment and enquiry management."
     },
     "facts": {
       "label": "Project facts",
@@ -401,32 +421,34 @@
     "cover": { "caption": "Public website / first screen", "status": "Production · 2026", "alt": "Arena Solntsevo website first screen" },
     "context": {
       "label": "01 / Context",
-      "title": "One website through<br>several stages of growth.",
-      "lead": "The first version established the arena online. The redesign made the experience clearer for visitors and the team. Further changes are added to a live product as the needs of the schools and the centre change.",
+      "title": "How the arena website grew",
+      "lead": "Parents need to choose a school and coach. Staff need to receive the enquiry and contact the family. We designed both sides of enrolment for each new programme.",
       "item1": { "title": "Several audiences", "body": "Parents, adult visitors, schools, coaches and arena staff." },
       "item2": { "title": "Live data", "body": "Schedules, programmes, prices, events and news change constantly." },
       "item3": { "title": "Continuous operation", "body": "New features appear on top of a live website without stopping the product." }
     },
     "work": {
       "label": "02 / Work",
-      "title": "From public pages<br>to the internal workflow.",
-      "item1": { "title": "Build and redesign", "body": "We first built the complete website, then redesigned it with a new visual system, clear navigation and responsive templates for schools and services." },
-      "item2": { "title": "Visitor journeys", "body": "Schedules, school descriptions, coaches, news, vacancies, enquiries, subscriptions and dedicated promotional landings." },
+      "title": "Website, landing pages<br>and online enrolment",
+      "item1": { "title": "Launch and redesign", "body": "We built the original website, then revised the navigation and designed reusable templates for schools and services." },
+      "item2": { "title": "Schools and venues", "body": "We created pages for new programmes with coaches and sign-up forms, plus a dedicated landing page for training camps." },
       "item3": { "title": "Management and reporting", "body": "Enquiries, subscription orders, schedule and content management, and data exports for reporting." },
       "item4": { "title": "Support and evolution", "body": "Fixes, updates, SEO templates, form improvements and incremental delivery of new MODX changes." }
     },
     "schedule": {
-      "label": "03 / Schedule",
-      "title": "A schedule<br>the team updates itself.",
-      "body1": "The arena did not have its own IT specialist. We helped launch the website, then redesigned it and continued to develop it with the team. For public skating, we built an Excel-to-MODX schedule import and prepared guidance for staff. Visitors see sessions on the website, and the arena team can update them in the admin area.",
-      "body2": "We added separate pages for the hockey and figure-skating schools, coach profiles and registration forms. Trial figure-skating lessons have their own enquiry section in MODX. We also built a camp landing page, supported promotion and maintained the website content.",
+      "label": "03 / Schools and venues",
+      "replay": "Replay animation",
+      "toggle": "How staff update skating times",
+      "title": "Opening enrolment for the arena’s schools",
+      "body1": "We launched landing pages for new venues. On the hockey and figure skating school pages, parents can choose a coach and enrol their child. Figure skating trial requests go to a dedicated section in MODX.",
+      "body2": "Staff upload an Excel file to MODX. The website lists the new public skating sessions without anyone retyping each row.",
       "alt": "Public skating schedule with day cards and session times",
       "caption": "Public skating schedule. Interface screenshot",
       "note": "Historical screenshot. Dates and prices may be out of date."
     },
     "decisions": {
       "label": "04 / Decisions",
-      "title": "Evolve the product,<br>don’t restart it.",
+      "title": "What changed<br>after launch",
       "item1": { "tag": "Evolution", "title": "Build first, improve over time", "body": "The website moved from a complete first version to a redesign. The live product remains the base while changes solve specific visitor or team tasks." },
       "item2": { "tag": "Connect journeys", "title": "One path across schools and services", "body": "Visitors should understand the difference between programmes and move quickly to a schedule, description or enquiry." },
       "item3": { "tag": "Subscriptions", "title": "Online checkout is part of the history", "body": "The website supported subscription checkout and online payment. The public journey now starts with an enquiry, while schedules and programmes remain the basis for choice." },
@@ -434,8 +456,8 @@
     },
     "flow": {
       "label": "05 / Flow",
-      "title": "One system<br>from interest to reporting.",
-      "lead": "The case is defined less by separate screens than by the connection between the public experience and the arena team’s work.",
+      "title": "From choosing a school<br>to applying",
+      "lead": "Submitting the form is the last step for a family. For the arena team, it is the first step in handling an enquiry.",
       "step1": { "title": "Visitor", "body": "Looks for a programme, school or arena information." },
       "step2": { "title": "Choice", "body": "Compares programmes, schedules and conditions." },
       "step3": { "title": "Enquiry", "body": "Sends a request or selects a subscription." },

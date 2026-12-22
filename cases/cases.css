@@ -1,4 +1,4 @@
-/* Shared case-study layer for the DDC editorial project system. */
+/* Hallmark · editorial case studies · design-system: design.md · warm paper / signal orange */
 
 .icon {
   display: block;
@@ -24,7 +24,7 @@ html.js .reveal.is-visible {
 }
 
 .cases-hero {
-  padding-block: clamp(44px, 7vh, 76px) clamp(40px, 6vh, 68px);
+  padding-block: clamp(44px, 7vh, 76px) clamp(42px, 7vh, 80px);
 }
 
 .cases-hero-grid {
@@ -40,7 +40,7 @@ html.js .reveal.is-visible {
 }
 
 .cases-title h1 {
-  max-width: 15ch;
+  max-width: 18ch;
   font-size: clamp(54px, min(6.4vw, 12.8vh), 124px);
   font-weight: 500;
   line-height: .92;
@@ -75,57 +75,26 @@ html.js .reveal.is-visible {
   padding: 0;
   border-top: 1px solid var(--inverse-line);
   list-style: none;
-  counter-reset: reading;
 }
 
-.cases-reading-panel li {
-  display: grid;
-  grid-template-columns: 28px 1fr;
+.cases-reading-panel li { border-bottom: 1px solid var(--inverse-line); }
+.cases-reading-panel a {
+  display: flex;
   gap: 12px;
-  padding: clamp(10px, 1.2vh, 16px) 0;
-  border-bottom: 1px solid var(--inverse-line);
-  color: rgb(250 249 245 / 84%);
-  font-size: 15px;
-  counter-increment: reading;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 54px;
+  font-size: clamp(16px, 1.25vw, 21px);
+  letter-spacing: -.015em;
+  text-decoration: none;
 }
+.cases-reading-panel a::after { content: "↗"; color: var(--signal); }
+.cases-reading-panel a:is(:hover, :focus-visible) { color: var(--signal); }
 
-.cases-reading-panel li::before {
-  content: "0" counter(reading);
-  color: var(--signal);
-  font: 500 9px/1.8 var(--mono);
-}
-
-.cases-reading-panel small {
-  color: rgb(250 249 245 / 55%);
-  font: 500 9px/1.6 var(--mono);
-  letter-spacing: .035em;
-  text-transform: uppercase;
-}
-
-.cases-index {
-  padding-bottom: var(--section);
-}
-
-.case-index-head {
-  display: grid;
-  grid-template-columns: minmax(180px, .32fr) minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 74px);
-  padding-top: 26px;
-  border-top: 1px solid var(--ink);
-}
-
-.case-index-head h2 {
-  max-width: 15ch;
-  font-size: clamp(34px, 4vw, 64px);
-  font-weight: 500;
-  line-height: .98;
-  letter-spacing: -.05em;
-}
-
+.cases-index { padding-bottom: var(--section); }
 .case-index-list {
   display: grid;
-  gap: 0;
-  margin-top: 56px;
+  margin-top: 22px;
   border-top: 1px solid var(--line-strong);
 }
 
@@ -215,6 +184,7 @@ html.js .reveal.is-visible {
 }
 
 .case-index-copy .case-index-summary {
+  margin-top: 18px;
   max-width: 48ch;
   color: var(--muted);
   font-size: 17px;
@@ -231,7 +201,7 @@ html.js .reveal.is-visible {
 }
 
 .case-index-tags li {
-  font: 500 9px/1.5 var(--mono);
+  font: 500 11px/1.5 var(--mono);
   letter-spacing: .035em;
   text-transform: uppercase;
 }
@@ -378,8 +348,8 @@ html.js .reveal.is-visible {
 }
 
 .case-facts dt {
-  color: rgb(250 249 245 / 48%);
-  font: 500 9px/1.6 var(--mono);
+  color: var(--paper-deep);
+  font: 500 11px/1.6 var(--mono);
   letter-spacing: .04em;
   text-transform: uppercase;
 }
@@ -444,6 +414,54 @@ html.js .reveal.is-visible {
 }
 
 .case-detail .case-section-head { margin-bottom: 40px; }
+
+.case-detail--arena .case-section-head {
+  grid-template-columns: minmax(0, .44fr) minmax(0, .56fr);
+  gap: clamp(34px, 6vw, 92px);
+  align-items: start;
+  margin-bottom: 0;
+}
+.schedule-example { border-block: 1px solid var(--line-strong); }
+.schedule-example summary {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+.schedule-example summary::-webkit-details-marker { display: none; }
+.schedule-example summary::after { content: "+"; color: var(--signal-dark); font-size: 24px; }
+.schedule-example[open] summary::after { content: "−"; }
+.schedule-example summary:is(:hover, :focus-visible) { color: var(--signal-dark); }
+.schedule-example .case-media { margin-block: 20px; }
+.case-detail--arena .case-section-head h2 { max-width: 24ch; }
+.schedule-plate {
+  padding: clamp(18px, 2vw, 30px);
+  background: var(--ink);
+}
+.schedule-plate .case-section-label { color: var(--paper); }
+.schedule-plate .case-section-label::before { background: var(--signal); }
+.schedule-heading { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.schedule-replay {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--paper);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.schedule-replay:is(:hover, :focus-visible) { color: var(--signal); }
+.schedule-rink { display: block; width: 100%; margin-top: 16px; }
+@media (max-width: 960px) {
+  .case-detail--arena .case-section-head { grid-template-columns: 1fr; gap: 24px; }
+  .schedule-rink { max-height: 235px; }
+}
 
 .case-detail-layout {
   display: grid;
@@ -551,7 +569,7 @@ html.js .reveal.is-visible {
 .case-deliverable-head .meta { color: var(--signal-dark); }
 
 .case-deliverable-head h3 {
-  max-width: 13ch;
+  max-width: 15ch;
   font-size: clamp(30px, 3.2vw, 50px);
   font-weight: 500;
   line-height: 1.02;
@@ -682,7 +700,7 @@ html.js .reveal.is-visible {
   gap: 14px;
   align-items: flex-start;
   color: var(--signal-dark);
-  font: 500 10px/1.6 var(--mono);
+  font: 500 11px/1.6 var(--mono);
   letter-spacing: .04em;
   text-transform: uppercase;
 }
@@ -1037,7 +1055,6 @@ html.js .reveal.is-visible {
   .case-quote-grid { grid-template-columns: 1fr; }
 
   .cases-reading-panel { max-width: 560px; }
-  .case-index-head,
   .case-index-item { grid-template-columns: 1fr; }
   .case-index-item:nth-child(even) .case-index-copy,
   .case-index-item:nth-child(even) .case-index-visual { order: initial; }
@@ -1072,11 +1089,9 @@ html.js .reveal.is-visible {
 
 @media (max-width: 720px) {
   .cases-hero { padding-top: 40px; }
-  .cases-title h1 { font-size: clamp(48px, 15vw, 74px); }
+  .cases-title h1 { font-size: clamp(41px, 12.7vw, 74px); }
   .cases-reading-panel { padding: 22px; }
-  .case-index-head { grid-template-columns: 1fr; gap: 16px; }
-  .case-index-list { margin-top: 36px; }
-  .case-index-visual { min-height: 250px; }
+  .case-index-visual { min-height: 0; }
   .case-index-copy { min-height: 340px; padding: 24px; }
   .case-index-copy h3 { font-size: clamp(40px, 13vw, 58px); }
   .cases-method-step { grid-template-columns: 48px minmax(0, 1fr); gap: 14px; }
@@ -1122,4 +1137,114 @@ html.js .reveal.is-visible {
 @media (prefers-reduced-motion: reduce) {
   .case-index-visual img,
   .case-media img { transition: none; }
+}
+
+/* DDC / Handbook spread. The illustration and the text share a native radio group. */
+.book-jump { justify-self: start; color: var(--signal-dark); }
+.handbook {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 3.5vw, 60px);
+}
+.handbook-head {
+  display: grid;
+  grid-template-columns: minmax(156px, .34fr) minmax(0, .66fr);
+  gap: clamp(30px, 5vw, 76px);
+}
+.handbook-head h3 {
+  max-width: 26ch;
+  margin-bottom: 22px;
+  font-size: clamp(32px, 3.85vw, 64px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+.markings {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(26px, 4vw, 74px);
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(26px, 3vw, 52px);
+}
+.markings-drawing { position: relative; }
+.markings-drawing img { width: 100%; height: auto; display: block; }
+.marking-target {
+  position: absolute;
+  left: 55.5%;
+  width: 39%;
+  height: 14.2%;
+  cursor: pointer;
+}
+.marking-target[for="gross"] { top: 22%; }
+.marking-target[for="tare"] { top: 36.2%; }
+.marking-target[for="payload"] { top: 50.4%; }
+.markings:has(#gross:checked) [for="gross"],
+.markings:has(#tare:checked) [for="tare"],
+.markings:has(#payload:checked) [for="payload"] {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+}
+.markings-figure figcaption,
+.markings-key legend {
+  font: 500 12px/1.5 var(--mono);
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+.markings-figure figcaption { margin-top: 14px; text-align: center; }
+.markings-key { min-width: 0; border: 0; padding: 0; margin: 0; }
+.markings-key legend { padding: 0 0 20px; }
+.marking-choice {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 6px 14px;
+  align-items: center;
+  padding: 19px 0;
+  border-top: 1px solid var(--inverse-line);
+  cursor: pointer;
+  font: 500 clamp(17px, 1.55vw, 26px)/1.2 var(--mono);
+}
+.marking-choice:last-child { border-bottom: 1px solid var(--inverse-line); }
+.marking-choice input {
+  appearance: none;
+  color: var(--paper);
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 1px solid currentColor;
+  cursor: pointer;
+}
+.marking-choice input:checked { background: var(--signal); border-color: var(--signal); }
+.marking-choice:has(:checked) { color: var(--signal); }
+.marking-choice:has(:focus-visible) { outline: 2px solid var(--paper); outline-offset: 4px; }
+.marking-meaning { grid-column: 2 / -1; font: 400 16px/1.45 var(--sans); color: var(--paper); }
+@media (hover:hover) and (pointer:fine) {
+  .marking-target:hover { outline: 1px dashed var(--paper); outline-offset: -4px; }
+  .marking-choice:hover .marking-code { text-decoration: underline; text-underline-offset: 4px; }
+}
+.handbook-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 72px);
+}
+.handbook-notes h4 { margin: 0 0 12px; font-size: clamp(22px, 2vw, 32px); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
+.handbook-notes p { font-size: 16px; color: var(--ink-soft); }
+.handbook-action { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; justify-content: space-between; border-top: 1px solid var(--line-strong); padding-top: 28px; }
+.handbook-action p { font-weight: 500; font-size: clamp(24px, 2.3vw, 40px); max-width: 30ch; line-height: 1.1; letter-spacing: -.035em; }
+@media (max-width: 960px) {
+  .handbook-head, .handbook-notes, .markings { grid-template-columns: minmax(0, 1fr); }
+  .markings-figure { max-width: 570px; width: 100%; justify-self: center; }
+  .handbook-head { gap: 18px; }
+  .handbook-notes p { max-width: 62ch; }
+  .marking-choice { padding: 14px 0; }
+}
+@media (max-width: 520px) {
+  .markings { padding: 20px 16px; margin-inline: calc(-1 * var(--gutter)); gap: 22px; }
+  .markings-figure figcaption { font-size: 11px; }
+  .marking-choice { gap: 6px 10px; font-size: 16px; }
+  .handbook-head h3 { font-size: clamp(26px, 8vw, 38px); }
+  .handbook-action .button { width: 100%; }
+}
+@media (forced-colors: active) {
+  .marking-choice input { appearance: auto; }
 }

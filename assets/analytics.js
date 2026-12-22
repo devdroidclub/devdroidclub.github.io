@@ -86,7 +86,13 @@
     <div><strong id="consentTitle"></strong><p></p><a href="/?privacy=1" target="_blank" rel="noopener"></a></div>
     <button id="analyticsAccept" type="button"></button>
     <button id="analyticsReject" type="button"></button>`;
-  document.body.append(panel);
+  const firstSection = document.querySelector("main > #home, main > #project");
+  if (firstSection) {
+    firstSection.after(panel);
+    panel.classList.add("consent-inline");
+  } else {
+    document.body.append(panel);
+  }
   const find = selector => panel.querySelector(selector);
   function translate() {
     const en = document.documentElement.lang.startsWith("en");
@@ -139,7 +145,9 @@
   function close() {
     const restoreFocus = panel.contains(document.activeElement);
     panel.hidden = true;
-    if (restoreFocus) settings.focus({ preventScroll: true });
+    if (restoreFocus && !panel.classList.contains("consent-inline")) {
+      settings.focus({ preventScroll: true });
+    }
   }
   function choose(choice) {
     try { localStorage.setItem(key, choice); } catch { /* Current page only. */ }
@@ -147,6 +155,7 @@
     apply(choice);
   }
   settings.onclick = () => {
+    panel.classList.remove("consent-inline");
     panel.hidden = false;
     find("#analyticsAccept").focus();
   };

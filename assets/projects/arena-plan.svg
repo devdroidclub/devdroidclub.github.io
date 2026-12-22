@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 228" fill="none">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 1h2" stroke="#faf9f5" opacity=".26" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6 6 0" stroke="#f05b2a" stroke-width="1"/>
+    </pattern>
+    <rect id="ice" x="-203" y="-102" width="406" height="204" rx="52"/>
+    <g id="zone">
+      <circle r="31" stroke-width="1.8"/>
+      <circle r="3" fill="currentColor"/>
+      <path d="M-7-8h-5v5m19-5h5v5M-7 8h-5V3m19 5h5V3M-6-30v-6M6-30v-6M-6 30v6M6 30v6"/>
+    </g>
+    <g id="end">
+      <path d="M73-102v204" stroke-width="4"/>
+      <path d="M178-94V94M178-15a15 15 0 1 0 0 30" stroke-width="2"/>
+      <path d="M178-8h8l4 4v8l-4 4h-8z" stroke-width="2"/>
+      <use href="#zone" x="125" y="50"/><use href="#zone" x="125" y="-50"/>
+      <path d="M58 50h4M58-50h4" stroke-width="5"/>
+    </g>
+  </defs>
+  <path fill="url(#grid)" d="M0 0h520v228H0z"/>
+  <g stroke="#faf9f5" stroke-width="1" opacity=".48">
+    <path d="M6 14h16M14 6v16M498 14h16m-8-8v16M6 214h16m-8-8v16M498 214h16m-8-8v16"/>
+    <path d="M12 167 388 9M133 219 509 61" stroke-dasharray="3 5"/>
+  </g>
+  <g transform="matrix(.91 -.382 .582 .386 260 126)" stroke="#faf9f5" stroke-width="1.7" color="#faf9f5">
+    <use href="#ice" y="0" fill="#11110f" stroke-width="2.6"/>
+    <use href="#ice" transform="translate(9.1 -14.3)" stroke-opacity=".45"/>
+    <use href="#ice" transform="translate(18.2 -28.6)" fill="#11110f" stroke-width="2.8"/>
+    <g transform="translate(18.2 -28.6)">
+      <use href="#ice" transform="scale(.972 .947)" stroke-opacity=".6"/>
+      <use href="#end"/><use href="#end" transform="rotate(180)"/>
+      <path d="M0-101v202" stroke-width="4" stroke="#f05b2a"/>
+      <circle r="33" stroke-width="2.7" fill="url(#hatch)"/>
+      <circle r="6" fill="#f05b2a" stroke="none"/>
+      <path d="M-155 102h310m-310 0-18 29m58-29-18 29m58-29-18 29m58-29-18 29m58-29-18 29m58-29-18 29m58-29-18 29m58-29-18 29M203-46l-18 29m18 3-18 29m18 3-18 29m18 3-18 29m4 0-18 29m-4-13-18 29" stroke-width="1.25" opacity=".64"/>
+    </g>
+  </g>
+  <path d="m383 54 14 7-12 9" stroke="#f05b2a" stroke-width="3"/>
+</svg>

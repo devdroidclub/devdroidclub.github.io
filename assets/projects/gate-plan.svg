@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -70 520 330" fill="none" stroke="#faf9f5" stroke-width="1.5" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 1h2" opacity=".28"/>
+    </pattern>
+    <pattern id="louvres" width="10" height="118" patternUnits="userSpaceOnUse">
+      <path d="M1 0v118m3-118v118" stroke-width=".85" stroke-opacity=".64"/>
+    </pattern>
+    <g id="post">
+      <path d="M-7 0V-138l8-4 9 4V0L2 4z" fill="#11110f"/>
+      <path d="M-7-138l9 4 8-4M2-134V4M-7-125l9 4 8-4"/>
+      <path d="m-11 0 13 6 13-6v6L2 12l-13-6z" fill="#11110f"/>
+      <path d="M-3-112v9" stroke="#f05b2a" stroke-width="4"/>
+    </g>
+    <g id="guide">
+      <path d="M0-6V6M-6 0H6" stroke-width="1"/>
+    </g>
+  </defs>
+  <path d="M0-70h520v330H0z" fill="url(#grid)" stroke="none"/>
+  <g stroke-opacity=".45">
+    <use href="#guide" x="14" y="-55"/><use href="#guide" x="506" y="-55"/>
+    <use href="#guide" x="14" y="241"/><use href="#guide" x="506" y="241"/>
+    <path d="M32 237 490 99M14 207l118 44M286 239l218-66M240 101l249 94M186 163l215 80M38 169l179 69" stroke-dasharray="4 5"/>
+  </g>
+  <g transform="translate(30 198) skewY(-16.7)">
+    <path d="M0 0h461M0 6h461" stroke-opacity=".55"/>
+    <g fill="#11110f">
+      <path d="M0-120h68V-3H0zM260-120h201V-3H260z"/>
+      <path d="M5-115h58V-9H5zM265-115h191V-9H265z" fill="url(#louvres)"/>
+    </g>
+    <path d="M68-120h192V-3H68z" stroke-dasharray="5 5" stroke-opacity=".42"/>
+    <path d="M68 45h192M68 37v15m192-15v15M78 40l-10 5 10 5m172-10 10 5-10 5" stroke="#f05b2a"/>
+    <path d="M87-138h150m-13-7 13 7-13 7" stroke="#f05b2a" stroke-width="3"/>
+  </g>
+  <use href="#post" x="98" y="178"/>
+  <use href="#post" x="290" y="120"/>
+  <path d="M89 217 517 89M89 221l428-128" stroke-opacity=".8"/>
+  <path d="M98 178l15 20M98 44l15 40M290 120l15 20" stroke="#f05b2a" stroke-dasharray="3 4"/>
+</svg>

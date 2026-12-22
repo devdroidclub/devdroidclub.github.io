@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none" stroke="#faf9f5" stroke-width="3" stroke-linejoin="round">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #subject.play .pencil { animation: write 1.8s ease-in-out; }
+      #subject.play .approved { animation: confirm 1.8s ease-in-out; }
+      #subject.play .signature { animation: sign 1.8s linear; }
+      @keyframes write {
+        0%, 100% { translate: 0 0; }
+        20% { translate: -46px 30px; }
+        30% { translate: -30px 18px; }
+        37% { translate: -16px 21px; }
+        47% { translate: 0 5px; }
+        55% { translate: 16px 9px; }
+        65% { translate: 44px -7px; }
+        80% { translate: 32px -47px; }
+      }
+      @keyframes confirm {
+        18%, 55% { opacity: .2; transform: translate(275px,268px) scale(.93); }
+        77% { opacity: 1; transform: translate(275px,268px) scale(1.09); }
+      }
+      @keyframes sign { 16%, 20% { opacity: .4; } 70% { opacity: 1; } }
+    }
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" x="16" y="0" patternUnits="userSpaceOnUse">
+      <circle r="1.25" cx="2" cy="2" fill="#faf9f5" stroke="none" opacity=".23"/>
+    </pattern>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1M0 9 9 0M8 10 10 8" stroke="#faf9f5" stroke-width="1.3" opacity=".55"/>
+    </pattern>
+    <pattern id="orange" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1M0 8 8 0M7 9 9 7" stroke="#f05b2a" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path fill="#11110f" stroke="none" d="M0 0H800V480H0z"/>
+  <path fill="url(#grid)" stroke="none" d="M32 24H768V456H32z"/>
+  <g stroke-width="1.6" opacity=".55">
+    <path d="M26 36h20m-10-10v20M754 36h20m-10-10v20M26 444h20m-10-10v20M754 444h20m-10-10v20"/>
+    <path d="M400 24v12m0 408v12M26 240h12m724 0h12"/>
+  </g>
+  <g id="subject" fill="#11110f">
+    <path d="M75 203 370 69 745 236M94 257 471 425 737 307M127 412 675 105" fill="none" stroke-width="1.6" stroke-dasharray="7 7" opacity=".55"/>
+    <g transform="matrix(1 -.405 .82 .54 97 212)">
+      <path d="M0 7H385V374H0Z"/>
+      <path d="M0 7H385V374H0Z" fill="url(#hatch)"/>
+      <path d="M0 0H385V364H0Z"/>
+      <path d="M20 19H365V346H20Z"/>
+      <path d="M32 35H157V60H32Z" fill="url(#hatch)"/>
+      <path d="M32 90h146" stroke-width="1.7" fill="none"/>
+      <path d="M32 106h146" stroke-width="1.7" fill="none"/>
+      <path d="M32 122h146" stroke-width="1.7" fill="none"/>
+      <path d="M32 138h102.19999999999999" stroke-width="1.7" fill="none"/>
+      <path d="M220 45h117v108H220Z M220 99h54V45M275 99v54M296 70h15V55"/>
+      <path d="M45 221h95" stroke-width="1.7" fill="none"/>
+      <path d="M45 237h95" stroke-width="1.7" fill="none"/>
+      <path d="M45 253h66.5" stroke-width="1.7" fill="none"/>
+      <path d="M36 288h110v38H36Z"/>
+      <path class="signature" d="M46 306h90M20 191h345M188 191v155" stroke-width="1.7" fill="none"/>
+      <g class="approved" transform="translate(275 268)" stroke="#f05b2a">
+        <circle cx="0" cy="0" r="63" stroke-width="4"/>
+        <circle cx="0" cy="0" r="48" fill="url(#orange)"/>
+        <path d="M-25-5-4 20 34-23" fill="none" stroke-width="10"/>
+      </g>
+    </g>
+    <g class="pencil" transform="rotate(-43 538 238)">
+      <path d="M447 221H718v34H447Z"/>
+      <path d="M447 221H718v34H447Z" fill="url(#hatch)"/>
+      <path d="M448 221l-43 17 43 17ZM471 221h207v15H471ZM678 221h17v34h-17Z"/>
+      <path d="M404 238l19-7v14Z" stroke="#f05b2a" fill="#f05b2a"/>
+      <path d="M695 221h31v34h-31Z" fill="url(#orange)" stroke="#f05b2a"/>
+      <path d="M709 221v34" stroke-width="1.7" fill="none"/>
+    </g>
+    <path d="M599 322h50l49-44h48" stroke="#f05b2a" stroke-width="2" fill="none"/>
+    <circle cx="599" cy="322" r="5" fill="#f05b2a" stroke="none"/>
+  </g>
+</svg>

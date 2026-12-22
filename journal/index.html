@@ -18,7 +18,7 @@
   <meta name="twitter:title" content="Журнал DDC — практика бизнеса и ИИ">
   <meta name="twitter:description" content="Практические статьи DDC о цифровых продуктах, ИИ и данных для предпринимателей, руководителей и креативных команд.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="journal.css">
+  <link rel="stylesheet" href="journal.css?v=20261218m">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,41 +43,46 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "url": "https://devdroidclub.site/journal/first-ai-workflow/"
+          "url": "https://devdroidclub.site/journal/manual-work-time/"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "url": "https://devdroidclub.site/journal/prototype-to-product/"
+          "url": "https://devdroidclub.site/journal/first-ai-workflow/"
         },
         {
           "@type": "ListItem",
           "position": 3,
-          "url": "https://devdroidclub.site/journal/knowledge-base/"
+          "url": "https://devdroidclub.site/journal/prototype-to-product/"
         },
         {
           "@type": "ListItem",
           "position": 4,
-          "url": "https://devdroidclub.site/journal/ai-agents-in-production/"
+          "url": "https://devdroidclub.site/journal/knowledge-base/"
         },
         {
           "@type": "ListItem",
           "position": 5,
-          "url": "https://devdroidclub.site/journal/cost-of-ai/"
+          "url": "https://devdroidclub.site/journal/ai-agents-in-production/"
         },
         {
           "@type": "ListItem",
           "position": 6,
-          "url": "https://devdroidclub.site/journal/dashboards-decisions/"
+          "url": "https://devdroidclub.site/journal/cost-of-ai/"
         },
         {
           "@type": "ListItem",
           "position": 7,
-          "url": "https://devdroidclub.site/journal/project-brief/"
+          "url": "https://devdroidclub.site/journal/dashboards-decisions/"
         },
         {
           "@type": "ListItem",
           "position": 8,
+          "url": "https://devdroidclub.site/journal/project-brief/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
           "url": "https://devdroidclub.site/journal/automation-without-ai/"
         }
       ]
@@ -120,81 +125,83 @@
       <div class="hero-grid">
         <div class="hero-copy reveal">
           <p class="eyebrow signal" data-i18n="hero.kicker">Журнал DDC</p>
-          <h1 data-i18n-html="hero.title">Практика бизнеса<br>и <em>ИИ.</em></h1>
-          <p class="hero-lead" data-i18n="hero.lead">Разбираем, как цифровые продукты, искусственный интеллект и данные меняют решения, работу команд и опыт клиентов.</p>
+          <h1 data-i18n-html="hero.title">Практика бизнеса и <em>ИИ.</em></h1>
+          <p class="hero-lead" data-i18n="hero.lead">Как оценить ручную работу, выбрать задачу для ИИ и проверить продукт до запуска.</p>
         </div>
-        <aside class="issue-panel inverse reveal" aria-label="Темы выпуска">
-          <p class="meta" data-i18n="issue.label">Темы журнала</p>
-          <ul>
-            <li data-i18n="issue.ai">ИИ в рабочих процессах</li>
-            <li data-i18n="issue.product">От идеи к рабочему продукту</li>
-            <li data-i18n="issue.knowledge">Документы, знания и данные</li>
-          </ul>
-          <p class="meta" data-i18n="issue.note">Материалы созданы редакцией DDC.</p>
-        </aside>
       </div>
     </section>
 
     <section class="stories container" aria-labelledby="featured-title">
       <article class="featured-story reveal">
-        <div class="featured-visual inverse">
-          <svg class="icon" aria-hidden="true"><use href="../assets/ddc-icons.svg#i-ai"></use></svg>
-          <strong data-i18n-html="feature.visual">Цена<br>ошибки</strong>
+        <div class="featured-visual">
+          <img src="manual-work-time/cover.svg" width="800" height="480" alt="" fetchpriority="high">
         </div>
         <div class="featured-copy">
           <div>
-            <p class="story-type signal" data-i18n="feature.type">Практический разбор</p>
-            <a class="story-link" href="first-ai-workflow/">
-              <h2 id="featured-title" data-i18n="feature.title">Первый проект с ИИ: выбирайте по цене ошибки</h2>
-            </a>
+            <p class="story-type signal" data-i18n="feature.type">Автоматизация</p>
+            <h2 id="featured-title" data-i18n="feature.title">Сколько времени уходит на ручную работу</h2>
           </div>
-          <p class="lead" data-i18n="feature.excerpt">Красивая демонстрация показывает возможности. Рабочий проект начинается с вопроса, что случится при ошибке и сколько будет стоить исправление.</p>
-          <a class="text-link" href="first-ai-workflow/" data-i18n="feature.link">Открыть статью</a>
+          <p class="lead" data-i18n="feature.excerpt">Почему мы убрали из калькулятора вопрос о будущей экономии и что можно посчитать до начала разработки.</p>
+          <a class="text-link" href="manual-work-time/" id="open-featured-title" aria-labelledby="open-featured-title featured-title" data-i18n="feature.link">Открыть статью</a>
         </div>
       </article>
 
       <div class="story-grid reveal-group">
         <article class="story-card">
+          <img src="first-ai-workflow/cover.svg" width="800" height="480" alt="" loading="lazy" decoding="async">
+          <p class="story-type" data-i18n="card.first.type">ИИ в рабочих процессах</p>
+          <h3 id="story-first-ai-workflow" data-i18n="card.first.title">С какой задачи я бы начал внедрение ИИ</h3>
+          <p data-i18n="card.first.excerpt">Как отличить справку о занятии от обещания места в группе и выбрать первую задачу для ИИ.</p>
+          <a class="text-link" href="first-ai-workflow/" id="open-story-first-ai-workflow" aria-labelledby="open-story-first-ai-workflow story-first-ai-workflow" data-i18n="card.link">Открыть статью</a>
+        </article>
+        <article class="story-card">
+          <img src="prototype-to-product/cover.svg" width="800" height="480" alt="" loading="lazy" decoding="async">
           <p class="story-type" data-i18n="card.production.type">Продукт и разработка</p>
-          <h3 data-i18n="card.production.title">Когда прототип пора превращать в рабочий продукт</h3>
-          <p data-i18n="card.production.excerpt">Ошибки связи, повторные отправки, потерянный доступ и данные, которые изменились в самый неудобный момент.</p>
-          <a class="text-link" href="prototype-to-product/" data-i18n="card.link">Открыть статью</a>
+          <h3 id="story-prototype-to-product" data-i18n="card.production.title">Когда прототип можно отдавать клиентам</h3>
+          <p data-i18n="card.production.excerpt">Что произойдёт при повторной отправке, кто подхватит обращение и как проверить обе стороны сервиса до запуска.</p>
+          <a class="text-link" href="prototype-to-product/" id="open-story-prototype-to-product" aria-labelledby="open-story-prototype-to-product story-prototype-to-product" data-i18n="card.link">Открыть статью</a>
         </article>
         <article class="story-card">
+          <img src="knowledge-base/cover.svg" width="800" height="480" alt="" loading="lazy" decoding="async">
           <p class="story-type" data-i18n="card.knowledge.type">Знания и данные</p>
-          <h3 data-i18n="card.knowledge.title">Что делает базу знаний полезной для сотрудников</h3>
-          <p data-i18n="card.knowledge.excerpt">Поиск находит документ. Полезная система помогает решить задачу и показывает надёжное основание ответа.</p>
-          <a class="text-link" href="knowledge-base/" data-i18n="card.link">Открыть статью</a>
+          <h3 id="story-knowledge-base" data-i18n="card.knowledge.title">Как понять, что справочник помогает в работе</h3>
+          <p data-i18n="card.knowledge.excerpt">На примере «Книги логиста» для ТЛК показываю, как проверить инструкцию на реальном рабочем вопросе.</p>
+          <a class="text-link" href="knowledge-base/" id="open-story-knowledge-base" aria-labelledby="open-story-knowledge-base story-knowledge-base" data-i18n="card.link">Открыть статью</a>
         </article>
         <article class="story-card">
+          <img src="ai-agents-in-production/cover.svg" width="800" height="480" alt="" loading="lazy" decoding="async">
           <p class="story-type" data-i18n="card.agents.type">ИИ в рабочих процессах</p>
-          <h3 data-i18n="card.agents.title">AI-агенты в работе: где заканчивается автономия</h3>
-          <p data-i18n="card.agents.excerpt">Автономия против цены ошибки по цепочке действий.</p>
-          <a class="text-link" href="ai-agents-in-production/" data-i18n="card.link">Открыть статью</a>
+          <h3 id="story-ai-agents-in-production" data-i18n="card.agents.title">Что я готов поручить ИИ-агенту</h3>
+          <p data-i18n="card.agents.excerpt">На примере переноса занятия разбираю, какие действия можно доверить агенту и где нужно подтверждение клиента.</p>
+          <a class="text-link" href="ai-agents-in-production/" id="open-story-ai-agents-in-production" aria-labelledby="open-story-ai-agents-in-production story-ai-agents-in-production" data-i18n="card.link">Открыть статью</a>
         </article>
         <article class="story-card">
+          <img src="cost-of-ai/cover.svg" width="800" height="480" alt="" loading="lazy" decoding="async">
           <p class="story-type" data-i18n="card.cost.type">ИИ в рабочих процессах</p>
-          <h3 data-i18n="card.cost.title">Цена внедрения ИИ: считать не по токенам</h3>
-          <p data-i18n="card.cost.excerpt">Данные, интеграция, проверка и ошибки дороже модели.</p>
-          <a class="text-link" href="cost-of-ai/" data-i18n="card.link">Открыть статью</a>
+          <h3 id="story-cost-of-ai" data-i18n="card.cost.title">Сколько стоит один готовый ответ с ИИ</h3>
+          <p data-i18n="card.cost.excerpt">Как учесть проверку, исправления и поддержку, когда считаете стоимость работы с ИИ.</p>
+          <a class="text-link" href="cost-of-ai/" id="open-story-cost-of-ai" aria-labelledby="open-story-cost-of-ai story-cost-of-ai" data-i18n="card.link">Открыть статью</a>
         </article>
         <article class="story-card">
+          <img src="dashboards-decisions/cover.svg" width="800" height="480" alt="" loading="lazy" decoding="async">
           <p class="story-type" data-i18n="card.dashboards.type">Знания и данные</p>
-          <h3 data-i18n="card.dashboards.title">Почему дашборд не меняет решения</h3>
-          <p data-i18n="card.dashboards.excerpt">Метрики без альтернатив не приводят к решению.</p>
-          <a class="text-link" href="dashboards-decisions/" data-i18n="card.link">Открыть статью</a>
+          <h3 id="story-dashboards-decisions" data-i18n="card.dashboards.title">Что делать, если на графике стало меньше заявок</h3>
+          <p data-i18n="card.dashboards.excerpt">Как отличить падение спроса от нехватки свободных мест и какой показатель добавить в отчёт.</p>
+          <a class="text-link" href="dashboards-decisions/" id="open-story-dashboards-decisions" aria-labelledby="open-story-dashboards-decisions story-dashboards-decisions" data-i18n="card.link">Открыть статью</a>
         </article>
         <article class="story-card">
+          <img src="project-brief/cover.svg" width="800" height="480" alt="" loading="lazy" decoding="async">
           <p class="story-type" data-i18n="card.brief.type">Продукт и разработка</p>
-          <h3 data-i18n="card.brief.title">Как сформулировать задачу, чтобы её поняли с первого раза</h3>
-          <p data-i18n="card.brief.excerpt">Результат, ограничения и критерий готовности до оценки цены.</p>
-          <a class="text-link" href="project-brief/" data-i18n="card.link">Открыть статью</a>
+          <h3 id="story-project-brief" data-i18n="card.brief.title">Как я ставлю задачу на разработку</h3>
+          <p data-i18n="card.brief.excerpt">Как из просьбы добавить выгрузку получить задачу, которую можно принять на реальном примере.</p>
+          <a class="text-link" href="project-brief/" id="open-story-project-brief" aria-labelledby="open-story-project-brief story-project-brief" data-i18n="card.link">Открыть статью</a>
         </article>
         <article class="story-card">
+          <img src="automation-without-ai/cover.svg" width="800" height="480" alt="" loading="lazy" decoding="async">
           <p class="story-type" data-i18n="card.automation.type">ИИ в рабочих процессах</p>
-          <h3 data-i18n="card.automation.title">Почему автоматизация без ИИ чаще выигрывает</h3>
-          <p data-i18n="card.automation.excerpt">Цена ошибки и поддерживаемость против новизны.</p>
-          <a class="text-link" href="automation-without-ai/" data-i18n="card.link">Открыть статью</a>
+          <h3 id="story-automation-without-ai" data-i18n="card.automation.title">Когда для автоматизации хватает обычных правил</h3>
+          <p data-i18n="card.automation.excerpt">Что можно поручить обычной загрузке из Excel, где остановиться и когда действительно пригодится ИИ.</p>
+          <a class="text-link" href="automation-without-ai/" id="open-story-automation-without-ai" aria-labelledby="open-story-automation-without-ai story-automation-without-ai" data-i18n="card.link">Открыть статью</a>
         </article>
       </div>
     </section>
@@ -264,7 +271,7 @@
           <a href="./" data-i18n="nav.journal">Журнал</a>
           <a href="../project/" data-i18n="nav.dossier">Проект</a>
           <a href="../#contact" data-i18n="nav.contact">Контакты</a>
-          <a href="../#ai" data-i18n="nav.ai">ИИ и данные</a>
+          <a href="../#ai" data-i18n="nav.ai">Расчёт времени</a>
         </nav>
       </div>
       <div class="footer-bottom">
@@ -285,7 +292,7 @@
       "journal": "Журнал",
       "dossier": "Проект",
       "contact": "Контакты",
-      "ai": "ИИ и данные"
+      "ai": "Расчёт времени"
     },
     "cta": {
       "short": "Обсудить задачу",
@@ -299,59 +306,56 @@
     },
     "hero": {
       "kicker": "Журнал DDC",
-      "title": "Практика бизнеса<br>и <em>ИИ.</em>",
-      "lead": "Разбираем, как цифровые продукты, искусственный интеллект и данные меняют решения, работу команд и опыт клиентов."
-    },
-    "issue": {
-      "label": "Темы журнала",
-      "ai": "ИИ в рабочих процессах",
-      "product": "От идеи к рабочему продукту",
-      "knowledge": "Документы, знания и данные",
-      "note": "Материалы созданы редакцией DDC."
+      "title": "Практика бизнеса и <em>ИИ.</em>",
+      "lead": "Как оценить ручную работу, выбрать задачу для ИИ и проверить продукт до запуска."
     },
     "feature": {
-      "visual": "Цена<br>ошибки",
-      "type": "Практический разбор",
-      "title": "Первый проект с ИИ: выбирайте по цене ошибки",
-      "excerpt": "Красивая демонстрация показывает возможности. Рабочий проект начинается с вопроса, что случится при ошибке и сколько будет стоить исправление.",
+      "type": "Автоматизация",
+      "title": "Сколько времени уходит на ручную работу",
+      "excerpt": "Почему мы убрали из калькулятора вопрос о будущей экономии и что можно посчитать до начала разработки.",
       "link": "Открыть статью"
     },
     "card": {
       "link": "Открыть статью",
+      "first": {
+        "type": "ИИ в рабочих процессах",
+        "title": "С какой задачи я бы начал внедрение ИИ",
+        "excerpt": "Как отличить справку о занятии от обещания места в группе и выбрать первую задачу для ИИ."
+      },
       "production": {
         "type": "Продукт и разработка",
-        "title": "Когда прототип пора превращать в рабочий продукт",
-        "excerpt": "Ошибки связи, повторные отправки, потерянный доступ и данные, которые изменились в самый неудобный момент."
+        "title": "Когда прототип можно отдавать клиентам",
+        "excerpt": "Что произойдёт при повторной отправке, кто подхватит обращение и как проверить обе стороны сервиса до запуска."
       },
       "knowledge": {
         "type": "Знания и данные",
-        "title": "Что делает базу знаний полезной для сотрудников",
-        "excerpt": "Поиск находит документ. Полезная система помогает решить задачу и показывает надёжное основание ответа."
+        "title": "Как понять, что справочник помогает в работе",
+        "excerpt": "На примере «Книги логиста» для ТЛК показываю, как проверить инструкцию на реальном рабочем вопросе."
       },
       "agents": {
         "type": "ИИ в рабочих процессах",
-        "title": "AI-агенты в работе: где заканчивается автономия",
-        "excerpt": "Автономия против цены ошибки по цепочке действий."
+        "title": "Что я готов поручить ИИ-агенту",
+        "excerpt": "На примере переноса занятия разбираю, какие действия можно доверить агенту и где нужно подтверждение клиента."
       },
       "cost": {
         "type": "ИИ в рабочих процессах",
-        "title": "Цена внедрения ИИ: считать не по токенам",
-        "excerpt": "Данные, интеграция, проверка и ошибки дороже модели."
+        "title": "Сколько стоит один готовый ответ с ИИ",
+        "excerpt": "Как учесть проверку, исправления и поддержку, когда считаете стоимость работы с ИИ."
       },
       "dashboards": {
         "type": "Знания и данные",
-        "title": "Почему дашборд не меняет решения",
-        "excerpt": "Метрики без альтернатив не приводят к решению."
+        "title": "Что делать, если на графике стало меньше заявок",
+        "excerpt": "Как отличить падение спроса от нехватки свободных мест и какой показатель добавить в отчёт."
       },
       "brief": {
         "type": "Продукт и разработка",
-        "title": "Как сформулировать задачу, чтобы её поняли с первого раза",
-        "excerpt": "Результат, ограничения и критерий готовности до оценки цены."
+        "title": "Как я ставлю задачу на разработку",
+        "excerpt": "Как из просьбы добавить выгрузку получить задачу, которую можно принять на реальном примере."
       },
       "automation": {
         "type": "ИИ в рабочих процессах",
-        "title": "Почему автоматизация без ИИ чаще выигрывает",
-        "excerpt": "Цена ошибки и поддерживаемость против новизны."
+        "title": "Когда для автоматизации хватает обычных правил",
+        "excerpt": "Что можно поручить обычной загрузке из Excel, где остановиться и когда действительно пригодится ИИ."
       }
     },
     "topics": {
@@ -403,7 +407,7 @@
       "journal": "Journal",
       "dossier": "Project",
       "contact": "Contact",
-      "ai": "AI & Data"
+      "ai": "Time calculator"
     },
     "cta": {
       "short": "Discuss a task",
@@ -417,59 +421,56 @@
     },
     "hero": {
       "kicker": "DDC Journal",
-      "title": "Business and AI<br><em>in practice.</em>",
-      "lead": "How digital products, artificial intelligence and data change decisions, team workflows and customer experience."
-    },
-    "issue": {
-      "label": "Journal topics",
-      "ai": "AI in daily work",
-      "product": "From idea to a working product",
-      "knowledge": "Documents, knowledge and data",
-      "note": "Articles by the DDC editorial team."
+      "title": "Business and AI <em>in practice.</em>",
+      "lead": "How to measure manual work, choose a task for AI and test a product before launch."
     },
     "feature": {
-      "visual": "Cost of<br>error",
-      "type": "Practical analysis",
-      "title": "Your first AI project should be chosen by the cost of error",
-      "excerpt": "A polished demo shows possibility. A working project starts with what happens when it is wrong and how much the correction costs.",
+      "type": "Automation",
+      "title": "How much time goes into manual work?",
+      "excerpt": "Why we removed a field from our calculator and what a team can measure before development starts.",
       "link": "Read article"
     },
     "card": {
       "link": "Read article",
+      "first": {
+        "type": "AI in daily work",
+        "title": "Where I would start with AI",
+        "excerpt": "A timetable tells you when a class starts. What would an assistant need to know before inviting a family to attend?"
+      },
       "production": {
         "type": "Product and development",
-        "title": "When a prototype should become a working product",
-        "excerpt": "Connection errors, repeated submissions, lost access and data that changes at the worst possible moment."
+        "title": "When is a prototype ready for customers?",
+        "excerpt": "What happens when someone submits twice, who picks up the request and how to test both sides before launch."
       },
       "knowledge": {
         "type": "Knowledge and data",
-        "title": "What makes a knowledge base useful to employees",
-        "excerpt": "Search finds a document. A useful system helps solve the task and shows reliable evidence for its answer."
+        "title": "Does the handbook help people do the job?",
+        "excerpt": "How I would test an instruction using a real question from the TLK Logistics Handbook."
       },
       "agents": {
         "type": "AI in daily work",
-        "title": "AI agents at work: where autonomy ends",
-        "excerpt": "Autonomy versus the cost of error across a chain of actions."
+        "title": "What I would let an AI agent do",
+        "excerpt": "Rescheduling a lesson shows where an agent can help and when the customer needs to confirm."
       },
       "cost": {
         "type": "AI in daily work",
-        "title": "The real cost of AI: don't measure it in tokens",
-        "excerpt": "Data, integration, review and errors cost more than the model."
+        "title": "What does one AI-assisted reply cost?",
+        "excerpt": "How to include review, corrections and integration support when calculating the cost of AI-assisted work."
       },
       "dashboards": {
         "type": "Knowledge and data",
-        "title": "Why a dashboard doesn't change decisions",
-        "excerpt": "Metrics without alternatives don't lead to a decision."
+        "title": "What to do when bookings fall",
+        "excerpt": "How to distinguish weaker demand from a shortage of places and what to add to the report."
       },
       "brief": {
         "type": "Product and development",
-        "title": "How to describe a task so it is understood the first time",
-        "excerpt": "Result, constraints and definition of done before pricing."
+        "title": "How I brief a development team",
+        "excerpt": "How a request for an export becomes a task the team can test with a real example."
       },
       "automation": {
         "type": "AI in daily work",
-        "title": "Why automation without AI often wins",
-        "excerpt": "Cost of error and maintainability versus novelty."
+        "title": "When simple rules are enough",
+        "excerpt": "What a spreadsheet import can handle, when to stop for a decision and where AI could help."
       }
     },
     "topics": {
@@ -515,5 +516,6 @@
 }
   </script>
   <script src="journal.js"></script>
+  <script src="../assets/journal-motion.js"></script>
 </body>
 </html>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none" stroke="#faf9f5" stroke-width="1.5">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 1h2" stroke-opacity=".18"/>
+    </pattern>
+    <pattern id="warning" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(37)">
+      <path d="M4 0v14" stroke="#f05b2a" stroke-width="7"/>
+    </pattern>
+    <g id="hinge">
+      <path d="M0 0h21l11 3v8l-11 3H0z" fill="#11110f"/>
+      <path d="M6-2h7v18H6zM22 4v6"/>
+    </g>
+    <g id="lock">
+      <path d="M-3 50v300h6V50z" fill="#11110f"/>
+      <path d="M-5 43H5v7H-5zM-5 350H5v7H-5zM-7 62H7v12H-7zM-7 162H7v12H-7zM-7 258H7v12H-7zM-7 324H7v12H-7z" fill="#11110f"/>
+      <path d="M-7 280H7v12H-7zM4 282h25l5 4v3H4zM21 279h6v14h-6z" fill="#11110f"/>
+    </g>
+    <g id="door">
+      <path d="M0 48h130v304H0zM6 54h118v292H6z"/>
+      <path d="M6 96h118M6 104h118M6 242h118M6 250h118M6 300h118" stroke-opacity=".4"/>
+      <use href="#hinge" y="72"/><use href="#hinge" y="151"/><use href="#hinge" y="225"/><use href="#hinge" y="319"/>
+      <use href="#lock" x="38"/><use href="#lock" x="96"/>
+    </g>
+    <g id="corner">
+      <path d="M0 0h20v14H0z" fill="#11110f"/>
+      <path d="M6 7h8" stroke-width="4"/>
+    </g>
+  </defs>
+  <path d="M0 0h640v400H0z" stroke="none" fill="url(#dots)"/>
+  <path d="M31 38h281v324H31z" fill="#11110f" stroke-width="2.6"/>
+  <path d="M33 45h277M33 356h277M39 45v311M304 45v311M171 46v308" stroke-width="2"/>
+  <use href="#corner" x="29" y="36"/><use href="#corner" x="294" y="36"/>
+  <use href="#corner" x="29" y="350"/><use href="#corner" x="294" y="350"/>
+  <use href="#door" x="40"/><use href="#door" transform="translate(303) scale(-1 1)"/>
+  <path d="M56 39h48v5H56zM239 39h48v5h-48z" fill="url(#warning)" stroke="none"/>
+  <g stroke-width="1" stroke-opacity=".72">
+    <path d="M90 80h35m-35 5h22m-22 5h27m105-10h32m-32 5h32m-32 5h12"/>
+    <path d="M90 120h35v33H90zM90 129h35M90 137h35M90 145h35M101 129v24M113 129v24"/>
+    <path d="M88 309h39v27H88zM93 315h29m-29 5h20m-20 5h29m-29 5h11"/>
+    <path d="M237 107l12 12-12 12-12-12z"/>
+  </g>
+  <path d="M219 148h38v56h-38z" stroke="#f05b2a" stroke-width="2"/>
+  <path d="M224 157h27m-27 5h18m-18 10h27m-27 5h18m-18 10h28m-28 5h23" stroke-width="2"/>
+  <path d="M255 146l99-58h251m-350 118 99 52h251" stroke="#f05b2a" stroke-dasharray="3 4"/>
+  <path d="M355 93v160m249-160v160" stroke-opacity=".36"/>
+  <path d="M351 88h8m-4-4v8m245 166h8m-4-4v8M351 258h8m-4-4v8m245-170h8m-4-4v8" stroke="#f05b2a" stroke-width="2"/>
+  <g stroke="none" fill="#faf9f5" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17" font-weight="500">
+    <text x="366" y="123">MAX. GROSS</text><text x="593" y="123" text-anchor="end">32 500 KG</text>
+    <text x="366" y="180">TARE</text><text x="593" y="180" text-anchor="end">3 850 KG</text>
+    <text x="366" y="236">PAYLOAD</text><text x="593" y="236" text-anchor="end">28 650 KG</text>
+  </g>
+  <path d="M364 145H595M364 201H595" stroke-opacity=".35"/>
+  <g stroke-opacity=".55">
+    <path d="M34 376h277M16 38v324M10 38h12m-12 324h12m9 8v12m281-12v12"/>
+    <path d="M400 294h150m-150 9h90m-90 9h114m-114 9h60" stroke-dasharray="2 3"/>
+  </g>
+</svg>

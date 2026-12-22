@@ -18,7 +18,7 @@
   <meta name="twitter:title" content="Начать проект — предварительный план проекта">
   <meta name="twitter:description" content="Соберите проектный бриф за два шага. Узнайте, что проверить до разработки и как по результату выбрать следующий шаг.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="project.css?v=20261207b">
+  <link rel="stylesheet" href="project.css?v=20261222a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -69,7 +69,7 @@
             "name": "Чем этот план поможет?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Вы получите вопрос, от которого зависит следующий этап проекта, способ его проверить и варианты действий по результату. Свой пример можно вписать в бриф и передать его команде."
+              "text": "Двух ответов достаточно для плана. Если уточните цель, в задании для коллеги появится дополнительная проверка. В плане есть два варианта действий. После проверки можно оставить подходящий вариант и его критерий успеха."
             }
           },
           {
@@ -77,7 +77,7 @@
             "name": "Можно ли пройти без контактов?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Да. Все четыре типа проекта и готовый план доступны без имени, почты и регистрации. Контакты нужны только для добровольной отправки плана в DDC."
+              "text": "Да. Все пять сценариев и готовый план доступны без имени, почты и регистрации. Контакты нужны только для добровольной отправки плана в DDC."
             }
           },
           {
@@ -149,64 +149,16 @@
   </header>
 
   <main id="content">
-    <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">Проект DDC / подготовка к старту</p>
-        <h1 id="hero-title">Определите проект <em>до начала разработки.</em></h1>
-        <p class="hero-lead">Выберите задачу и текущую ситуацию. Получите бриф с одной проверкой и двумя вариантами дальнейших действий.</p>
-        <div class="hero-actions">
-          <a class="primary-action" href="#project">Собрать план за два шага <span aria-hidden="true">↓</span></a>
-          <button class="secondary-action" id="exampleOpen" type="button" aria-expanded="false" aria-controls="examplePlan">Посмотреть пример плана</button>
-          <a class="hero-cases-link" href="../cases/">Посмотреть кейсы DDC</a>
-          <p class="hero-actions-note">Без регистрации. Почта нужна только, если захотите отправить план в DDC.</p>
-        </div>
-      </div>
-
-      <aside class="hero-project inverse" aria-label="Что будет в результате">
-        <div class="hero-project-head">
-          <span>ПЛАН ПРОЕКТА</span>
-          <span>DDC</span>
-        </div>
-        <div class="hero-project-body">
-          <article>
-            <span class="project-number">01</span>
-            <div>
-              <h2>Решение</h2>
-              <p>Какой вопрос стоит решить до затрат на разработку.</p>
-            </div>
-          </article>
-          <article>
-            <span class="project-number">02</span>
-            <div>
-              <h2>Проверка</h2>
-              <p>Что посмотреть на одном реальном примере.</p>
-            </div>
-          </article>
-          <article>
-            <span class="project-number">03</span>
-            <div>
-              <h2>Следующий шаг</h2>
-              <p>Куда двигаться в зависимости от того, что выяснится.</p>
-            </div>
-          </article>
-        </div>
-        <div class="hero-project-foot">
-          <span>РЕЗУЛЬТАТ МОЖНО<br>СОХРАНИТЬ И ПЕРЕДАТЬ КОМАНДЕ</span>
-          <span class="signal-mark" aria-hidden="true">P/</span>
-        </div>
-      </aside>
-    </section>
-
-    <section class="example-plan" id="examplePlan" hidden aria-labelledby="examplePlanTitle">
+    <dialog class="example-plan" id="examplePlan" aria-labelledby="examplePlanTitle">
       <div class="container">
         <header class="example-plan-head">
           <div>
             <p class="eyebrow">Условный пример / существующий продукт</p>
             <h2 id="examplePlanTitle" tabindex="-1">Как упростить запись на занятие?</h2>
           </div>
-          <button class="secondary-action" id="exampleClose" type="button">Вернуться к своему плану</button>
+          <button class="secondary-action" id="exampleClose" type="button">Закрыть пример ×</button>
         </header>
-        <p class="example-summary">Улучшить сайт или сервис · Клиентам трудно им пользоваться</p>
+        <p class="example-summary">Улучшить сайт или сервис · Клиенты не могут завершить действие</p>
         <div class="example-action-grid">
           <article>
             <span>Задача</span>
@@ -217,20 +169,30 @@
             <p>Попросите одного из родителей пройти запись с телефона. Отметьте, где пришлось искать подсказку или звонить.</p>
           </article>
         </div>
+        <p class="example-verdict"><strong>Задание для коллеги.</strong> Открой расписание на телефоне и выбери пробное занятие для ребёнка. На каком шаге захотелось позвонить?</p>
         <p class="example-verdict"><strong>Как принять решение.</strong> Если родители не понимают, какую группу выбрать, уточните описание рядом с расписанием. Если группу выбирают, а запись обрывается, проверьте форму на том же телефоне.</p>
         <p class="example-note">Это условный пример. Он не меняет уже введённые ответы и не отправляет заявку.</p>
       </div>
-    </section>
+    </dialog>
 
-    <section class="tool-section" id="project">
-      <div class="container">
+    <section class="tool-section" id="project" aria-labelledby="hero-title">
+      <div class="container project-layout">
+        <header class="hero">
+          <p class="eyebrow">Проект / DDC</p>
+          <h1 id="hero-title">Определите проект <em>до начала разработки.</em></h1>
+          <p class="hero-lead">Выберите задачу и подходящую ситуацию. Получите первый шаг, задание для коллеги и критерии проверки.</p>
+          <div class="hero-actions">
+            <button type="button" class="hero-cases-link" id="exampleOpen" aria-haspopup="dialog" aria-controls="examplePlan">Пример плана <span aria-hidden="true">↗</span></button>
+            <p>PDF без регистрации</p>
+          </div>
+        </header>
         <div class="tool-shell">
           <div class="progress">
             <div class="progress-copy">
-              <p id="progressLabel">Начать проект</p>
-              <p id="progressValue">Шаг 1 из 2</p>
+              <p id="progressLabel">Ваша задача</p>
+              <p id="progressValue">01 / Задача</p>
             </div>
-            <div class="progress-track" role="progressbar" aria-label="Прогресс проекта" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1">
+            <div class="progress-track" role="progressbar" aria-label="Прогресс проекта" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1">
               <span id="progressFill"></span>
             </div>
           </div>
@@ -251,122 +213,213 @@
                 <h2 id="questionTitle" tabindex="-1">Какая ситуация ближе к вашей?</h2>
                 <form class="ym-hide-content ym-disable-keys" id="projectForm">
                   <div class="choice-list" id="choiceList" role="radiogroup" aria-labelledby="questionTitle"></div>
+                  <p id="choiceError" role="alert" hidden>Выберите вариант. Если сомневаетесь, отметьте «Пока сложно сказать».</p>
                   <details class="project-note" id="projectNote">
-                    <summary>Добавить пару слов о задаче</summary>
+                    <summary>Описать свою задачу</summary>
                     <label class="field" for="goalInput">
-                      <span>Что хотелось бы изменить? Необязательно</span>
+                      <span>Пример для плана · необязательно</span>
                       <textarea id="goalInput" name="goal" rows="2" maxlength="500"></textarea>
                     </label>
                   </details>
-                  <button class="primary-action" type="submit">Получить план <span aria-hidden="true">→</span></button>
+                  <div class="question-actions">
+                    <button class="primary-action" type="submit" value="refine">Уточнить цель <span aria-hidden="true">→</span></button>
+                    <button class="back-button" type="submit" value="quick">Сразу к плану</button>
+                  </div>
                 </form>
+              </section>
+
+              <section class="question-step ym-hide-content" id="priorityStep" hidden aria-labelledby="priorityTitle">
+                <div class="question-nav">
+                  <button class="back-button" type="button" id="priorityBack">← Назад</button>
+                  <p>По желанию</p>
+                </div>
+                <h2 id="priorityTitle" tabindex="-1" aria-describedby="prioritySituation">Что важнее всего?</h2>
+                <p id="prioritySituation"></p>
+                <p class="priority-intro">От выбора зависит, что именно проверит команда.</p>
+                <div class="scenario-grid" id="priorityList"></div>
+                <button class="back-button" type="button" id="prioritySkip">Получить план без уточнения →</button>
               </section>
 
               <section class="result-step ym-hide-content" id="resultStep" hidden aria-labelledby="resultTitle" tabindex="-1">
                 <article class="result-document" id="resultDocument">
                   <header class="print-header" aria-hidden="true">
                     <img src="../assets/ddc-wordmark.svg" alt="" width="118" height="41">
-                    <span>Предварительный план проекта / DDC</span>
+                    <span>План проекта / DDC</span>
                   </header>
-                  <header class="brief-header">
-                    <p class="eyebrow">Проектный бриф / DDC</p>
-                    <p class="brief-context"><span id="briefContext"></span> · <span id="resultSituation"></span></p>
-                    <p id="resultGoal" class="brief-quote" hidden></p>
-                    <h2 id="resultTitle"></h2>
-                    <p id="briefReason" class="brief-reason"></p>
-                  </header>
-                  <section class="brief-check" aria-labelledby="nextTitle">
-                    <p class="eyebrow">Что проверить первым</p>
-                    <div><h3 id="nextTitle"></h3><p id="nextAction"></p></div>
+                  <nav class="plan-nav no-print" aria-label="Ваш план">
+                    <button class="back-button" id="editAnswersButton" type="button">← Изменить ответы</button>
+                    <button class="secondary-action" id="resultCopyTop" type="button" aria-label="Скопировать план">Скопировать</button>
+                    <button class="primary-action" id="resultPrintTop" type="button" aria-label="Сохранить план в PDF" title="В окне печати выберите «Сохранить как PDF»">PDF <span aria-hidden="true">↓</span></button>
+                    <p id="resultActionFeedback" role="status"></p>
+                  </nav>
+                  <p id="printedContext" class="print-details"></p>
+                  <div class="plan-opening">
+                    <header class="brief-header">
+                      <p class="eyebrow"><span class="no-print">Первый шаг / <span id="briefContext"></span></span><span class="print-details">Первый шаг</span></p>
+                      <h2 id="resultTitle" tabindex="-1"></h2>
+                      <p id="nextAction"></p>
+                      <div id="goalBlock" class="brief-quote" hidden>
+                        <p class="eyebrow">Ваша задача</p>
+                        <p id="resultGoal"></p>
+                      </div>
+                      <div class="brief-quote" id="priorityBlock" hidden>
+                        <p class="eyebrow">Ваша цель</p>
+                        <p id="priorityValue"></p>
+                      </div>
+                      <button class="primary-action no-print" id="chapterOpen" type="button" aria-controls="chapter" aria-expanded="false" hidden>Составить инструкцию →</button>
+                    </header>
+                    <section class="team-task" aria-labelledby="taskLabel">
+                      <h3 class="eyebrow" id="taskLabel">Задание для коллеги</h3>
+                      <p id="taskText"></p>
+                      <p id="priorityTask" hidden></p>
+                      <button class="back-button no-print" id="copyTask" type="button">Скопировать задание</button>
+                      <p id="taskFeedback" role="status" class="no-print"></p>
+                    </section>
+                  </div>
+                  <section id="chapter" class="chapter no-print" hidden aria-labelledby="chapterTitle">
+                    <form id="chapterForm" class="chapter-fields ym-disable-keys">
+                      <h3 id="chapterTitle" tabindex="-1">Ваша инструкция</h3>
+                      <label class="field"><span>Вопрос сотрудника</span>
+                        <textarea rows="2" maxlength="180" required id="chapterQuestion" placeholder="Где найти статус заказа?"></textarea>
+                      </label>
+                      <label class="field"><span>Что сделать</span>
+                        <textarea rows="3" maxlength="450" required id="chapterAction" placeholder="Откройте «Заказы» и введите номер из письма."></textarea>
+                      </label>
+                      <label class="field"><span>Как проверить результат</span>
+                        <textarea rows="2" maxlength="240" required id="chapterCheck" placeholder="Сверьте номер заказа и дату последнего изменения."></textarea>
+                      </label>
+                      <div class="plan-actions">
+                        <button class="primary-action" type="submit">Собрать инструкцию <span aria-hidden="true">→</span></button>
+                        <button class="back-button" id="chapterClose" type="button">Свернуть</button>
+                      </div>
+                    </form>
+                    <div class="chapter-preview" id="chapterPreview" hidden>
+                      <p class="eyebrow">Инструкция готова</p>
+                      <h3 id="chapterHeading" tabindex="-1"></h3>
+                      <p id="chapterBody"></p>
+                      <p class="eyebrow">Как проверить</p>
+                      <p id="chapterTest"></p>
+                      <div class="plan-actions">
+                        <button type="button" class="primary-action" id="copyChapter">Скопировать инструкцию</button>
+                        <button type="button" class="back-button" id="chapterEdit">Исправить</button>
+                      </div>
+                      <p id="chapterFeedback" role="status"></p>
+                    </div>
                   </section>
+                  <details class="brief-note plan-context no-print">
+                    <summary>Почему этот шаг</summary>
+                    <h3 id="decisionTitle"></h3>
+                    <p id="briefReason"></p>
+                  </details>
+                  <div class="print-details">
+                    <h3 id="printedDecision"></h3>
+                    <p id="printedReason"></p>
+                  </div>
                   <section class="brief-decision" aria-labelledby="routesTitle">
-                    <h3 id="routesTitle">Как принять решение</h3>
-                    <dl id="briefRoutes"></dl>
+                    <h3 id="routesTitle" tabindex="-1">Что делать после проверки</h3>
+                    <p id="outcomeHint" class="no-print">Когда узнаете результат, отметьте его. До этого в плане останутся оба варианта.</p>
+                    <div id="briefRoutes" class="route-options" role="group" aria-labelledby="routesTitle" aria-describedby="outcomeHint"></div>
+                    <div class="plan-outcome" id="outcome" hidden>
+                      <div role="status" aria-atomic="true">
+                        <p class="eyebrow">Критерий успеха</p>
+                        <p id="outcomeCheck"></p>
+                      </div>
+                      <button class="back-button no-print" type="button" id="outcomeEdit" hidden></button>
+                    </div>
                   </section>
                   <details id="noteEditor" class="brief-note no-print">
-                    <summary>Добавить свой пример в бриф</summary>
+                    <summary>Добавить заметку к плану</summary>
                     <label class="field" for="briefNote">
                       <span id="notePrompt"></span>
-                      <textarea id="briefNote" rows="2" maxlength="500" placeholder="Этот пример войдёт в PDF и в письмо DDC"></textarea>
+                      <textarea id="briefNote" rows="2" maxlength="500" placeholder="Войдёт в PDF, копию и заявку"></textarea>
                     </label>
                   </details>
-                  <p id="printedNote" class="brief-print-note" hidden></p>
-                  <div class="brief-tools no-print">
-                    <a class="primary-action" href="#handoff">Получить разбор DDC <span aria-hidden="true">↓</span></a>
-                    <button class="secondary-action" id="resultPrintTop" type="button">Сохранить в PDF</button>
-                    <button class="secondary-action" id="resultCopyTop" type="button">Скопировать бриф</button>
-                    <p id="resultActionFeedback" role="status"></p>
+                  <div id="planFinish" class="plan-finish no-print">
+                    <div class="plan-actions">
+                      <button class="primary-action" id="resultPrint" type="button">Сохранить PDF <span aria-hidden="true">↓</span></button>
+                      <button class="secondary-action" id="resultCopy" type="button">Скопировать план</button>
+                    </div>
+                    <button class="back-button" id="restartButton" type="button">Начать заново</button>
+                    <p id="finishFeedback" role="status"></p>
                   </div>
-                  <aside class="brief-reference no-print" aria-label="Из практики DDC">
+                  <aside class="brief-reference no-print" aria-label="По теме">
                     <img id="practiceImage" alt="" width="160" height="100" loading="lazy" hidden>
-                    <div><p class="eyebrow" id="practiceLabel"></p><p id="practiceText"></p>
+                    <div><p class="eyebrow" id="practiceLabel"></p>
                       <nav class="result-links" aria-label="Материалы DDC">
-                        <a id="caseLink"></a><a id="articleLink"></a>
+                        <a id="caseLink" target="_blank" rel="noopener"></a><a id="articleLink" target="_blank" rel="noopener"></a>
                       </nav>
                     </div>
                   </aside>
-                  <footer class="print-footer"><span>DDC / Студия цифровых продуктов</span><span>devdroidclub.site/project</span></footer>
+                  <div class="print-end">
+                    <section id="chapterPrint" class="chapter-print" hidden>
+                      <h3>Инструкция / 01</h3>
+                      <p></p>
+                    </section>
+                    <p id="printedNote" class="brief-print-note" hidden></p>
+                    <footer class="print-footer"><span>DDC / Студия цифровых продуктов</span><span>devdroidclub.site/project</span></footer>
+                  </div>
                 </article>
 
-                <div class="result-actions no-print">
-                  <button class="secondary-action" id="editAnswersButton" type="button">Изменить ответы</button>
-                  <button class="secondary-action" id="restartButton" type="button">Начать заново</button>
-                </div>
-
-                <section class="handoff no-print" id="handoff" aria-labelledby="handoffTitle">
-                  <div class="handoff-copy">
-                    <p class="eyebrow">Разбор со студией</p>
-                    <h3 id="handoffTitle">Что предложит DDC для вашего проекта?</h3>
-                    <p>Бриф уже приложен. Оставьте почту — мы прочитаем вашу задачу и ответим, с чего начали бы работу и что для этого понадобится.</p>
-                  </div>
-                  <form class="ym-hide-content ym-disable-keys handoff-form" id="handoffForm" action="https://formgong.com/submit" method="POST" accept-charset="UTF-8">
-                    <input type="hidden" name="access_key" value="fk_SSbMeSn5w9BKW5oZz2udsyFF">
-                    <input type="hidden" name="_lang" value="ru">
-                    <input type="hidden" name="subject" value="DDC — предварительный план проекта">
-                    <input type="hidden" name="from_name" value="DDC Project Start">
-                    <input type="hidden" name="lead_source" value="Источник не собирался">
-                    <input id="handoffPageUrl" type="hidden" name="page_url" value="">
-                    <input id="handoffScenario" type="hidden" name="project_type" value="">
-                    <textarea id="handoffSummary" name="project_summary" hidden></textarea>
-                    <div class="field-grid">
+                <details class="handoff-toggle no-print" id="handoff">
+                  <summary>Обсудить план с DDC <span aria-hidden="true"></span></summary>
+                  <div class="handoff">
+                    <div class="handoff-copy ym-hide-content">
+                      <h3>Куда вам ответить?</h3>
+                      <p>К заявке приложим план со всеми вашими заметками.</p>
+                      <details class="plan-preview">
+                        <summary>Посмотреть приложенный план</summary>
+                        <p id="handoffPreview"></p>
+                      </details>
+                    </div>
+                    <form class="ym-hide-content ym-disable-keys handoff-form" id="handoffForm" action="https://formgong.com/submit" method="POST" accept-charset="UTF-8">
+                      <input type="hidden" name="access_key" value="fk_SSbMeSn5w9BKW5oZz2udsyFF">
+                      <input type="hidden" name="_lang" value="ru">
+                      <input type="hidden" name="subject" value="DDC — предварительный план проекта">
+                      <input type="hidden" name="lead_source" value="Источник не собирался">
+                      <input type="hidden" name="from_name" value="DDC Project Start">
+                      <input id="handoffPageUrl" type="hidden" name="page_url" value="">
+                      <input id="handoffScenario" type="hidden" name="project_type" value="">
+                      <textarea id="handoffSummary" name="project_summary" hidden></textarea>
+                      <div class="field-grid">
+                        <label class="field">
+                          <span>Имя</span>
+                          <input name="name" autocomplete="name">
+                        </label>
+                        <label class="field">
+                          <span>Почта <b>обязательно</b></span>
+                          <input name="email" type="email" autocomplete="email" required>
+                        </label>
+                      </div>
                       <label class="field">
-                        <span>Имя</span>
-                        <input name="name" autocomplete="name">
+                        <span>Что важно уточнить?</span>
+                        <textarea name="comment" rows="3" placeholder="Необязательно"></textarea>
                       </label>
-                      <label class="field">
-                        <span>Почта <b>обязательно</b></span>
-                        <input name="email" type="email" autocomplete="email" required>
+                      <label class="consent">
+                        <input name="consent" type="checkbox" required>
+                        <span>Согласен на обработку данных и защиту от спама по <a href="../?privacy=1#privacy" target="_blank" rel="noopener">политике</a>. <b>обязательно</b></span>
                       </label>
-                    </div>
-                    <label class="field">
-                      <span>Что важно уточнить?</span>
-                      <textarea name="comment" rows="3" placeholder="Необязательно"></textarea>
-                    </label>
-                    <label class="consent">
-                      <input name="consent" type="checkbox" required>
-                      <span>Согласен на обработку данных и проверку на спам в соответствии с <a href="../?privacy=1#privacy" target="_blank" rel="noopener">политикой</a>. <b>обязательно</b></span>
-                    </label>
-                    <div class="honeypot" aria-hidden="true">
-                      <label>Leave this field empty <input name="botcheck" tabindex="-1" autocomplete="off"></label>
-                    </div>
-                    <div class="spam-check" hidden tabindex="-1">
-                      <div data-turnstile></div>
-                      <p role="status"></p>
-                      <button type="button" hidden>Повторить проверку</button>
-                      <a href="https://t.me/stasivstas" target="_blank" rel="noopener">Написать в Telegram</a>
-                    </div>
-                    <noscript>Для проверки на спам нужен JavaScript. Можно <a href="https://t.me/stasivstas">написать в Telegram</a>.</noscript>
-                    <button class="primary-action" id="handoffSubmit" type="submit">Отправить бриф <span aria-hidden="true">↗</span></button>
-                    <p class="form-status" id="handoffStatus" role="alert" aria-live="assertive" tabindex="-1"></p>
-                  </form>
-                  <div class="handoff-success" id="handoffSuccess" hidden tabindex="-1" role="status" aria-live="polite">
-                    <span class="success-check" aria-hidden="true">✓</span>
-                    <div>
-                      <h4>Бриф отправлен.</h4>
-                      <p>DDC изучит задачу и вернётся с вопросами и следующим шагом.</p>
+                      <div class="honeypot" aria-hidden="true">
+                        <label>Leave this field empty <input name="botcheck" tabindex="-1" autocomplete="off"></label>
+                      </div>
+                      <div class="spam-check" hidden tabindex="-1">
+                        <div data-turnstile></div>
+                        <p role="status"></p>
+                        <button type="button" hidden>Повторить проверку</button>
+                        <a href="https://t.me/stasivstas" target="_blank" rel="noopener">Написать в Telegram</a>
+                      </div>
+                      <noscript>Для проверки на спам нужен JavaScript. Можно <a href="https://t.me/stasivstas">написать в Telegram</a>.</noscript>
+                      <button class="primary-action" id="handoffSubmit" type="submit">Отправить план <span aria-hidden="true">↗</span></button>
+                      <p class="form-status" id="handoffStatus" role="alert" aria-live="assertive" tabindex="-1"></p>
+                    </form>
+                    <div class="handoff-success" id="handoffSuccess" hidden tabindex="-1" role="status" aria-live="polite">
+                      <span class="success-check" aria-hidden="true">✓</span>
+                      <div>
+                        <h4>План отправлен.</h4>
+                        <p>Мы прочитаем план и ответим на вашу почту.</p>
+                      </div>
                     </div>
                   </div>
-                </section>
+                </details>
               </section>
             </div>
 
@@ -380,16 +433,16 @@
         <section class="faq-block" aria-labelledby="faq-title">
           <header>
             <p class="eyebrow">Вопросы перед началом</p>
-            <h2 id="faq-title">Что важно знать до начала.</h2>
+            <h2 id="faq-title">О плане проекта</h2>
           </header>
           <div class="faq-list">
             <details>
               <summary>Чем этот план поможет?</summary>
-              <p>Вы получите вопрос, от которого зависит следующий этап проекта, способ его проверить и варианты действий по результату. Свой пример можно вписать в бриф и передать его команде.</p>
+              <p>Двух ответов достаточно для плана. Если уточните цель, в задании для коллеги появится дополнительная проверка. В плане есть два варианта действий. После проверки можно оставить подходящий вариант и его критерий успеха.</p>
             </details>
             <details>
               <summary>Можно ли пройти без контактов?</summary>
-              <p>Да. Все четыре типа проекта и готовый план доступны без имени, почты и регистрации. Контакты нужны только для добровольной отправки плана в DDC.</p>
+              <p>Да. Все пять сценариев и готовый план доступны без имени, почты и регистрации. Контакты нужны только для добровольной отправки плана в DDC.</p>
             </details>
             <details>
               <summary>Куда попадают мои ответы?</summary>
@@ -416,7 +469,7 @@
   <footer class="site-footer inverse">
     <div class="container footer-inner">
       <a href="../" aria-label="DDC — на главную"><img src="../assets/ddc-wordmark.svg" alt="d.d.c." width="126" height="44"></a>
-      <p>Предварительный план помогает определить следующий шаг. Он не заменяет исследование, смету или техническую экспертизу.</p>
+      <p>Это предварительный план. Стоимость и сроки обсудим отдельно.</p>
       <div>
         <a href="../cases/">Кейсы</a>
         <a href="../journal/">Журнал</a>
@@ -425,6 +478,6 @@
     </div>
   </footer>
 
-  <script src="project.js?v=20261218-protection"></script>
+  <script src="project.js?v=20261222b"></script>
 </body>
 </html>

@@ -187,6 +187,27 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 .text-link::after { content: "↗"; font-size: 16px; }
 
+.ddc-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.ddc-channel svg { flex-shrink: 0; color: var(--signal-dark); }
+.ddc-channel span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.ddc-channel:is(:hover, :focus-visible) { color: var(--signal-dark); }
+.ddc-channel::after { content: "↗"; font-size: 17px; }
+@media print { .ddc-channel { display: none; } }
+.hero-intro .ddc-channel { margin-top: 12px; }
+.related-head .ddc-channel { flex-shrink: 0; }
+@media (max-width: 720px) { .related .related-head { gap: 10px; margin-bottom: 24px; } }
 .journal-hero { padding-block: clamp(38px, 5vw, 78px); }
 .hero-copy {
   display: grid;

@@ -22,7 +22,8 @@
         "email": "stas.stasiv@gmail.com",
         "sameAs": [
           "https://github.com/devdroidclub",
-          "https://t.me/stasivstas"
+          "https://t.me/stasivstas",
+          "https://t.me/devdroidclub"
         ]
       },
       {
@@ -864,7 +865,25 @@
       letter-spacing: -.055em;
     }
     .journal-copy p { max-width: 47ch; color: var(--muted); }
-    .journal-actions { margin-top: 30px; }
+    .journal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 30px; }
+    .ddc-channel {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      max-width: 100%;
+      min-height: 44px;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.25;
+      text-decoration: none;
+    }
+    .ddc-channel svg { flex-shrink: 0; color: var(--signal-dark); }
+    .ddc-channel span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .ddc-channel:is(:hover, :focus-visible) { color: var(--signal-dark); }
+    .ddc-channel::after { content: "↗"; font-size: 17px; }
+    @media print { .ddc-channel { display: none; } }
     .journal-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
     .journal-item { border-bottom: 1px solid var(--line); }
     .journal-item a {
@@ -1335,7 +1354,7 @@
   <script defer src="assets/project-motion.js"></script>
   <script defer src="assets/journal-motion.js"></script>
   <link rel="stylesheet" href="/assets/analytics.css">
-  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/analytics.js?v=20261223"></script>
   <link rel="stylesheet" href="/assets/form-protection.css">
   <script defer src="/assets/form-protection.js"></script>
 </head>
@@ -1805,6 +1824,7 @@
           <h2 data-i18n-html="journal.title">Практика<br>бизнеса и ИИ.</h2>
           <div class="journal-actions">
             <a class="button" href="journal/" data-i18n="journal.cta">Читать журнал</a>
+            <a class="ddc-channel" href="https://t.me/devdroidclub" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 32 32"><use href="#i-telegram"></use></svg><span data-i18n="journal.channel">Канал DDC в Telegram</span></a>
           </div>
         </div>
         <ol class="journal-list" id="journalList"></ol>
@@ -1966,7 +1986,7 @@
       <section><h3>3. Цели и основания обработки</h3><ul><li>обработка обращения, обратная связь и подготовка предложения — на основании согласия, выраженного отдельной отметкой под формой;</li><li>базовая оценка посещаемости и скорости загрузки — через Cloudflare Web Analytics без cookies; анализ действий на сайте и источников заявок — после отдельного разрешения в плашке настроек.</li></ul></section>
       <section><h3>4. Порядок обработки и срок хранения</h3><p>Оператор может осуществлять сбор, запись, систематизацию, хранение, уточнение, использование, передачу в необходимых для заявленной цели случаях, блокирование и удаление данных с применением автоматизированных средств или без них. Данные хранятся не дольше, чем требуется для цели обработки, исполнения требований закона или разрешения возможных споров, после чего удаляются или обезличиваются.</p></section>
       <section><h3>5. Форма и сторонние сервисы</h3><p>Для защиты от спама после отметки согласия может загружаться Cloudflare Turnstile. Сервис обрабатывает IP-адрес, технические сведения о браузере и соединении и адрес сайта. При включённой проверке Formgong проверяет одноразовый токен вместе с заявкой. <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Подробнее у Cloudflare</a>.</p><p>После отправки форма передаёт указанные пользователем данные сервису обработки форм Formgong. Если вы разрешили аналитику, к заявке добавляются первая страница, открытая с разрешённой аналитикой, домен источника или название канала, а также доступные метки источника, способа перехода и кампании (utm_source, utm_medium, utm_campaign). Сервис сохраняет заявку и направляет уведомление оператору в Telegram; при подключённой резервной доставке уведомление также может быть отправлено на служебную почту оператора. Данные заявок размещаются сервисом в ЕС. Собственной базы заявок на сайте нет. Formgong и Telegram обрабатывают данные по собственным условиям.</p><p>Для базовой статистики подключён Cloudflare Web Analytics. Он получает адрес страницы и показатели её загрузки, не использует cookies и не создаёт профиль посетителя. Данные передаются сервису Cloudflare. При сетевом запросе Cloudflare технически получает IP-адрес; по документации сервиса он не сохраняется для аналитики. Сервис не записывает содержимое форм и действия на экране. Подробнее — <a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener">в документации Cloudflare Web Analytics</a>.</p><p>После согласия подключается Яндекс Метрика, счётчик № 110906380, включая Вебвизор и карту кликов. Сервис может использовать cookie и локальное хранилище браузера. До согласия код Метрики не загружается.</p></section>
-      <section><h3>6. Cookie и настройки аналитики</h3><p>Сайт локально сохраняет выбранный язык и решение об аналитике. Эти записи нужны для работы настроек сайта. При выборе «Только необходимые» работает базовая статистика Cloudflare без cookies. Крестик при первом показе сохраняет этот выбор; при повторном открытии настроек закрытие не меняет действующий выбор. После нажатия «Разрешить аналитику» дополнительно работают Яндекс Метрика и Вебвизор. Они учитывают просмотры, движения мыши, прокрутку, клики, открытие и заполнение плана, успешную отправку заявки и переходы в Telegram. Запись содержимого полей отключена. После разрешения аналитики сведения об источнике заявки временно хранятся в текущей вкладке (sessionStorage) до окончания сеанса, нового входа на сайт или отзыва разрешения. При отказе источник к заявке не добавляется. Чтобы изменить выбор, откройте «Настройки аналитики» внизу страницы. Для отзыва разрешения выберите «Только необходимые».</p></section>
+      <section><h3>6. Cookie и настройки аналитики</h3><p>Сайт локально сохраняет выбранный язык и решение об аналитике. Эти записи нужны для работы настроек сайта. При выборе «Только необходимые» работает базовая статистика Cloudflare без cookies. Крестик при первом показе сохраняет этот выбор; при повторном открытии настроек закрытие не меняет действующий выбор. После нажатия «Разрешить аналитику» дополнительно работают Яндекс Метрика и Вебвизор. Они учитывают просмотры, движения мыши, прокрутку, клики, открытие и заполнение плана, успешную отправку заявки и переходы в Telegram. Клики по ссылкам на канал DDC и на личный чат учитываются отдельно. Запись содержимого полей отключена. После разрешения аналитики сведения об источнике заявки временно хранятся в текущей вкладке (sessionStorage) до окончания сеанса, нового входа на сайт или отзыва разрешения. При отказе источник к заявке не добавляется. Чтобы изменить выбор, откройте «Настройки аналитики» внизу страницы. Для отзыва разрешения выберите «Только необходимые».</p></section>
       <section><h3>7. Защита и права пользователя</h3><p>Оператор принимает разумные правовые, организационные и технические меры для защиты данных, ограничивает доступ к ним и использует защищённое соединение сайта. Пользователь вправе запросить сведения об обработке, уточнение, блокирование или удаление данных, а также отозвать согласие. Для этого направьте письмо на <a href="mailto:stas.stasiv@gmail.com">stas.stasiv@gmail.com</a> с информацией, достаточной для идентификации обращения.</p></section>
       <section><h3>8. Изменение политики</h3><p>Политика может обновляться при изменении сайта, состава сервисов или законодательства. Актуальная редакция всегда доступна по ссылке в подвале сайта.</p></section>
     </article>
@@ -2008,7 +2028,7 @@
     <section>
       <h3>6. Cookies and analytics settings</h3>
       <p>The site stores your language and analytics choices locally to remember your settings. With “Necessary only”, basic cookie-free Cloudflare analytics remains active. Closing the banner the first time saves that choice. Closing it later leaves the current choice unchanged.</p>
-      <p>Choosing “Allow analytics” also enables Yandex Metrika and session replay. These record page views, mouse movements, scrolling, clicks, opening and completing the plan, successful enquiries and visits to Telegram. Recording the contents of form fields is disabled.</p>
+      <p>Choosing “Allow analytics” also enables Yandex Metrika and session replay. These record page views, mouse movements, scrolling, clicks, opening and completing the plan, successful enquiries and clicks on Telegram links. Links to the DDC channel and direct chat are tracked separately. Recording the contents of form fields is disabled.</p>
       <p>With analytics enabled, enquiry source details are kept temporarily in the current tab’s sessionStorage until the session ends, a new visit begins or you withdraw permission. If you decline analytics, we do not attach the source to the enquiry. To change your choice, open “Analytics settings” at the bottom of the page. Select “Necessary only” to withdraw permission.</p>
     </section>
     <section>
@@ -2125,7 +2145,8 @@
           journal: {
             label: "Журнал",
             title: "Практика<br>бизнеса и ИИ.",
-            cta: "Читать журнал"
+            cta: "Читать журнал",
+            channel: "Канал DDC в Telegram"
           },
           contact: {
             label: "Контакт",
@@ -2269,7 +2290,8 @@
           journal: {
             label: "Journal",
             title: "Business and AI<br>in practice.",
-            cta: "Read the journal"
+            cta: "Read the journal",
+            channel: "DDC on Telegram"
           },
           contact: {
             label: "Contact",

@@ -175,7 +175,10 @@
   });
   document.addEventListener("click", event => {
     const link = event.target.closest("a[href]");
-    if (link && link.hostname === "t.me") goal("telegram_click");
+    if (link?.hostname !== "t.me") return;
+    const account = link.pathname.split("/")[1].toLowerCase();
+    if (account === "devdroidclub") goal("telegram_channel_click");
+    if (account === "stasivstas") goal("telegram_click");
   }, true);
   window.addEventListener("pageshow", event => {
     if (event.persisted) apply(getChoice());

@@ -8,18 +8,18 @@
   <meta property="article:modified_time" content="2026-12-22">
   <meta property="article:published_time" content="2026-12-03">
   <meta name="theme-color" content="#f2f0e9">
-  <title>Что я готов поручить ИИ-агенту — DDC</title>
+  <title>Что можно поручить ИИ-агенту — DDC</title>
   <link rel="canonical" href="https://devdroidclub.site/journal/ai-agents-in-production/">
-  <meta name="description" content="На примере переноса занятия разбираю, какие действия можно доверить агенту и где нужно подтверждение клиента.">
+  <meta name="description" content="Какие действия можно доверить агенту при переносе занятия и в какой момент клиент должен подтвердить выбор.">
   <meta property="og:url" content="https://devdroidclub.site/journal/ai-agents-in-production/">
   <meta property="og:site_name" content="DDC">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Что я готов поручить ИИ-агенту — DDC">
-  <meta property="og:description" content="На примере переноса занятия разбираю, какие действия можно доверить агенту и где нужно подтверждение клиента.">
+  <meta property="og:title" content="Что можно поручить ИИ-агенту — DDC">
+  <meta property="og:description" content="Какие действия можно доверить агенту при переносе занятия и в какой момент клиент должен подтвердить выбор.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Что я готов поручить ИИ-агенту — DDC">
-  <meta name="twitter:description" content="На примере переноса занятия разбираю, какие действия можно доверить агенту и где нужно подтверждение клиента.">
+  <meta name="twitter:title" content="Что можно поручить ИИ-агенту — DDC">
+  <meta name="twitter:description" content="Какие действия можно доверить агенту при переносе занятия и в какой момент клиент должен подтвердить выбор.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../journal.css?v=20261218m">
   <script type="application/ld+json">
@@ -29,8 +29,8 @@
     {
       "@type": "BlogPosting",
       "@id": "https://devdroidclub.site/journal/ai-agents-in-production/#article",
-      "headline": "Что я готов поручить ИИ-агенту",
-      "description": "На примере переноса занятия разбираю, какие действия можно доверить агенту и где нужно подтверждение клиента.",
+      "headline": "Что можно поручить ИИ-агенту",
+      "description": "Какие действия можно доверить агенту при переносе занятия и в какой момент клиент должен подтвердить выбор.",
       "datePublished": "2026-12-03",
       "dateModified": "2026-12-22",
       "inLanguage": "ru-RU",
@@ -65,7 +65,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Что я готов поручить ИИ-агенту"
+          "name": "Что можно поручить ИИ-агенту"
         }
       ]
     }
@@ -116,8 +116,8 @@
         <div class="article-heading">
           <div class="article-title-group reveal">
             <p class="eyebrow signal" data-i18n="article.kicker">ИИ в рабочих процессах</p>
-            <h1 data-i18n="article.title">Что я готов поручить ИИ-агенту</h1>
-            <p class="article-lead" data-i18n="article.lead">«Перенесите, пожалуйста, мою запись на пятницу». Сначала я бы посмотрел, сколько у этого человека записей и что произойдёт со старым временем, пока мы подбираем новое.</p>
+            <h1 data-i18n="article.title">Что можно поручить ИИ-агенту</h1>
+            <p class="article-lead" data-i18n="article.lead">«Перенесите, пожалуйста, запись на пятницу». У клиента на неделе две тренировки. Если помощник выберет занятие сам, администратору может понадобиться возвращать уже занятое место.</p>
           </div>
           <figure class="article-visual reveal">
             <img src="cover.svg" width="800" height="480" alt="" fetchpriority="high">
@@ -139,37 +139,37 @@
           <aside class="article-toc reveal" aria-label="Содержание статьи">
             <p class="meta" data-i18n="toc.label">Содержание</p>
             <ol>
-              <li><a href="#chain" data-i18n="toc.chain">Какая именно пятница</a></li>
-              <li><a href="#works" data-i18n="toc.works">Что можно сделать сразу</a></li>
-              <li><a href="#breaks" data-i18n="toc.breaks">Что подтверждает человек</a></li>
-              <li><a href="#check" data-i18n="toc.check">Когда можно расширить права</a></li>
+              <li><a href="#chain" data-i18n="toc.chain">Какую запись переносить</a></li>
+              <li><a href="#works" data-i18n="toc.works">Где агенту нужна свобода действий</a></li>
+              <li><a href="#breaks" data-i18n="toc.breaks">Что подтверждает клиент</a></li>
+              <li><a href="#check" data-i18n="toc.check">Как проверить перенос</a></li>
             </ol>
           </aside>
 
           <div class="prose reveal-group">
             <section id="chain">
-              <h2 data-i18n="section.chain.title">Какая именно пятница</h2>
-              <p data-i18n="section.chain.p1">Представьте, что у клиента в календаре индивидуальная тренировка и занятие ребёнка. Агент по последней переписке выбрал тренировку взрослого. Свободное время нашлось, запись перенесена, подтверждение ушло. Через минуту приходит ответ. «Я имел в виду сына».</p>
-              <p data-i18n="section.chain.p2">Система выполнила все действия, на которые мы ей дали право. Теперь администратору нужно вернуть человеку прежнее время. Хорошо, если его ещё никто не занял.</p>
+              <h2 data-i18n="section.chain.title">Какую запись переносить</h2>
+              <p data-i18n="section.chain.p1">У клиента в календаре индивидуальная тренировка и занятие ребёнка. Допустим, в последней переписке речь шла о тренировке взрослого. Агент находит свободное время, переносит её и отправляет подтверждение. В ответ приходит короткое уточнение. «Перенести нужно было занятие сына».</p>
+              <p data-i18n="section.chain.p2">Ошибку заметили через минуту. За эту минуту прежнее время уже мог забронировать другой человек. Исправление теперь зависит и от расписания, и от того, удастся ли договориться с обеими семьями.</p>
             </section>
 
             <section id="works">
-              <h2 data-i18n="section.works.title">Что можно сделать сразу</h2>
-              <p data-i18n="section.works.p1">Я бы разрешил помощнику найти доступные этому клиенту записи и подобрать свободные окна. Когда вариантов несколько, пусть уточнит, какое занятие нужно перенести. Пока идёт переписка, старая запись остаётся на месте.</p>
-              <p data-i18n="section.works.p2">В декабре 2024 года Anthropic описала разницу между заранее заданным порядком действий и агентом, который сам выбирает следующие шаги. В этом примере я готов дать ему свободу в поиске вариантов. Порядок изменения брони я зафиксирую в самом сервисе.</p>
+              <h2 data-i18n="section.works.title">Где агенту нужна свобода действий</h2>
+              <p data-i18n="section.works.p1">Поиск доступных клиенту записей и свободных окон можно поручить помощнику. Если подходящих занятий несколько, агенту нужно уточнить выбор. На время переписки исходная бронь сохраняется.</p>
+              <p data-i18n="section.works.p2">В декабре 2024 года Anthropic описала разницу между заданным порядком действий и агентом, который сам выбирает следующие шаги. При переносе занятия агент может подбирать варианты в удобном порядке. Условия изменения брони стоит закрепить в самом сервисе.</p>
             </section>
 
             <section id="breaks">
-              <h2 data-i18n="section.breaks.title">Что подтверждает человек</h2>
-              <p data-i18n="section.breaks.p1">Вместо кнопки «Подтвердить» без пояснений я хочу видеть конкретное предложение.</p>
+              <h2 data-i18n="section.breaks.title">Что подтверждает клиент</h2>
+              <p data-i18n="section.breaks.p1">Перед подтверждением покажите клиенту, что изменится. Для этого достаточно одной фразы.</p>
               <blockquote class="callout inverse"><p data-i18n="section.breaks.p2">Перенести тренировку Ильи со среды, 18:00, на пятницу, 19:30? Тренер и площадка остаются прежними.</p></blockquote>
-              <p data-i18n="section.breaks.p3">Если между предложением и ответом место заняли, сервис должен сохранить старую запись и предложить другое время. Я бы отдельно проверил, умеет ли система бронирования выполнить именно такой перенос. Две независимые команды «отменить» и «создать» сами по себе этого не гарантируют.</p>
+              <p data-i18n="section.breaks.p3">За время ответа место могут занять. В этом случае сервис должен сохранить старую запись и предложить другое время. Проверьте, поддерживает ли система бронирования такой перенос. Две отдельные команды «отменить» и «создать» сами по себе сохранность места не гарантируют.</p>
             </section>
 
             <section id="check">
-              <h2 data-i18n="section.check.title">Когда можно расширить права</h2>
-              <p data-i18n="section.check.p1">На тестовом расписании я займу предложенное время с другого телефона, затем подтвержу перенос. После этого открою расписание глазами клиента и администратора.</p>
-              <p data-i18n="section.check.p2">Если у обоих осталась исходная запись, а клиент получил понятное объяснение, можно проверять следующий случай. Если приходится восстанавливать бронь вручную, оставлю агенту подбор вариантов. Уже на этом этапе можно посмотреть, сколько переписки он снял с администратора.</p>
+              <h2 data-i18n="section.check.title">Как проверить перенос</h2>
+              <p data-i18n="section.check.p1">На тестовом расписании выберите новое время. Займите его со второго телефона, затем подтвердите перенос на первом. Откройте расписание со стороны клиента и администратора.</p>
+              <p data-i18n="section.check.p2">У обоих должна остаться исходная запись, а клиенту нужно объяснить, почему время не изменилось. Если бронь приходится восстанавливать вручную, ограничьте полномочия агента подбором вариантов. Пользу уже можно оценить по тому, сколько переписки остаётся у администратора.</p>
             </section>
 
             <section class="sources" id="sources">
@@ -197,13 +197,13 @@
         <div class="related-grid reveal-group">
           <a class="related-card" href="../first-ai-workflow/">
             <p class="story-type" data-i18n="related.first.type">ИИ в рабочих процессах</p>
-            <h3 data-i18n="related.first.title">С какой задачи я бы начал внедрение ИИ</h3>
-            <p data-i18n="related.first.excerpt">Как отличить справку о занятии от обещания места в группе и выбрать первую задачу для ИИ.</p>
+            <h3 data-i18n="related.first.title">С какой задачи начать внедрение ИИ</h3>
+            <p data-i18n="related.first.excerpt">Как выбрать первую задачу для ИИ в поддержке и понять, сколько работы останется у администратора.</p>
           </a>
           <a class="related-card" href="../prototype-to-product/">
             <p class="story-type" data-i18n="related.production.type">Продукт и разработка</p>
-            <h3 data-i18n="related.production.title">Когда прототип можно отдавать клиентам</h3>
-            <p data-i18n="related.production.excerpt">Что произойдёт при повторной отправке, кто подхватит обращение и как проверить обе стороны сервиса до запуска.</p>
+            <h3 data-i18n="related.production.title">Когда прототип готов к запуску</h3>
+            <p data-i18n="related.production.excerpt">Как проверить запись на пробное занятие с обеих сторон и обнаружить потерянные заявки до запуска.</p>
           </a>
         </div>
       </div>
@@ -235,8 +235,8 @@
   <script type="application/json" id="journal-copy">
 {
   "ru": {
-    "title": "Что я готов поручить ИИ-агенту — DDC",
-    "description": "На примере переноса занятия разбираю, какие действия можно доверить агенту и где нужно подтверждение клиента.",
+    "title": "Что можно поручить ИИ-агенту — DDC",
+    "description": "Какие действия можно доверить агенту при переносе занятия и в какой момент клиент должен подтвердить выбор.",
     "skip": "Перейти к содержанию",
     "nav": {
       "work": "Кейсы",
@@ -259,8 +259,8 @@
     },
     "article": {
       "kicker": "ИИ в рабочих процессах",
-      "title": "Что я готов поручить ИИ-агенту",
-      "lead": "«Перенесите, пожалуйста, мою запись на пятницу». Сначала я бы посмотрел, сколько у этого человека записей и что произойдёт со старым временем, пока мы подбираем новое."
+      "title": "Что можно поручить ИИ-агенту",
+      "lead": "«Перенесите, пожалуйста, запись на пятницу». У клиента на неделе две тренировки. Если помощник выберет занятие сам, администратору может понадобиться возвращать уже занятое место."
     },
     "aside": {
       "label": "О статье",
@@ -275,32 +275,32 @@
     },
     "toc": {
       "label": "Содержание",
-      "chain": "Какая именно пятница",
-      "works": "Что можно сделать сразу",
-      "breaks": "Что подтверждает человек",
-      "check": "Когда можно расширить права"
+      "chain": "Какую запись переносить",
+      "works": "Где агенту нужна свобода действий",
+      "breaks": "Что подтверждает клиент",
+      "check": "Как проверить перенос"
     },
     "section": {
       "chain": {
-        "title": "Какая именно пятница",
-        "p1": "Представьте, что у клиента в календаре индивидуальная тренировка и занятие ребёнка. Агент по последней переписке выбрал тренировку взрослого. Свободное время нашлось, запись перенесена, подтверждение ушло. Через минуту приходит ответ. «Я имел в виду сына».",
-        "p2": "Система выполнила все действия, на которые мы ей дали право. Теперь администратору нужно вернуть человеку прежнее время. Хорошо, если его ещё никто не занял."
+        "title": "Какую запись переносить",
+        "p1": "У клиента в календаре индивидуальная тренировка и занятие ребёнка. Допустим, в последней переписке речь шла о тренировке взрослого. Агент находит свободное время, переносит её и отправляет подтверждение. В ответ приходит короткое уточнение. «Перенести нужно было занятие сына».",
+        "p2": "Ошибку заметили через минуту. За эту минуту прежнее время уже мог забронировать другой человек. Исправление теперь зависит и от расписания, и от того, удастся ли договориться с обеими семьями."
       },
       "works": {
-        "title": "Что можно сделать сразу",
-        "p1": "Я бы разрешил помощнику найти доступные этому клиенту записи и подобрать свободные окна. Когда вариантов несколько, пусть уточнит, какое занятие нужно перенести. Пока идёт переписка, старая запись остаётся на месте.",
-        "p2": "В декабре 2024 года Anthropic описала разницу между заранее заданным порядком действий и агентом, который сам выбирает следующие шаги. В этом примере я готов дать ему свободу в поиске вариантов. Порядок изменения брони я зафиксирую в самом сервисе."
+        "title": "Где агенту нужна свобода действий",
+        "p1": "Поиск доступных клиенту записей и свободных окон можно поручить помощнику. Если подходящих занятий несколько, агенту нужно уточнить выбор. На время переписки исходная бронь сохраняется.",
+        "p2": "В декабре 2024 года Anthropic описала разницу между заданным порядком действий и агентом, который сам выбирает следующие шаги. При переносе занятия агент может подбирать варианты в удобном порядке. Условия изменения брони стоит закрепить в самом сервисе."
       },
       "breaks": {
-        "title": "Что подтверждает человек",
-        "p1": "Вместо кнопки «Подтвердить» без пояснений я хочу видеть конкретное предложение.",
+        "title": "Что подтверждает клиент",
+        "p1": "Перед подтверждением покажите клиенту, что изменится. Для этого достаточно одной фразы.",
         "p2": "Перенести тренировку Ильи со среды, 18:00, на пятницу, 19:30? Тренер и площадка остаются прежними.",
-        "p3": "Если между предложением и ответом место заняли, сервис должен сохранить старую запись и предложить другое время. Я бы отдельно проверил, умеет ли система бронирования выполнить именно такой перенос. Две независимые команды «отменить» и «создать» сами по себе этого не гарантируют."
+        "p3": "За время ответа место могут занять. В этом случае сервис должен сохранить старую запись и предложить другое время. Проверьте, поддерживает ли система бронирования такой перенос. Две отдельные команды «отменить» и «создать» сами по себе сохранность места не гарантируют."
       },
       "check": {
-        "title": "Когда можно расширить права",
-        "p1": "На тестовом расписании я займу предложенное время с другого телефона, затем подтвержу перенос. После этого открою расписание глазами клиента и администратора.",
-        "p2": "Если у обоих осталась исходная запись, а клиент получил понятное объяснение, можно проверять следующий случай. Если приходится восстанавливать бронь вручную, оставлю агенту подбор вариантов. Уже на этом этапе можно посмотреть, сколько переписки он снял с администратора."
+        "title": "Как проверить перенос",
+        "p1": "На тестовом расписании выберите новое время. Займите его со второго телефона, затем подтвердите перенос на первом. Откройте расписание со стороны клиента и администратора.",
+        "p2": "У обоих должна остаться исходная запись, а клиенту нужно объяснить, почему время не изменилось. Если бронь приходится восстанавливать вручную, ограничьте полномочия агента подбором вариантов. Пользу уже можно оценить по тому, сколько переписки остаётся у администратора."
       }
     },
     "sources": {
@@ -316,13 +316,13 @@
       "preview": "Ещё статьи",
       "first": {
         "type": "ИИ в рабочих процессах",
-        "title": "С какой задачи я бы начал внедрение ИИ",
-        "excerpt": "Как отличить справку о занятии от обещания места в группе и выбрать первую задачу для ИИ."
+        "title": "С какой задачи начать внедрение ИИ",
+        "excerpt": "Как выбрать первую задачу для ИИ в поддержке и понять, сколько работы останется у администратора."
       },
       "production": {
         "type": "Продукт и разработка",
-        "title": "Когда прототип можно отдавать клиентам",
-        "excerpt": "Что произойдёт при повторной отправке, кто подхватит обращение и как проверить обе стороны сервиса до запуска."
+        "title": "Когда прототип готов к запуску",
+        "excerpt": "Как проверить запись на пробное занятие с обеих сторон и обнаружить потерянные заявки до запуска."
       }
     },
     "footer": {
@@ -331,7 +331,7 @@
     }
   },
   "en": {
-    "title": "What I would let an AI agent do — DDC",
+    "title": "What can an AI agent do on its own? — DDC",
     "description": "Rescheduling a lesson shows where an agent can help and when the customer needs to confirm.",
     "skip": "Skip to content",
     "nav": {
@@ -355,8 +355,8 @@
     },
     "article": {
       "kicker": "AI in daily work",
-      "title": "What I would let an AI agent do",
-      "lead": "“Could you move my booking to Friday?” I would first check how many bookings this customer has and what happens to the original slot while we look for a new one."
+      "title": "What can an AI agent do on its own?",
+      "lead": "“Could you move the booking to Friday?” This customer has two lessons booked. If the agent picks the wrong one, staff may need to recover a slot another family has already taken."
     },
     "aside": {
       "label": "About this article",
@@ -374,29 +374,29 @@
       "chain": "Which booking?",
       "works": "What can happen straight away",
       "breaks": "What the customer confirms",
-      "check": "When to extend access"
+      "check": "A test for rescheduling"
     },
     "section": {
       "chain": {
         "title": "Which booking?",
-        "p1": "Imagine the customer has a private session and a child’s class. The agent picks the adult session based on the latest conversation, finds a slot, moves the booking and sends confirmation. A minute later the customer replies, “I meant my son.”",
+        "p1": "Suppose the customer has a private session and a child’s class. The latest conversation concerned the adult session. The agent finds a slot, moves that booking and sends confirmation. The customer replies, “It was the child’s class that needed moving.”",
         "p2": "The system did everything we authorised it to do. The administrator now needs to restore the original time. Hopefully nobody else has taken it."
       },
       "works": {
         "title": "What can happen straight away",
-        "p1": "I would let the assistant look up this customer’s bookings and find openings. If there are several possibilities it should ask which lesson to move. The existing booking stays in place during the conversation.",
-        "p2": "In December 2024 Anthropic described the difference between predefined workflows and agents that choose their own next steps. I would give the agent latitude to find options and put the rules for changing a reservation in the booking service."
+        "p1": "The assistant can look up the customer’s bookings and find openings. If there are several possibilities, it should ask which lesson to move. The existing booking stays in place during the conversation.",
+        "p2": "In December 2024 Anthropic described the difference between predefined workflows and agents that choose their own next steps. An agent can choose how to search for options. The booking service should enforce the rules for changing a reservation."
       },
       "breaks": {
         "title": "What the customer confirms",
-        "p1": "I want the customer to see the exact change before they agree.",
+        "p1": "Show the customer exactly what will change before they agree.",
         "p2": "Move Ilya’s lesson from Wednesday at 6 pm to Friday at 7.30 pm? The coach and venue will stay the same.",
-        "p3": "If the slot goes while the customer is replying, the service should keep the old booking and offer another time. I would check whether the booking system actually supports this. Separate cancel and create commands alone cannot guarantee it."
+        "p3": "If someone takes the slot while the customer is replying, the service should keep the old booking and offer another time. Check whether the booking system supports this. Separate cancel and create commands alone cannot guarantee it."
       },
       "check": {
-        "title": "When to extend access",
-        "p1": "On a test timetable I would take the proposed slot from another phone and then confirm the move. I would open the schedule as both the customer and the administrator.",
-        "p2": "If both can see the original booking and the customer gets a clear explanation, we can try the next case. If someone has to restore the booking manually, I would keep the agent on search duty and measure how much correspondence it already saves."
+        "title": "A test for rescheduling",
+        "p1": "On a test timetable, take the proposed slot from another phone and then confirm the move. Open the schedule as both the customer and the administrator.",
+        "p2": "Both should see the original booking. The customer needs to know why the time stayed the same. If someone has to restore the booking manually, limit the agent to finding alternatives and measure how much correspondence that saves."
       }
     },
     "sources": {
@@ -412,7 +412,7 @@
       "preview": "More articles",
       "first": {
         "type": "AI in daily work",
-        "title": "Where I would start with AI",
+        "title": "Choosing a first task for AI",
         "excerpt": "A timetable tells you when a class starts. What would an assistant need to know before inviting a family to attend?"
       },
       "production": {

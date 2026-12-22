@@ -12,8 +12,7 @@
 [data-drawing] .puck-face { transform-origin: 0 0; }
 [data-drawing] .scan-line { transform: translateY(114px); }
 [data-drawing] .scan-frame { opacity: 0; }
-[data-drawing] .gate-leaf { transform: translateX(0); }
-[data-drawing] .gate-wheel { transform-origin: 0 0; }
+[data-drawing] .identity-logo { filter: invert(1); }
 [data-replay][hidden] { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -21,11 +20,11 @@
   .playing .puck-face { animation: puck-spin 2.4s linear .15s both; }
   .playing .scan-line { animation: inspect-weight 2.4s var(--ease) .25s both; }
   .playing .scan-frame { animation: inspect-source 2.4s var(--ease) .25s both; }
-  .playing .gate-leaf, .playing .gate-wheel {
-    animation: open-gate 3.6s cubic-bezier(.77, 0, .175, 1) .25s both;
+  .playing .identity-logo { animation: reveal-mark .85s var(--ease) both; }
+  @keyframes reveal-mark {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
   }
-  .playing .gate-wheel { animation-name: roll-gate; }
-
   @keyframes rink-pass {
     0% { offset-distance: 0%; }
     48% { offset-distance: 45%; }
@@ -45,13 +44,5 @@
     0%, 24% { transform: translateY(0); }
     40%, 57% { transform: translateY(57px); }
     74%, 100% { transform: translateY(114px); }
-  }
-  @keyframes open-gate {
-    0%, 100% { transform: translateX(0); }
-    40%, 60% { transform: translateX(183px); }
-  }
-  @keyframes roll-gate {
-    0%, 100% { transform: rotate(0); }
-    40%, 60% { transform: rotate(1748deg); }
   }
 }

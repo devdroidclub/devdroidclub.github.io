@@ -507,6 +507,7 @@
       filter: grayscale(1) contrast(1.12);
       transition: transform .24s var(--ease);
     }
+    .project-shot.project-logo { aspect-ratio: 8 / 5; object-fit: contain; padding: 8%; }
     .project-copy { display: grid; grid-template-rows: auto auto 1fr auto; gap: 15px; padding-top: 24px; }
     .project-type { font-size: 12px; color: var(--muted); }
     .project-title { font-size: clamp(29px, 2.8vw, 45px); line-height: 1.03; font-weight: 500; letter-spacing: -.05em; }
@@ -1080,10 +1081,12 @@
       gap: 24px;
       padding-top: 20px;
       color: rgb(250 249 245 / 70%);
-      font: 500 9px/1.6 var(--mono);
+      font: 500 11px/1.6 var(--mono);
       text-transform: uppercase;
     }
     .footer-bottom a { min-height: 40px; color: inherit; }
+    .footer-bottom .ddc-settings { font: inherit; text-transform: inherit; }
+    @media (min-width: 721px) { .footer-bottom { align-items: center; } }
 
     .privacy-dialog {
       width: min(calc(100% - 32px), 980px);
@@ -1328,7 +1331,7 @@
       [data-reveal-heading] > * { clip-path: inset(0); transition: none; }
     }
   </style>
-  <link rel="stylesheet" href="assets/project-motion.css">
+  <link rel="stylesheet" href="assets/project-motion.css?v=20261222c">
   <script defer src="assets/project-motion.js"></script>
   <script defer src="assets/journal-motion.js"></script>
   <link rel="stylesheet" href="/assets/analytics.css">
@@ -1555,7 +1558,7 @@
           <div class="hero-start">
             <div class="hero-action">
               <a class="button button--signal" href="project/" data-i18n="hero.plan">Собрать план проекта</a>
-              <p class="hero-note" data-i18n="hero.note">Два ответа для старта · PDF без регистрации</p>
+              <p class="hero-note" data-i18n="hero.note">Два вопроса · PDF без регистрации</p>
             </div>
             <a class="hero-expertise" href="#model" data-i18n="expertise.link">Big Data, автоматизация и ИИ-агенты</a>
           </div>
@@ -1617,39 +1620,19 @@
               </div>
             </article>
             <article class="showcase-slide" inert aria-hidden="true">
-              <svg class="showcase-figure" data-drawing="gate" viewBox="0 -70 520 330" aria-hidden="true" focusable="false">
-                <image width="520" height="330" y="-70" href="assets/projects/gate-plan.svg"/>
-                <defs>
-                  <pattern id="gate-slats" width="9" height="120" patternUnits="userSpaceOnUse">
-                    <path d="M1 0v120m3-120v120" stroke="var(--paper)" stroke-opacity=".7" stroke-width="1"/>
-                  </pattern>
-                </defs>
-                <g transform="translate(113 198) skewY(-16.7)" fill="none" stroke="var(--paper)" stroke-width="1.6">
-                  <g class="gate-leaf">
-                    <path d="M0-110h192V0H0z" fill="var(--ink)" stroke-width="2.6"/>
-                    <path d="M7-103h178v96H7z" fill="url(#gate-slats)"/>
-                    <path d="M0-110l-6-4h192l6 4M0 0l-6-4v-110M7-103l178 96M7-7l178-96"/>
-                    <path d="M7-7h178M7-103h178" stroke="var(--signal)" stroke-width="3"/>
-                    <path d="M18-59v15" stroke-width="5"/>
-                    <g transform="translate(20 6)">
-                      <circle r="6" fill="var(--ink)"/>
-                      <path class="gate-wheel" stroke="var(--signal)" stroke-width="3" d="M-4 0h8"/>
-                    </g>
-                    <g transform="translate(173 6)">
-                      <circle r="6" fill="var(--ink)"/>
-                      <path class="gate-wheel" stroke="var(--signal)" stroke-width="3" d="M-4 0h8"/>
-                    </g>
-                  </g>
-                </g>
+              <svg class="showcase-figure" data-drawing="identity" viewBox="0 0 520 254" aria-hidden="true" focusable="false">
+                <path d="M12 32H508M12 222H508M30 14V240M490 14V240" stroke="currentColor" opacity=".27" stroke-dasharray="4 5"/>
+                <path d="M20 32H40M30 22V42M480 32H500M490 22V42M20 222H40M30 212V232M480 222H500M490 212V232" stroke="var(--signal)" stroke-width="2"/>
+                <image class="identity-logo" x="30" y="34" width="460" height="186" href="assets/projects/case-details/vokrug-logo.svg"/>
               </svg>
               <div>
                 <h2 class="showcase-title">
-                  <a href="cases/vokrug-doma/#identity-title">
-                    <span data-i18n="showcase.gate.title">Вокруг дома</span>
+                  <a href="cases/vokrug-doma/">
+                    <span data-i18n="showcase.identity.title">Вокруг дома</span>
                     <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 23 23 5M6 5h17v17" fill="none" stroke="currentColor" stroke-width="2"/></svg>
                   </a>
                 </h2>
-                <p data-i18n="showcase.gate.story">Создали бренд с нуля. Нарисовали логотип, разработали фирменный стиль и прототип лендинга.</p>
+                <p data-i18n="showcase.identity.story">Создали бренд с нуля. Крыша объединила две части названия, между ними появилось окно. Так родился логотип.</p>
               </div>
             </article>
           </div>
@@ -2005,7 +1988,7 @@
             title: '<span class="title-line">От бизнес-задачи</span> <span class="title-line">до <em>работающего</em></span> <span class="title-line">цифрового продукта.</span>',
             body: "Запускаем и развиваем сайты и сервисы. Объединяем данные из разных систем, автоматизируем работу с заявками и отчётами, создаём ИИ-агентов.",
             plan: "Собрать план проекта",
-            note: "Два ответа для старта · PDF без регистрации"
+            note: "Два вопроса · PDF без регистрации"
           },
           expertise: {
             link: "Big Data, автоматизация и ИИ-агенты",
@@ -2023,10 +2006,10 @@
           },
           showcase: {
             label: "Истории проектов", role: "Карусель", prev: "Предыдущий проект", next: "Следующий проект", replay: "Повторить анимацию",
-            scopes: ["Запуск · Редизайн · Развитие", "Сайт · Графика · Справочник", "Брендинг · Веб-дизайн"],
+            scopes: ["Запуск · Редизайн · Развитие", "Сайт · Графика · Справочник", "Логотип · Фирменный стиль"],
             arena: { title: "Arena Солнцево", story: "Связали страницы школ, расписание и запись. Родители выбирают программу и оставляют заявку на сайте арены." },
             tlk: { title: "ТЛК / PacificLog", story: "Как найти грузоподъёмность на двери контейнера? В «Книге логиста» связали каждую отметку на схеме с пояснением." },
-            gate: { title: "Вокруг дома", story: "Создали бренд с нуля. Нарисовали логотип, разработали фирменный стиль и прототип лендинга." }
+            identity: { title: "Вокруг дома", story: "Создали бренд с нуля. Крыша объединила две части названия, между ними появилось окно. Так родился логотип." }
           },
           approach: {
             label: "Подход",
@@ -2167,10 +2150,10 @@
           },
           showcase: {
             label: "Project stories", role: "Carousel", prev: "Previous project", next: "Next project", replay: "Replay animation",
-            scopes: ["Launch · Redesign · Support", "Website · Graphics · Handbook", "Branding · Web design"],
+            scopes: ["Launch · Redesign · Support", "Website · Graphics · Handbook", "Logo · Visual identity"],
             arena: { title: "Arena Solntsevo", story: "We connected school pages, schedules and enrolment. Parents can choose a programme and apply on the arena website." },
             tlk: { title: "TLK / PacificLog", story: "Where is the payload marked on a container door? We linked the markings in the Logistics Handbook diagram to their explanations." },
-            gate: { title: "Vokrug Doma", story: "We drew the logo by hand, designed the visual identity and built a landing page prototype." }
+            identity: { title: "Vokrug Doma", story: "We built the brand from scratch. A roof spans both halves of the name, with a window between them." }
           },
           approach: {
             label: "Approach",
@@ -2298,9 +2281,9 @@
               link: "https://pacificlog.ru", linkLabel: "Сайт ТЛК"
             },
             {
-              title: "Вокруг дома", type: "Производство / Бренд и прототип",
-              body: "Создали логотип и фирменный стиль. В прототипе лендинга можно выбрать конструкцию и запросить расчёт.",
-              shot: "assets/projects/vokrug-hover.png", case: "cases/vokrug-doma/"
+              title: "Вокруг дома", type: "Брендинг / Производство",
+              body: "Нарисовали логотип, подобрали цвета и шрифты. На их основе собрали прототип лендинга для производителя ворот и навесов.",
+              logo: true, shot: "assets/projects/case-details/vokrug-logo.svg", case: "cases/vokrug-doma/"
             }
           ],
           partners: [
@@ -2342,9 +2325,9 @@
           ],
           journal: [
             ["manual-work-time", "Сколько времени уходит на ручную работу"],
-            ["knowledge-base", "Как понять, что справочник помогает в работе"],
-            ["project-brief", "Как я ставлю задачу на разработку"],
-            ["automation-without-ai", "Когда для автоматизации хватает обычных правил"]
+            ["knowledge-base", "Как проверить пользу справочника"],
+            ["project-brief", "Как поставить задачу разработчику"],
+            ["automation-without-ai", "Когда для автоматизации хватает правил"]
           ],
           needs: ["Продукт с нуля", "Развитие существующего продукта", "UX/UI-дизайн", "Разработка сайтов", "Мобильный продукт", "ИИ или автоматизация", "Данные и аналитика", "Цифровой справочник"],
           stages: ["Есть идея", "Исследование и планирование", "Есть прототип или ТЗ", "Продукт уже работает", "Нужна отдельная задача"]
@@ -2364,9 +2347,9 @@
               link: "https://pacificlog.ru", linkLabel: "TLK website"
             },
             {
-              title: "Vokrug Doma", type: "Manufacturing / Brand and prototype",
-              body: "We designed the logo, visual identity and a landing page prototype with a quote request form.",
-              shot: "assets/projects/vokrug-hover.png", case: "cases/vokrug-doma/"
+              title: "Vokrug Doma", type: "Branding / Manufacturing",
+              body: "We drew the logo, chose the colours and typography and applied the identity to a landing page prototype.",
+              logo: true, shot: "assets/projects/case-details/vokrug-logo.svg", case: "cases/vokrug-doma/"
             }
           ],
           partners: [
@@ -2409,7 +2392,7 @@
           journal: [
             ["manual-work-time", "How much time goes into manual work?"],
             ["knowledge-base", "Does the handbook help people do the job?"],
-            ["project-brief", "How I brief a development team"],
+            ["project-brief", "How to brief a development team"],
             ["automation-without-ai", "When simple rules are enough"]
           ],
           needs: ["New product", "Existing product development", "UX/UI design", "Web development", "Mobile product", "AI or automation", "Data and analytics", "Digital handbook"],
@@ -2518,7 +2501,7 @@
         $("#projectGrid").innerHTML = current.projects.map((project) => `
           <article class="project">
             <div class="project-cover">
-              <img class="project-shot" src="${escapeHTML(project.shot)}" alt="" loading="lazy" decoding="async" width="1200" height="750">
+              <img class="project-shot${project.logo ? " project-logo" : ""}" src="${escapeHTML(project.shot)}" alt="" loading="lazy" decoding="async" width="${project.logo ? 249 : 1200}" height="${project.logo ? 101 : 750}">
             </div>
             <div class="project-copy">
               <p class="project-type">${escapeHTML(project.type)}</p>

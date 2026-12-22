@@ -8,18 +8,18 @@
   <meta property="article:modified_time" content="2026-12-22">
   <meta property="article:published_time" content="2026-12-04">
   <meta name="theme-color" content="#f2f0e9">
-  <title>Когда для автоматизации хватает обычных правил — DDC</title>
+  <title>Когда для автоматизации хватает правил — DDC</title>
   <link rel="canonical" href="https://devdroidclub.site/journal/automation-without-ai/">
-  <meta name="description" content="Что можно поручить обычной загрузке из Excel, где остановиться и когда действительно пригодится ИИ.">
+  <meta name="description" content="Что можно поручить загрузке из Excel, какие ошибки стоит показать сотруднику и где пригодится ИИ.">
   <meta property="og:url" content="https://devdroidclub.site/journal/automation-without-ai/">
   <meta property="og:site_name" content="DDC">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Когда для автоматизации хватает обычных правил — DDC">
-  <meta property="og:description" content="Что можно поручить обычной загрузке из Excel, где остановиться и когда действительно пригодится ИИ.">
+  <meta property="og:title" content="Когда для автоматизации хватает правил — DDC">
+  <meta property="og:description" content="Что можно поручить загрузке из Excel, какие ошибки стоит показать сотруднику и где пригодится ИИ.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Когда для автоматизации хватает обычных правил — DDC">
-  <meta name="twitter:description" content="Что можно поручить обычной загрузке из Excel, где остановиться и когда действительно пригодится ИИ.">
+  <meta name="twitter:title" content="Когда для автоматизации хватает правил — DDC">
+  <meta name="twitter:description" content="Что можно поручить загрузке из Excel, какие ошибки стоит показать сотруднику и где пригодится ИИ.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../journal.css?v=20261218m">
   <script type="application/ld+json">
@@ -29,8 +29,8 @@
     {
       "@type": "BlogPosting",
       "@id": "https://devdroidclub.site/journal/automation-without-ai/#article",
-      "headline": "Когда для автоматизации хватает обычных правил",
-      "description": "Что можно поручить обычной загрузке из Excel, где остановиться и когда действительно пригодится ИИ.",
+      "headline": "Когда для автоматизации хватает правил",
+      "description": "Что можно поручить загрузке из Excel, какие ошибки стоит показать сотруднику и где пригодится ИИ.",
       "datePublished": "2026-12-04",
       "dateModified": "2026-12-22",
       "inLanguage": "ru-RU",
@@ -65,7 +65,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Когда для автоматизации хватает обычных правил"
+          "name": "Когда для автоматизации хватает правил"
         }
       ]
     }
@@ -116,8 +116,8 @@
         <div class="article-heading">
           <div class="article-title-group reveal">
             <p class="eyebrow signal" data-i18n="article.kicker">ИИ в рабочих процессах</p>
-            <h1 data-i18n="article.title">Когда для автоматизации хватает обычных правил</h1>
-            <p class="article-lead" data-i18n="article.lead">Сотрудник каждую неделю переносит расписание из таблицы на сайт. Я бы попросил его прислать два файла. Обычный и тот, с которым в последний раз пришлось повозиться.</p>
+            <h1 data-i18n="article.title">Когда для автоматизации хватает правил</h1>
+            <p class="article-lead" data-i18n="article.lead">Для оценки загрузки расписания на сайт пригодятся две таблицы. Первая — обычная, за прошлую неделю. Вторая — та, с которой сотруднику в последний раз пришлось повозиться.</p>
           </div>
           <figure class="article-visual reveal">
             <img src="cover.svg" width="800" height="480" alt="" fetchpriority="high">
@@ -139,36 +139,36 @@
           <aside class="article-toc reveal" aria-label="Содержание статьи">
             <p class="meta" data-i18n="toc.label">Содержание</p>
             <ol>
-              <li><a href="#fit" data-i18n="toc.fit">Как устроено расписание</a></li>
-              <li><a href="#rules" data-i18n="toc.rules">Два сеанса в одно время</a></li>
-              <li><a href="#cost" data-i18n="toc.cost">Где я рассмотрю ИИ</a></li>
-              <li><a href="#decide" data-i18n="toc.decide">С чего начинать разработку</a></li>
+              <li><a href="#fit" data-i18n="toc.fit">Как обновляют расписание арены</a></li>
+              <li><a href="#rules" data-i18n="toc.rules">Что покажет вторая таблица</a></li>
+              <li><a href="#cost" data-i18n="toc.cost">Когда тренер присылает сообщение</a></li>
+              <li><a href="#decide" data-i18n="toc.decide">Что делать в первой версии</a></li>
             </ol>
           </aside>
 
           <div class="prose reveal-group">
             <section id="fit">
-              <h2 data-i18n="section.fit.title">Как устроено расписание</h2>
-              <p data-i18n="section.fit.p1">На сайте Arena Солнцево сотрудники загружают таблицу Excel в MODX. Сайт показывает новые сеансы массовых катаний, и каждую строку отдельно набирать не приходится. Это один из примеров нашей работы с ареной.</p>
-              <p data-i18n="section.fit.p2">Если вы хотите сделать похожую загрузку, я бы начал с того, как составляют саму таблицу. Дальше разберу условный пример. В вашем файле могут быть другие поля и свои правила публикации.</p>
+              <h2 data-i18n="section.fit.title">Как обновляют расписание арены</h2>
+              <p data-i18n="section.fit.p1">На сайте Arena Солнцево сотрудники загружают таблицу Excel в MODX. Сайт показывает новые сеансы массовых катаний, и каждую строку отдельно набирать не приходится. Так команда DDC упростила обновление расписания.</p>
+              <p data-i18n="section.fit.p2">Для похожего проекта сначала выясните, как составляют таблицу. Дальше разберём условный пример. Состав полей и порядок публикации на другой площадке могут отличаться.</p>
             </section>
 
             <section id="rules">
-              <h2 data-i18n="section.rules.title">Два сеанса в одно время</h2>
-              <p data-i18n="section.rules.p1">В таблице есть дата, площадка, начало и окончание. На одном катке указаны сеансы с 18:00 до 19:00 и с 18:30 до 19:30. Оба времени записаны правильно. Вместе строки вызывают вопрос.</p>
-              <p data-i18n="section.rules.p2">Я бы показал сотруднику обе строки рядом и предложил уточнить время до публикации. А если сеансы проходят на разных катках, совпадение вполне допустимо. Вот зачем мне второй файл. На нём обычно и выясняется, какие исключения мы упустили.</p>
+              <h2 data-i18n="section.rules.title">Что покажет вторая таблица</h2>
+              <p data-i18n="section.rules.p1">В файле есть дата, площадка, время начала и окончания. На одном катке указаны два сеанса, с 18:00 до 19:00 и с 18:30 до 19:30. В каждой строке время записано правильно. Проблема обнаруживается только при сравнении строк.</p>
+              <p data-i18n="section.rules.p2">До публикации покажите сотруднику оба сеанса рядом и предложите уточнить время. Если занятия проходят на разных катках, совпадение допустимо. Такой пример помогает сформулировать точное правило проверки с учётом даты и площадки.</p>
             </section>
 
             <section id="cost">
-              <h2 data-i18n="section.cost.title">Где я рассмотрю ИИ</h2>
-              <p data-i18n="section.cost.p1">Теперь представим, что изменения приходят в свободной форме. «В пятницу после детской группы сдвиньте вечерний сеанс на полчаса». Здесь помощник может найти подходящие строки и подготовить вариант изменения.</p>
-              <p data-i18n="section.cost.p2">Если в пятницу две детские группы, пусть покажет обе. Утверждать новый сеанс будет сотрудник. Проверку пересечений я оставлю той же, что и при загрузке из Excel.</p>
+              <h2 data-i18n="section.cost.title">Когда тренер присылает сообщение</h2>
+              <p data-i18n="section.cost.p1">«В пятницу после детской группы сдвиньте вечерний сеанс на полчаса». В этой задаче ИИ может найти подходящие строки в таблице и подготовить вариант изменения.</p>
+              <p data-i18n="section.cost.p2">Если в пятницу две детские группы, помощник должен показать обе. Новое время утверждает сотрудник. Пересечения по-прежнему проверяются по тем же правилам, что и при загрузке из Excel.</p>
             </section>
 
             <section id="decide">
-              <h2 data-i18n="section.decide.title">С чего начинать разработку</h2>
-              <p data-i18n="section.decide.p1">В декабре 2024 года Anthropic описала, как выбирать между заданной последовательностью действий и агентом. В этой задаче я бы сначала сделал загрузку с предварительным просмотром и понятным сообщением о конфликте.</p>
-              <p data-i18n="section.decide.p2">Через несколько обновлений расписания посмотрел бы, где у сотрудника остаётся ручная работа. Если основное время уходит на разбор сообщений от тренеров, у нас появился конкретный повод проверить помощника. Если достаточно поправить шаблон таблицы, на этом и остановимся.</p>
+              <h2 data-i18n="section.decide.title">Что делать в первой версии</h2>
+              <p data-i18n="section.decide.p1">В декабре 2024 года Anthropic описала, как выбирать между заданной последовательностью действий и агентом. В примере с расписанием для первого запуска достаточно загрузки файла, предварительного просмотра и понятного сообщения о конфликте.</p>
+              <p data-i18n="section.decide.p2">Через несколько обновлений расписания посмотрите, на что сотрудник всё ещё тратит время. Если дольше всего приходится разбирать переписку с тренерами, можно проверить помощника на этих сообщениях. Если проблема решается правкой шаблона таблицы, на этом стоит остановиться.</p>
             </section>
 
             <section class="sources" id="sources">
@@ -197,12 +197,12 @@
           <a class="related-card" href="../manual-work-time/">
             <p class="story-type" data-i18n="related.time.type">Автоматизация</p>
             <h3 data-i18n="related.time.title">Сколько времени уходит на ручную работу</h3>
-            <p data-i18n="related.time.excerpt">Почему мы убрали из калькулятора вопрос о будущей экономии и что можно посчитать до начала разработки.</p>
+            <p data-i18n="related.time.excerpt">Как посчитать время на обработку заявок и выделить ту часть работы, которую действительно можно передать программе.</p>
           </a>
           <a class="related-card" href="../knowledge-base/">
             <p class="story-type" data-i18n="related.knowledge.type">Знания и данные</p>
-            <h3 data-i18n="related.knowledge.title">Как понять, что справочник помогает в работе</h3>
-            <p data-i18n="related.knowledge.excerpt">На примере «Книги логиста» для ТЛК показываю, как проверить инструкцию на реальном рабочем вопросе.</p>
+            <h3 data-i18n="related.knowledge.title">Как проверить пользу справочника</h3>
+            <p data-i18n="related.knowledge.excerpt">Как в «Книге логиста» для ТЛК связаны маркировка контейнера, пояснения и работа с документами на телефоне.</p>
           </a>
         </div>
       </div>
@@ -234,8 +234,8 @@
   <script type="application/json" id="journal-copy">
 {
   "ru": {
-    "title": "Когда для автоматизации хватает обычных правил — DDC",
-    "description": "Что можно поручить обычной загрузке из Excel, где остановиться и когда действительно пригодится ИИ.",
+    "title": "Когда для автоматизации хватает правил — DDC",
+    "description": "Что можно поручить загрузке из Excel, какие ошибки стоит показать сотруднику и где пригодится ИИ.",
     "skip": "Перейти к содержанию",
     "nav": {
       "work": "Кейсы",
@@ -258,8 +258,8 @@
     },
     "article": {
       "kicker": "ИИ в рабочих процессах",
-      "title": "Когда для автоматизации хватает обычных правил",
-      "lead": "Сотрудник каждую неделю переносит расписание из таблицы на сайт. Я бы попросил его прислать два файла. Обычный и тот, с которым в последний раз пришлось повозиться."
+      "title": "Когда для автоматизации хватает правил",
+      "lead": "Для оценки загрузки расписания на сайт пригодятся две таблицы. Первая — обычная, за прошлую неделю. Вторая — та, с которой сотруднику в последний раз пришлось повозиться."
     },
     "aside": {
       "label": "О статье",
@@ -274,31 +274,31 @@
     },
     "toc": {
       "label": "Содержание",
-      "fit": "Как устроено расписание",
-      "rules": "Два сеанса в одно время",
-      "cost": "Где я рассмотрю ИИ",
-      "decide": "С чего начинать разработку"
+      "fit": "Как обновляют расписание арены",
+      "rules": "Что покажет вторая таблица",
+      "cost": "Когда тренер присылает сообщение",
+      "decide": "Что делать в первой версии"
     },
     "section": {
       "fit": {
-        "title": "Как устроено расписание",
-        "p1": "На сайте Arena Солнцево сотрудники загружают таблицу Excel в MODX. Сайт показывает новые сеансы массовых катаний, и каждую строку отдельно набирать не приходится. Это один из примеров нашей работы с ареной.",
-        "p2": "Если вы хотите сделать похожую загрузку, я бы начал с того, как составляют саму таблицу. Дальше разберу условный пример. В вашем файле могут быть другие поля и свои правила публикации."
+        "title": "Как обновляют расписание арены",
+        "p1": "На сайте Arena Солнцево сотрудники загружают таблицу Excel в MODX. Сайт показывает новые сеансы массовых катаний, и каждую строку отдельно набирать не приходится. Так команда DDC упростила обновление расписания.",
+        "p2": "Для похожего проекта сначала выясните, как составляют таблицу. Дальше разберём условный пример. Состав полей и порядок публикации на другой площадке могут отличаться."
       },
       "rules": {
-        "title": "Два сеанса в одно время",
-        "p1": "В таблице есть дата, площадка, начало и окончание. На одном катке указаны сеансы с 18:00 до 19:00 и с 18:30 до 19:30. Оба времени записаны правильно. Вместе строки вызывают вопрос.",
-        "p2": "Я бы показал сотруднику обе строки рядом и предложил уточнить время до публикации. А если сеансы проходят на разных катках, совпадение вполне допустимо. Вот зачем мне второй файл. На нём обычно и выясняется, какие исключения мы упустили."
+        "title": "Что покажет вторая таблица",
+        "p1": "В файле есть дата, площадка, время начала и окончания. На одном катке указаны два сеанса, с 18:00 до 19:00 и с 18:30 до 19:30. В каждой строке время записано правильно. Проблема обнаруживается только при сравнении строк.",
+        "p2": "До публикации покажите сотруднику оба сеанса рядом и предложите уточнить время. Если занятия проходят на разных катках, совпадение допустимо. Такой пример помогает сформулировать точное правило проверки с учётом даты и площадки."
       },
       "cost": {
-        "title": "Где я рассмотрю ИИ",
-        "p1": "Теперь представим, что изменения приходят в свободной форме. «В пятницу после детской группы сдвиньте вечерний сеанс на полчаса». Здесь помощник может найти подходящие строки и подготовить вариант изменения.",
-        "p2": "Если в пятницу две детские группы, пусть покажет обе. Утверждать новый сеанс будет сотрудник. Проверку пересечений я оставлю той же, что и при загрузке из Excel."
+        "title": "Когда тренер присылает сообщение",
+        "p1": "«В пятницу после детской группы сдвиньте вечерний сеанс на полчаса». В этой задаче ИИ может найти подходящие строки в таблице и подготовить вариант изменения.",
+        "p2": "Если в пятницу две детские группы, помощник должен показать обе. Новое время утверждает сотрудник. Пересечения по-прежнему проверяются по тем же правилам, что и при загрузке из Excel."
       },
       "decide": {
-        "title": "С чего начинать разработку",
-        "p1": "В декабре 2024 года Anthropic описала, как выбирать между заданной последовательностью действий и агентом. В этой задаче я бы сначала сделал загрузку с предварительным просмотром и понятным сообщением о конфликте.",
-        "p2": "Через несколько обновлений расписания посмотрел бы, где у сотрудника остаётся ручная работа. Если основное время уходит на разбор сообщений от тренеров, у нас появился конкретный повод проверить помощника. Если достаточно поправить шаблон таблицы, на этом и остановимся."
+        "title": "Что делать в первой версии",
+        "p1": "В декабре 2024 года Anthropic описала, как выбирать между заданной последовательностью действий и агентом. В примере с расписанием для первого запуска достаточно загрузки файла, предварительного просмотра и понятного сообщения о конфликте.",
+        "p2": "Через несколько обновлений расписания посмотрите, на что сотрудник всё ещё тратит время. Если дольше всего приходится разбирать переписку с тренерами, можно проверить помощника на этих сообщениях. Если проблема решается правкой шаблона таблицы, на этом стоит остановиться."
       }
     },
     "sources": {
@@ -315,12 +315,12 @@
       "time": {
         "type": "Автоматизация",
         "title": "Сколько времени уходит на ручную работу",
-        "excerpt": "Почему мы убрали из калькулятора вопрос о будущей экономии и что можно посчитать до начала разработки."
+        "excerpt": "Как посчитать время на обработку заявок и выделить ту часть работы, которую действительно можно передать программе."
       },
       "knowledge": {
         "type": "Знания и данные",
-        "title": "Как понять, что справочник помогает в работе",
-        "excerpt": "На примере «Книги логиста» для ТЛК показываю, как проверить инструкцию на реальном рабочем вопросе."
+        "title": "Как проверить пользу справочника",
+        "excerpt": "Как в «Книге логиста» для ТЛК связаны маркировка контейнера, пояснения и работа с документами на телефоне."
       }
     },
     "footer": {
@@ -354,7 +354,7 @@
     "article": {
       "kicker": "AI in daily work",
       "title": "When simple rules are enough",
-      "lead": "Someone updates the website from a spreadsheet every week. I would ask for two files. A typical one and the last one that gave them trouble."
+      "lead": "Two spreadsheets are useful when estimating a website timetable import. Start with a typical week and the last file that gave staff trouble."
     },
     "aside": {
       "label": "About this article",
@@ -371,29 +371,29 @@
       "label": "Contents",
       "fit": "How the timetable works",
       "rules": "Two sessions at the same time",
-      "cost": "Where I would consider AI",
+      "cost": "When a coach sends a message",
       "decide": "What to build first"
     },
     "section": {
       "fit": {
         "title": "How the timetable works",
         "p1": "At Arena Solntsevo, staff upload an Excel file to MODX. The website displays the new public skating sessions without anyone retyping each row. This is part of our work with the arena.",
-        "p2": "For a similar import I would start by looking at how the spreadsheet is prepared. What follows is a hypothetical example. Your file may have different fields and publishing rules."
+        "p2": "For a similar import, start by looking at how the spreadsheet is prepared. What follows is a hypothetical example. The fields and publishing rules may differ at another venue."
       },
       "rules": {
         "title": "Two sessions at the same time",
         "p1": "Each row has a date, rink, start and finish. One rink has sessions from 6 to 7 pm and from 6.30 to 7.30 pm. Each time is valid on its own. Together the rows raise a question.",
-        "p2": "I would show the rows side by side and ask someone to confirm the times before publishing. On different rinks an overlap may be fine. That is why I ask for the second file. It tends to reveal the exceptions we missed."
+        "p2": "Show the rows side by side and ask staff to confirm the times before publishing. On different rinks an overlap may be fine. The second file helps establish exactly when the rule should apply."
       },
       "cost": {
-        "title": "Where I would consider AI",
+        "title": "When a coach sends a message",
         "p1": "Now imagine a message from a coach. “Move Friday’s evening session half an hour later after the children’s group.” An assistant could find the relevant rows and draft a change.",
-        "p2": "If there are two children’s groups on Friday, show both. A member of staff approves the new time. I would run the same overlap check as for an Excel upload."
+        "p2": "If there are two children’s groups on Friday, show both. A member of staff approves the new time. The same overlap check applies as for an Excel upload."
       },
       "decide": {
         "title": "What to build first",
-        "p1": "In December 2024 Anthropic described the choice between predefined workflows and agents. Here I would start with an import, a preview and a clear message explaining any conflict.",
-        "p2": "After a few updates I would see where manual work remains. If reading coaches’ messages takes most of the time, we have a specific reason to try an assistant. If revising the spreadsheet template solves the problem, I would stop there."
+        "p1": "In December 2024 Anthropic described the choice between predefined workflows and agents. For this timetable, start with an import, a preview and a clear message explaining any conflict.",
+        "p2": "After a few updates, check where manual work remains. If reading coaches’ messages takes most of the time, try an assistant on those messages. If revising the spreadsheet template solves the problem, stop there."
       }
     },
     "sources": {
@@ -410,12 +410,12 @@
       "time": {
         "type": "Automation",
         "title": "How much time goes into manual work?",
-        "excerpt": "Why we removed a field from our calculator and what a team can measure before development starts."
+        "excerpt": "How to measure the time spent processing enquiries and identify the part a programme could handle."
       },
       "knowledge": {
         "type": "Knowledge and data",
         "title": "Does the handbook help people do the job?",
-        "excerpt": "How I would test an instruction using a real question from the TLK Logistics Handbook."
+        "excerpt": "How DDC connected container markings and explanations in TLK’s Logistics Handbook for staff working on a phone."
       }
     },
     "footer": {

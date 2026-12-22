@@ -10,16 +10,16 @@
   <meta name="theme-color" content="#f2f0e9">
   <title>Сколько времени уходит на ручную работу — DDC</title>
   <link rel="canonical" href="https://devdroidclub.site/journal/manual-work-time/">
-  <meta name="description" content="Почему мы убрали из калькулятора вопрос о будущей экономии и что можно посчитать до начала разработки.">
+  <meta name="description" content="Как посчитать время на обработку заявок и выделить ту часть работы, которую действительно можно передать программе.">
   <meta property="og:url" content="https://devdroidclub.site/journal/manual-work-time/">
   <meta property="og:site_name" content="DDC">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Сколько времени уходит на ручную работу — DDC">
-  <meta property="og:description" content="Почему мы убрали из калькулятора вопрос о будущей экономии и что можно посчитать до начала разработки.">
+  <meta property="og:description" content="Как посчитать время на обработку заявок и выделить ту часть работы, которую действительно можно передать программе.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Сколько времени уходит на ручную работу — DDC">
-  <meta name="twitter:description" content="Почему мы убрали из калькулятора вопрос о будущей экономии и что можно посчитать до начала разработки.">
+  <meta name="twitter:description" content="Как посчитать время на обработку заявок и выделить ту часть работы, которую действительно можно передать программе.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../journal.css?v=20261218m">
   <script type="application/ld+json">
@@ -30,7 +30,7 @@
       "@type": "BlogPosting",
       "@id": "https://devdroidclub.site/journal/manual-work-time/#article",
       "headline": "Сколько времени уходит на ручную работу",
-      "description": "Почему мы убрали из калькулятора вопрос о будущей экономии и что можно посчитать до начала разработки.",
+      "description": "Как посчитать время на обработку заявок и выделить ту часть работы, которую действительно можно передать программе.",
       "datePublished": "2026-12-22",
       "dateModified": "2026-12-22",
       "inLanguage": "ru-RU",
@@ -117,7 +117,7 @@
           <div class="article-title-group reveal">
             <p class="eyebrow signal" data-i18n="article.kicker">Автоматизация</p>
             <h1 data-i18n="article.title">Сколько времени уходит на ручную работу</h1>
-            <p class="article-lead" data-i18n="article.lead">Когда мы собирали калькулятор для сайта, в первой версии было поле «После, с проверкой, мин». Я посмотрел на него глазами человека, который только собирается что-то автоматизировать. Откуда он знает, сколько минут у него уйдёт потом?</p>
+            <p class="article-lead" data-i18n="article.lead">В первой версии калькулятора DDC было поле «После, с проверкой, мин». Чтобы оценить пользу автоматизации, посетителю предлагали угадать результат будущего внедрения. Мы убрали это поле. Для начала достаточно знать, сколько времени команда тратит на задачу сегодня.</p>
           </div>
           <figure class="article-visual reveal">
             <img src="cover.svg" width="800" height="480" alt="" fetchpriority="high">
@@ -139,38 +139,37 @@
           <aside class="article-toc reveal" aria-label="Содержание статьи">
             <p class="meta" data-i18n="toc.label">Содержание</p>
             <ol>
-              <li><a href="#example" data-i18n="toc.example">Откуда взялись десять часов</a></li>
-              <li><a href="#estimate" data-i18n="toc.estimate">Что мы знаем сегодня</a></li>
-              <li><a href="#measure" data-i18n="toc.measure">Замер на обычной заявке</a></li>
-              <li><a href="#savings" data-i18n="toc.savings">Когда можно говорить об экономии</a></li>
+              <li><a href="#example" data-i18n="toc.example">Откуда в расчёте взялись десять часов</a></li>
+              <li><a href="#estimate" data-i18n="toc.estimate">Что входит в восемь минут</a></li>
+              <li><a href="#measure" data-i18n="toc.measure">Какие заявки взять для замера</a></li>
+              <li><a href="#savings" data-i18n="toc.savings">Как проверить экономию</a></li>
             </ol>
           </aside>
 
           <div class="prose reveal-group">
             <section id="example">
-              <h2 data-i18n="section.example.title">Откуда взялись десять часов</h2>
-              <p data-i18n="section.example.p1">В нашем примере менеджер переносил в CRM 120 заявок в месяц. На каждую уходило восемь минут. В третьем поле мы поставили три минуты и получили красивую цифру. Десять свободных часов в месяц.</p>
-              <p data-i18n="section.example.p2">С арифметикой всё в порядке. С третьим полем у меня вопрос. Если я уже внедрил автоматизацию, я могу открыть историю заявок и сравнить время. Если я пришёл за решением, эти три минуты мне придётся придумать. Причём от моего же предположения зависит, насколько убедительно будет выглядеть предложение студии.</p>
-              <p data-i18n="section.example.p3">Поэтому поле убрали.</p>
+              <h2 data-i18n="section.example.title">Откуда в расчёте взялись десять часов</h2>
+              <p data-i18n="section.example.p1">В демонстрационном примере менеджер переносит в CRM 120 заявок в месяц. На каждую уходит восемь минут. Если сократить это время до трёх минут, за месяц освободится десять часов.</p>
+              <p data-i18n="section.example.p2">Откуда взялись три минуты? Это допущение из примера. Стоит поменять его на шесть минут, и расчёт покажет всего четыре часа экономии. При этом о работе менеджера мы так ничего и не узнали.</p>
             </section>
 
             <section id="estimate">
-              <h2 data-i18n="section.estimate.title">Что мы знаем сегодня</h2>
-              <p data-i18n="section.estimate.p1">Оставили два числа. При тех же вводных на перенос заявок уходит 16 часов в месяц. Теперь я хочу понять, что менеджер делает в эти восемь минут.</p>
-              <p data-i18n="section.estimate.p2">Предположим, две минуты он копирует данные из письма. Остальное время проверяет адрес, уточняет состав заказа и договаривается о доставке. Мы можем связать почту с CRM и убрать повторный ввод. Даже если он исчезнет полностью, на этих 120 заявках освободится максимум четыре часа.</p>
-              <blockquote class="callout inverse"><p data-i18n="section.estimate.p3">У нас было 16 часов работы. На ту часть, которую мы собираемся автоматизировать, приходится четыре. Вот эту цифру я бы и взял на обсуждение с разработчиком.</p></blockquote>
+              <h2 data-i18n="section.estimate.title">Что входит в восемь минут</h2>
+              <p data-i18n="section.estimate.p1">Сейчас калькулятор умножает число заявок на время обработки одной заявки. В нашем примере получается 16 часов в месяц. Чтобы оценить пользу интеграции, разберём одну заявку.</p>
+              <p data-i18n="section.estimate.p2">Допустим, менеджер две минуты копирует данные из письма. Ещё шесть уходят на проверку адреса, уточнение состава заказа и согласование доставки. Интеграция почты с CRM избавит от повторного ввода. Договориться с клиентом о доставке по-прежнему нужно.</p>
+              <blockquote class="callout inverse"><p data-i18n="section.estimate.p3">Из 16 часов на копирование приходится четыре. Это верхняя граница экономии для такой интеграции. Часть времени может уйти на проверку перенесённых данных.</p></blockquote>
             </section>
 
             <section id="measure">
-              <h2 data-i18n="section.measure.title">Замер на обычной заявке</h2>
-              <p data-i18n="section.measure.p1">Я бы сел рядом с менеджером и попросил показать несколько последних заказов подряд. Если выбрать самый удобный пример, мы легко пропустим письмо, в котором клиент исправил адрес уже после оформления.</p>
-              <p data-i18n="section.measure.p2">Отдельно записал бы время работы и время ожидания. Клиент может ответить через два часа. В эти два часа менеджер занимается другими заказами. А вот если ему приходится пять раз возвращаться в переписку и искать, на чём остановились, это уже работа.</p>
+              <h2 data-i18n="section.measure.title">Какие заявки взять для замера</h2>
+              <p data-i18n="section.measure.p1">Попросите менеджера показать несколько последних заказов подряд. Среди них может оказаться письмо, в котором клиент исправил адрес после оформления. На таком заказе сразу видно, как часто приходится возвращаться к уже заполненной карточке.</p>
+              <p data-i18n="section.measure.p2">Время работы и ожидания считайте отдельно. Если клиент отвечал два часа, а менеджер в это время занимался другими заказами, прибавлять два часа к трудозатратам нет оснований. А вот повторный поиск нужного письма и сверку адреса стоит учесть.</p>
             </section>
 
             <section id="savings">
-              <h2 data-i18n="section.savings.title">Когда можно говорить об экономии</h2>
-              <p data-i18n="section.savings.p1">В июне 2025 года британская правительственная команда опубликовала результаты эксперимента с Microsoft 365 Copilot. Участники оценили экономию в среднем в 26 минут в день. В отчёте отдельно указано, что время оценивали сами сотрудники. Для меня эта оговорка полезнее самой цифры.</p>
-              <p data-i18n="section.savings.p2">В своём проекте я бы провёл через пробную интеграцию копии тех же заявок. Сравнил бы заполненные карточки, посчитал время на проверку и исправления. И задал бы менеджеру ещё один вопрос. Что он теперь успевает сделать до конца смены из того, что вчера оставлял на завтра?</p>
+              <h2 data-i18n="section.savings.title">Как проверить экономию</h2>
+              <p data-i18n="section.savings.p1">В июне 2025 года правительство Великобритании опубликовало результаты эксперимента с Microsoft 365 Copilot. Участники оценили экономию в среднем в 26 минут в день. В отчёте указано, что сотрудники сами оценивали затраченное время. Для расчёта по конкретной операции нужен собственный замер.</p>
+              <p data-i18n="section.savings.p2">Пропустите копии тех же заявок через пробную интеграцию. Сравните карточки в CRM и прибавьте к времени переноса проверку и исправления. Разницу с ручной обработкой уже можно обсуждать с командой. Особенно если к концу смены менеджер успевает разобрать заказы, которые раньше оставлял на завтра.</p>
             </section>
 
             <section class="sources" id="sources">
@@ -198,13 +197,13 @@
         <div class="related-grid reveal-group">
           <a class="related-card" href="../automation-without-ai/">
             <p class="story-type" data-i18n="related.automation.type">ИИ в рабочих процессах</p>
-            <h3 data-i18n="related.automation.title">Когда для автоматизации хватает обычных правил</h3>
-            <p data-i18n="related.automation.excerpt">Что можно поручить обычной загрузке из Excel, где остановиться и когда действительно пригодится ИИ.</p>
+            <h3 data-i18n="related.automation.title">Когда для автоматизации хватает правил</h3>
+            <p data-i18n="related.automation.excerpt">Что можно поручить загрузке из Excel, какие ошибки стоит показать сотруднику и где пригодится ИИ.</p>
           </a>
           <a class="related-card" href="../cost-of-ai/">
             <p class="story-type" data-i18n="related.cost.type">ИИ в рабочих процессах</p>
-            <h3 data-i18n="related.cost.title">Сколько стоит один готовый ответ с ИИ</h3>
-            <p data-i18n="related.cost.excerpt">Как учесть проверку, исправления и поддержку, когда считаете стоимость работы с ИИ.</p>
+            <h3 data-i18n="related.cost.title">Сколько стоит один ответ с ИИ</h3>
+            <p data-i18n="related.cost.excerpt">Как учесть работу сотрудников, поддержку интеграции и повторные обращения при расчёте стоимости ИИ.</p>
           </a>
         </div>
       </div>
@@ -237,7 +236,7 @@
 {
   "ru": {
     "title": "Сколько времени уходит на ручную работу — DDC",
-    "description": "Почему мы убрали из калькулятора вопрос о будущей экономии и что можно посчитать до начала разработки.",
+    "description": "Как посчитать время на обработку заявок и выделить ту часть работы, которую действительно можно передать программе.",
     "skip": "Перейти к содержанию",
     "nav": {
       "work": "Кейсы",
@@ -261,7 +260,7 @@
     "article": {
       "kicker": "Автоматизация",
       "title": "Сколько времени уходит на ручную работу",
-      "lead": "Когда мы собирали калькулятор для сайта, в первой версии было поле «После, с проверкой, мин». Я посмотрел на него глазами человека, который только собирается что-то автоматизировать. Откуда он знает, сколько минут у него уйдёт потом?"
+      "lead": "В первой версии калькулятора DDC было поле «После, с проверкой, мин». Чтобы оценить пользу автоматизации, посетителю предлагали угадать результат будущего внедрения. Мы убрали это поле. Для начала достаточно знать, сколько времени команда тратит на задачу сегодня."
     },
     "aside": {
       "label": "О статье",
@@ -276,33 +275,32 @@
     },
     "toc": {
       "label": "Содержание",
-      "example": "Откуда взялись десять часов",
-      "estimate": "Что мы знаем сегодня",
-      "measure": "Замер на обычной заявке",
-      "savings": "Когда можно говорить об экономии"
+      "example": "Откуда в расчёте взялись десять часов",
+      "estimate": "Что входит в восемь минут",
+      "measure": "Какие заявки взять для замера",
+      "savings": "Как проверить экономию"
     },
     "section": {
       "example": {
-        "title": "Откуда взялись десять часов",
-        "p1": "В нашем примере менеджер переносил в CRM 120 заявок в месяц. На каждую уходило восемь минут. В третьем поле мы поставили три минуты и получили красивую цифру. Десять свободных часов в месяц.",
-        "p2": "С арифметикой всё в порядке. С третьим полем у меня вопрос. Если я уже внедрил автоматизацию, я могу открыть историю заявок и сравнить время. Если я пришёл за решением, эти три минуты мне придётся придумать. Причём от моего же предположения зависит, насколько убедительно будет выглядеть предложение студии.",
-        "p3": "Поэтому поле убрали."
+        "title": "Откуда в расчёте взялись десять часов",
+        "p1": "В демонстрационном примере менеджер переносит в CRM 120 заявок в месяц. На каждую уходит восемь минут. Если сократить это время до трёх минут, за месяц освободится десять часов.",
+        "p2": "Откуда взялись три минуты? Это допущение из примера. Стоит поменять его на шесть минут, и расчёт покажет всего четыре часа экономии. При этом о работе менеджера мы так ничего и не узнали."
       },
       "estimate": {
-        "title": "Что мы знаем сегодня",
-        "p1": "Оставили два числа. При тех же вводных на перенос заявок уходит 16 часов в месяц. Теперь я хочу понять, что менеджер делает в эти восемь минут.",
-        "p2": "Предположим, две минуты он копирует данные из письма. Остальное время проверяет адрес, уточняет состав заказа и договаривается о доставке. Мы можем связать почту с CRM и убрать повторный ввод. Даже если он исчезнет полностью, на этих 120 заявках освободится максимум четыре часа.",
-        "p3": "У нас было 16 часов работы. На ту часть, которую мы собираемся автоматизировать, приходится четыре. Вот эту цифру я бы и взял на обсуждение с разработчиком."
+        "title": "Что входит в восемь минут",
+        "p1": "Сейчас калькулятор умножает число заявок на время обработки одной заявки. В нашем примере получается 16 часов в месяц. Чтобы оценить пользу интеграции, разберём одну заявку.",
+        "p2": "Допустим, менеджер две минуты копирует данные из письма. Ещё шесть уходят на проверку адреса, уточнение состава заказа и согласование доставки. Интеграция почты с CRM избавит от повторного ввода. Договориться с клиентом о доставке по-прежнему нужно.",
+        "p3": "Из 16 часов на копирование приходится четыре. Это верхняя граница экономии для такой интеграции. Часть времени может уйти на проверку перенесённых данных."
       },
       "measure": {
-        "title": "Замер на обычной заявке",
-        "p1": "Я бы сел рядом с менеджером и попросил показать несколько последних заказов подряд. Если выбрать самый удобный пример, мы легко пропустим письмо, в котором клиент исправил адрес уже после оформления.",
-        "p2": "Отдельно записал бы время работы и время ожидания. Клиент может ответить через два часа. В эти два часа менеджер занимается другими заказами. А вот если ему приходится пять раз возвращаться в переписку и искать, на чём остановились, это уже работа."
+        "title": "Какие заявки взять для замера",
+        "p1": "Попросите менеджера показать несколько последних заказов подряд. Среди них может оказаться письмо, в котором клиент исправил адрес после оформления. На таком заказе сразу видно, как часто приходится возвращаться к уже заполненной карточке.",
+        "p2": "Время работы и ожидания считайте отдельно. Если клиент отвечал два часа, а менеджер в это время занимался другими заказами, прибавлять два часа к трудозатратам нет оснований. А вот повторный поиск нужного письма и сверку адреса стоит учесть."
       },
       "savings": {
-        "title": "Когда можно говорить об экономии",
-        "p1": "В июне 2025 года британская правительственная команда опубликовала результаты эксперимента с Microsoft 365 Copilot. Участники оценили экономию в среднем в 26 минут в день. В отчёте отдельно указано, что время оценивали сами сотрудники. Для меня эта оговорка полезнее самой цифры.",
-        "p2": "В своём проекте я бы провёл через пробную интеграцию копии тех же заявок. Сравнил бы заполненные карточки, посчитал время на проверку и исправления. И задал бы менеджеру ещё один вопрос. Что он теперь успевает сделать до конца смены из того, что вчера оставлял на завтра?"
+        "title": "Как проверить экономию",
+        "p1": "В июне 2025 года правительство Великобритании опубликовало результаты эксперимента с Microsoft 365 Copilot. Участники оценили экономию в среднем в 26 минут в день. В отчёте указано, что сотрудники сами оценивали затраченное время. Для расчёта по конкретной операции нужен собственный замер.",
+        "p2": "Пропустите копии тех же заявок через пробную интеграцию. Сравните карточки в CRM и прибавьте к времени переноса проверку и исправления. Разницу с ручной обработкой уже можно обсуждать с командой. Особенно если к концу смены менеджер успевает разобрать заказы, которые раньше оставлял на завтра."
       }
     },
     "sources": {
@@ -318,13 +316,13 @@
       "preview": "Ещё статьи",
       "automation": {
         "type": "ИИ в рабочих процессах",
-        "title": "Когда для автоматизации хватает обычных правил",
-        "excerpt": "Что можно поручить обычной загрузке из Excel, где остановиться и когда действительно пригодится ИИ."
+        "title": "Когда для автоматизации хватает правил",
+        "excerpt": "Что можно поручить загрузке из Excel, какие ошибки стоит показать сотруднику и где пригодится ИИ."
       },
       "cost": {
         "type": "ИИ в рабочих процессах",
-        "title": "Сколько стоит один готовый ответ с ИИ",
-        "excerpt": "Как учесть проверку, исправления и поддержку, когда считаете стоимость работы с ИИ."
+        "title": "Сколько стоит один ответ с ИИ",
+        "excerpt": "Как учесть работу сотрудников, поддержку интеграции и повторные обращения при расчёте стоимости ИИ."
       }
     },
     "footer": {
@@ -334,7 +332,7 @@
   },
   "en": {
     "title": "How much time goes into manual work? — DDC",
-    "description": "Why we removed a field from our calculator and what a team can measure before development starts.",
+    "description": "How to measure the time spent processing enquiries and identify the part a programme could handle.",
     "skip": "Skip to content",
     "nav": {
       "work": "Case studies",
@@ -358,7 +356,7 @@
     "article": {
       "kicker": "Automation",
       "title": "How much time goes into manual work?",
-      "lead": "The first draft of our calculator asked visitors how many minutes a task would take after automation. I tried answering that question as someone who was still deciding whether to build anything. How would I know?"
+      "lead": "The first version of DDC’s calculator asked visitors how many minutes a task would take after automation. That left anyone considering a new system guessing at the result. We removed the field."
     },
     "aside": {
       "label": "About this article",
@@ -374,32 +372,31 @@
     "toc": {
       "label": "Contents",
       "example": "Where ten hours came from",
-      "estimate": "What we know today",
+      "estimate": "What happens in those eight minutes?",
       "measure": "Watch an ordinary order",
       "savings": "When to talk about savings"
     },
     "section": {
       "example": {
         "title": "Where ten hours came from",
-        "p1": "In our example, a manager entered 120 enquiries into a CRM each month. Each took eight minutes. We put three minutes in the last field and the calculator produced a very appealing result. Ten hours saved every month.",
-        "p2": "The arithmetic was sound. My problem was with that last input. Once a system is running, I can look at the history and compare times. Before I have a solution, I have to guess. My guess then determines how convincing the studio’s proposal looks.",
-        "p3": "We took the field out."
+        "p1": "In this example, a manager enters 120 enquiries in a CRM each month. Each takes eight minutes. Cutting that figure to three minutes would save ten hours a month.",
+        "p2": "Where did the three minutes come from? It was an assumption. Change it to six minutes and the saving drops to four hours. Neither figure tells us what the manager actually does."
       },
       "estimate": {
-        "title": "What we know today",
-        "p1": "Two numbers remain. In the example, the team spends 16 hours a month handling enquiries. I want to know what happens during those eight minutes.",
+        "title": "What happens in those eight minutes?",
+        "p1": "The calculator now multiplies the number of enquiries by the time each one takes. That gives us 16 hours a month. To estimate what an integration could save, follow one enquiry.",
         "p2": "Suppose copying information from an email takes two minutes. The manager spends the rest checking the address, confirming the order and arranging delivery. Even a perfect integration that eliminates all copying would save at most four hours on those 120 enquiries.",
-        "p3": "We started with 16 hours of work. Four of them go into the step we plan to automate. That is the number I would take to the developer."
+        "p3": "Copying accounts for four of the 16 hours. That sets the upper limit on the time this integration can save. Checking the imported data may take up some of those four hours."
       },
       "measure": {
         "title": "Watch an ordinary order",
-        "p1": "I would ask the manager to walk me through several consecutive orders. If we pick the easiest one, we could miss the email where the customer changed the address after ordering.",
-        "p2": "I would record working time and waiting time separately. The customer may take two hours to reply. The manager works on other orders in the meantime. Reopening the conversation five times to find where they left off is real work, though."
+        "p1": "Ask the manager to walk through several consecutive orders. Picking the easiest one could mean missing an email in which the customer corrected an address after placing the order.",
+        "p2": "Record work and waiting time separately. A customer might take two hours to reply while the manager handles other orders. Count the time spent finding the email again and checking the address."
       },
       "savings": {
         "title": "When to talk about savings",
-        "p1": "In June 2025 the UK government published its Microsoft 365 Copilot experiment. Participants reported saving an average of 26 minutes a day. The report explains that people estimated their own time savings. I find that detail more useful than the headline number.",
-        "p2": "For our project, I would run copies of the same enquiries through a trial integration. I would compare the records and time the checks and fixes. Then I would ask the manager what they can now finish before the end of a shift that used to wait until tomorrow."
+        "p1": "In June 2025 the UK government published the findings of its Microsoft 365 Copilot experiment. Participants reported saving an average of 26 minutes a day. The report makes clear that these were staff estimates. A specific operation needs its own measurement.",
+        "p2": "Run copies of the same enquiries through a trial integration. Compare the CRM records and include checks and corrections in the total. Does the difference let the manager finish orders that previously had to wait until the next shift?"
       }
     },
     "sources": {

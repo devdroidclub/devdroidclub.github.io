@@ -8,18 +8,18 @@
   <meta property="article:modified_time" content="2026-12-22">
   <meta property="article:published_time" content="2026-11-30">
   <meta name="theme-color" content="#f2f0e9">
-  <title>С какой задачи я бы начал внедрение ИИ — DDC</title>
+  <title>С какой задачи начать внедрение ИИ — DDC</title>
   <link rel="canonical" href="https://devdroidclub.site/journal/first-ai-workflow/">
-  <meta name="description" content="Как отличить справку о занятии от обещания места в группе и выбрать первую задачу для ИИ.">
+  <meta name="description" content="Как выбрать первую задачу для ИИ в поддержке и понять, сколько работы останется у администратора.">
   <meta property="og:url" content="https://devdroidclub.site/journal/first-ai-workflow/">
   <meta property="og:site_name" content="DDC">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="С какой задачи я бы начал внедрение ИИ — DDC">
-  <meta property="og:description" content="Как отличить справку о занятии от обещания места в группе и выбрать первую задачу для ИИ.">
+  <meta property="og:title" content="С какой задачи начать внедрение ИИ — DDC">
+  <meta property="og:description" content="Как выбрать первую задачу для ИИ в поддержке и понять, сколько работы останется у администратора.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="С какой задачи я бы начал внедрение ИИ — DDC">
-  <meta name="twitter:description" content="Как отличить справку о занятии от обещания места в группе и выбрать первую задачу для ИИ.">
+  <meta name="twitter:title" content="С какой задачи начать внедрение ИИ — DDC">
+  <meta name="twitter:description" content="Как выбрать первую задачу для ИИ в поддержке и понять, сколько работы останется у администратора.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../journal.css?v=20261218m">
   <script type="application/ld+json">
@@ -29,8 +29,8 @@
     {
       "@type": "BlogPosting",
       "@id": "https://devdroidclub.site/journal/first-ai-workflow/#article",
-      "headline": "С какой задачи я бы начал внедрение ИИ",
-      "description": "Как отличить справку о занятии от обещания места в группе и выбрать первую задачу для ИИ.",
+      "headline": "С какой задачи начать внедрение ИИ",
+      "description": "Как выбрать первую задачу для ИИ в поддержке и понять, сколько работы останется у администратора.",
       "datePublished": "2026-11-30",
       "dateModified": "2026-12-22",
       "inLanguage": "ru-RU",
@@ -65,7 +65,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "С какой задачи я бы начал внедрение ИИ"
+          "name": "С какой задачи начать внедрение ИИ"
         }
       ]
     }
@@ -116,8 +116,8 @@
         <div class="article-heading">
           <div class="article-title-group reveal">
             <p class="eyebrow signal" data-i18n="article.kicker">ИИ в рабочих процессах</p>
-            <h1 data-i18n="article.title">С какой задачи я бы начал внедрение ИИ</h1>
-            <p class="article-lead" data-i18n="article.lead">Родитель пишет в спортивную школу. «Сыну восемь, на коньках пока не стоит. В субботу можно прийти?» На такой вопрос удобно показывать, как отвечает ИИ. Я бы задержался на слове «можно».</p>
+            <h1 data-i18n="article.title">С какой задачи начать внедрение ИИ</h1>
+            <p class="article-lead" data-i18n="article.lead">Родитель пишет в спортивную школу. «Сыну восемь, на коньках пока не стоит. В субботу можно прийти?» Чтобы назвать время занятия, достаточно расписания. Чтобы пригласить ребёнка, придётся проверить ещё несколько условий.</p>
           </div>
           <figure class="article-visual reveal">
             <img src="cover.svg" width="800" height="480" alt="" fetchpriority="high">
@@ -139,37 +139,37 @@
           <aside class="article-toc reveal" aria-label="Содержание статьи">
             <p class="meta" data-i18n="toc.label">Содержание</p>
             <ol>
-              <li><a href="#task" data-i18n="toc.task">Что именно мы обещаем</a></li>
-              <li><a href="#context" data-i18n="toc.context">Что увидит администратор</a></li>
-              <li><a href="#result" data-i18n="toc.result">Сколько стоит проверить ответ</a></li>
-              <li><a href="#pilot" data-i18n="toc.pilot">Как я бы проверил первую версию</a></li>
+              <li><a href="#task" data-i18n="toc.task">Почему правильного расписания мало</a></li>
+              <li><a href="#context" data-i18n="toc.context">Каких сведений не хватает</a></li>
+              <li><a href="#result" data-i18n="toc.result">Сколько работы остаётся у администратора</a></li>
+              <li><a href="#pilot" data-i18n="toc.pilot">Как провести пробный запуск</a></li>
             </ol>
           </aside>
 
           <div class="prose reveal-group">
             <section id="task">
-              <h2 data-i18n="section.task.title">Что именно мы обещаем</h2>
-              <p data-i18n="section.task.p1">Допустим, в расписании есть группа для детей от семи до девяти лет. Занятие в субботу в десять утра. Помощник находит обе строчки и предлагает приехать к десяти.</p>
-              <p data-i18n="section.task.p2">Теперь представьте, что вы приехали с ребёнком. На месте выяснилось, что группа занимается второй год, а на первое занятие нужно записываться отдельно. Возраст и время помощник указал правильно. Семья зря потратила утро.</p>
-              <p data-i18n="section.task.p3">Я бы начал с подготовки ответа для администратора. У него есть возможность проверить набор в группу и предложить другой вариант, пока семья ещё дома.</p>
+              <h2 data-i18n="section.task.title">Почему правильного расписания мало</h2>
+              <p data-i18n="section.task.p1">Допустим, в субботу в десять утра занимается группа для детей от семи до девяти лет. Помощник находит занятие и предлагает приехать к десяти.</p>
+              <p data-i18n="section.task.p2">На месте выясняется, что группа занимается второй год, а на пробное занятие нужно записываться отдельно. Возраст и время в ответе верны. Семья зря потратила утро.</p>
+              <p data-i18n="section.task.p3">Для первой версии достаточно, чтобы помощник подбирал подходящие группы и готовил черновик ответа. Приглашение отправит администратор, когда убедится, что школа принимает новичков и в группе есть место.</p>
             </section>
 
             <section id="context">
-              <h2 data-i18n="section.context.title">Что увидит администратор</h2>
-              <p data-i18n="section.context.p1">В черновике мне нужны ссылка на расписание, условия приёма новичков и отметка о наличии мест. У каждого из этих сведений свой источник. Если школа ведёт запись по телефону, из расписания наличие мест мы не узнаем.</p>
-              <p data-i18n="section.context.p2">В сентябре 2025 года в разборе OpenAI о причинах ошибок языковых моделей авторы показали, как оценка по числу правильных ответов поощряет догадки. Для проекта из нашего примера я бы отдельно учитывал случаи, когда помощник вовремя попросил уточнение.</p>
+              <h2 data-i18n="section.context.title">Каких сведений не хватает</h2>
+              <p data-i18n="section.context.p1">Расписание показывает время занятий. Условия приёма новичков могут быть в описании программы, а свободные места — в списке, который ведёт администратор. Если запись идёт по телефону, помощнику может быть доступна только часть этих сведений.</p>
+              <p data-i18n="section.context.p2">В сентябре 2025 года исследователи OpenAI показали, как оценка по числу правильных ответов поощряет догадки. Для спортивной школы полезно отдельно проверить, распознаёт ли помощник случаи, когда подтвердить запись по доступным данным нельзя.</p>
             </section>
 
             <section id="result">
-              <h2 data-i18n="section.result.title">Сколько стоит проверить ответ</h2>
-              <p data-i18n="section.result.p1">Посмотрите, что делает администратор с черновиком. Если он открывает расписание, ищет нужную группу и звонит тренеру, какую часть работы мы ему упростили?</p>
-              <p data-i18n="section.result.p2">Возможно, ему гораздо полезнее сразу открыть карточку школы с условиями записи и контактом ответственного тренера. Хорошо написанный текст в этом случае я спокойно оставлю на потом.</p>
+              <h2 data-i18n="section.result.title">Сколько работы остаётся у администратора</h2>
+              <p data-i18n="section.result.p1">Понаблюдайте за сотрудником, который получил черновик. Если ему всё равно приходится открывать расписание, искать группу и звонить тренеру, какую часть работы удалось сократить?</p>
+              <p data-i18n="section.result.p2">Возможно, первым полезным результатом станет карточка с условиями записи, ссылкой на расписание и контактом тренера. Время подготовки ответа можно измерить уже на этой версии.</p>
             </section>
 
             <section id="pilot">
-              <h2 data-i18n="section.pilot.title">Как я бы проверил первую версию</h2>
-              <p data-i18n="section.pilot.p1">Возьму несколько закрытых обращений. Среди них обязательно будут вопрос про новичка, отменённая тренировка и группа, в которой закончились места. Уберу персональные данные и покажу помощнику только то, что было известно к моменту обращения.</p>
-              <p data-i18n="section.pilot.p2">Дальше посмотрю, сколько времени администратору понадобилось до готового ответа. Если помощник хотя бы раз подтвердил место без записи, отправку оставлю за человеком. Поиск подходящей группы при этом вполне можно использовать уже сейчас.</p>
+              <h2 data-i18n="section.pilot.title">Как провести пробный запуск</h2>
+              <p data-i18n="section.pilot.p1">Возьмите закрытые обращения про новичка, отменённую тренировку и группу без свободных мест. Уберите персональные данные. Оставьте только сведения, которые были у администратора в момент обращения.</p>
+              <p data-i18n="section.pilot.p2">Замерьте время до готового ответа с учётом проверки. Если помощник хотя бы раз пообещал место без подтверждения, отправку оставьте за сотрудником. При этом поиском подходящих групп уже можно пользоваться, если он сокращает время ответа.</p>
             </section>
 
             <section class="sources" id="sources">
@@ -197,13 +197,13 @@
         <div class="related-grid reveal-group">
           <a class="related-card" href="../ai-agents-in-production/">
             <p class="story-type" data-i18n="related.agents.type">ИИ в рабочих процессах</p>
-            <h3 data-i18n="related.agents.title">Что я готов поручить ИИ-агенту</h3>
-            <p data-i18n="related.agents.excerpt">На примере переноса занятия разбираю, какие действия можно доверить агенту и где нужно подтверждение клиента.</p>
+            <h3 data-i18n="related.agents.title">Что можно поручить ИИ-агенту</h3>
+            <p data-i18n="related.agents.excerpt">Какие действия можно доверить агенту при переносе занятия и в какой момент клиент должен подтвердить выбор.</p>
           </a>
           <a class="related-card" href="../cost-of-ai/">
             <p class="story-type" data-i18n="related.cost.type">ИИ в рабочих процессах</p>
-            <h3 data-i18n="related.cost.title">Сколько стоит один готовый ответ с ИИ</h3>
-            <p data-i18n="related.cost.excerpt">Как учесть проверку, исправления и поддержку, когда считаете стоимость работы с ИИ.</p>
+            <h3 data-i18n="related.cost.title">Сколько стоит один ответ с ИИ</h3>
+            <p data-i18n="related.cost.excerpt">Как учесть работу сотрудников, поддержку интеграции и повторные обращения при расчёте стоимости ИИ.</p>
           </a>
         </div>
       </div>
@@ -235,8 +235,8 @@
   <script type="application/json" id="journal-copy">
 {
   "ru": {
-    "title": "С какой задачи я бы начал внедрение ИИ — DDC",
-    "description": "Как отличить справку о занятии от обещания места в группе и выбрать первую задачу для ИИ.",
+    "title": "С какой задачи начать внедрение ИИ — DDC",
+    "description": "Как выбрать первую задачу для ИИ в поддержке и понять, сколько работы останется у администратора.",
     "skip": "Перейти к содержанию",
     "nav": {
       "work": "Кейсы",
@@ -259,8 +259,8 @@
     },
     "article": {
       "kicker": "ИИ в рабочих процессах",
-      "title": "С какой задачи я бы начал внедрение ИИ",
-      "lead": "Родитель пишет в спортивную школу. «Сыну восемь, на коньках пока не стоит. В субботу можно прийти?» На такой вопрос удобно показывать, как отвечает ИИ. Я бы задержался на слове «можно»."
+      "title": "С какой задачи начать внедрение ИИ",
+      "lead": "Родитель пишет в спортивную школу. «Сыну восемь, на коньках пока не стоит. В субботу можно прийти?» Чтобы назвать время занятия, достаточно расписания. Чтобы пригласить ребёнка, придётся проверить ещё несколько условий."
     },
     "aside": {
       "label": "О статье",
@@ -275,32 +275,32 @@
     },
     "toc": {
       "label": "Содержание",
-      "task": "Что именно мы обещаем",
-      "context": "Что увидит администратор",
-      "result": "Сколько стоит проверить ответ",
-      "pilot": "Как я бы проверил первую версию"
+      "task": "Почему правильного расписания мало",
+      "context": "Каких сведений не хватает",
+      "result": "Сколько работы остаётся у администратора",
+      "pilot": "Как провести пробный запуск"
     },
     "section": {
       "task": {
-        "title": "Что именно мы обещаем",
-        "p1": "Допустим, в расписании есть группа для детей от семи до девяти лет. Занятие в субботу в десять утра. Помощник находит обе строчки и предлагает приехать к десяти.",
-        "p2": "Теперь представьте, что вы приехали с ребёнком. На месте выяснилось, что группа занимается второй год, а на первое занятие нужно записываться отдельно. Возраст и время помощник указал правильно. Семья зря потратила утро.",
-        "p3": "Я бы начал с подготовки ответа для администратора. У него есть возможность проверить набор в группу и предложить другой вариант, пока семья ещё дома."
+        "title": "Почему правильного расписания мало",
+        "p1": "Допустим, в субботу в десять утра занимается группа для детей от семи до девяти лет. Помощник находит занятие и предлагает приехать к десяти.",
+        "p2": "На месте выясняется, что группа занимается второй год, а на пробное занятие нужно записываться отдельно. Возраст и время в ответе верны. Семья зря потратила утро.",
+        "p3": "Для первой версии достаточно, чтобы помощник подбирал подходящие группы и готовил черновик ответа. Приглашение отправит администратор, когда убедится, что школа принимает новичков и в группе есть место."
       },
       "context": {
-        "title": "Что увидит администратор",
-        "p1": "В черновике мне нужны ссылка на расписание, условия приёма новичков и отметка о наличии мест. У каждого из этих сведений свой источник. Если школа ведёт запись по телефону, из расписания наличие мест мы не узнаем.",
-        "p2": "В сентябре 2025 года в разборе OpenAI о причинах ошибок языковых моделей авторы показали, как оценка по числу правильных ответов поощряет догадки. Для проекта из нашего примера я бы отдельно учитывал случаи, когда помощник вовремя попросил уточнение."
+        "title": "Каких сведений не хватает",
+        "p1": "Расписание показывает время занятий. Условия приёма новичков могут быть в описании программы, а свободные места — в списке, который ведёт администратор. Если запись идёт по телефону, помощнику может быть доступна только часть этих сведений.",
+        "p2": "В сентябре 2025 года исследователи OpenAI показали, как оценка по числу правильных ответов поощряет догадки. Для спортивной школы полезно отдельно проверить, распознаёт ли помощник случаи, когда подтвердить запись по доступным данным нельзя."
       },
       "result": {
-        "title": "Сколько стоит проверить ответ",
-        "p1": "Посмотрите, что делает администратор с черновиком. Если он открывает расписание, ищет нужную группу и звонит тренеру, какую часть работы мы ему упростили?",
-        "p2": "Возможно, ему гораздо полезнее сразу открыть карточку школы с условиями записи и контактом ответственного тренера. Хорошо написанный текст в этом случае я спокойно оставлю на потом."
+        "title": "Сколько работы остаётся у администратора",
+        "p1": "Понаблюдайте за сотрудником, который получил черновик. Если ему всё равно приходится открывать расписание, искать группу и звонить тренеру, какую часть работы удалось сократить?",
+        "p2": "Возможно, первым полезным результатом станет карточка с условиями записи, ссылкой на расписание и контактом тренера. Время подготовки ответа можно измерить уже на этой версии."
       },
       "pilot": {
-        "title": "Как я бы проверил первую версию",
-        "p1": "Возьму несколько закрытых обращений. Среди них обязательно будут вопрос про новичка, отменённая тренировка и группа, в которой закончились места. Уберу персональные данные и покажу помощнику только то, что было известно к моменту обращения.",
-        "p2": "Дальше посмотрю, сколько времени администратору понадобилось до готового ответа. Если помощник хотя бы раз подтвердил место без записи, отправку оставлю за человеком. Поиск подходящей группы при этом вполне можно использовать уже сейчас."
+        "title": "Как провести пробный запуск",
+        "p1": "Возьмите закрытые обращения про новичка, отменённую тренировку и группу без свободных мест. Уберите персональные данные. Оставьте только сведения, которые были у администратора в момент обращения.",
+        "p2": "Замерьте время до готового ответа с учётом проверки. Если помощник хотя бы раз пообещал место без подтверждения, отправку оставьте за сотрудником. При этом поиском подходящих групп уже можно пользоваться, если он сокращает время ответа."
       }
     },
     "sources": {
@@ -316,13 +316,13 @@
       "preview": "Ещё статьи",
       "agents": {
         "type": "ИИ в рабочих процессах",
-        "title": "Что я готов поручить ИИ-агенту",
-        "excerpt": "На примере переноса занятия разбираю, какие действия можно доверить агенту и где нужно подтверждение клиента."
+        "title": "Что можно поручить ИИ-агенту",
+        "excerpt": "Какие действия можно доверить агенту при переносе занятия и в какой момент клиент должен подтвердить выбор."
       },
       "cost": {
         "type": "ИИ в рабочих процессах",
-        "title": "Сколько стоит один готовый ответ с ИИ",
-        "excerpt": "Как учесть проверку, исправления и поддержку, когда считаете стоимость работы с ИИ."
+        "title": "Сколько стоит один ответ с ИИ",
+        "excerpt": "Как учесть работу сотрудников, поддержку интеграции и повторные обращения при расчёте стоимости ИИ."
       }
     },
     "footer": {
@@ -331,7 +331,7 @@
     }
   },
   "en": {
-    "title": "Where I would start with AI — DDC",
+    "title": "Choosing a first task for AI — DDC",
     "description": "A timetable tells you when a class starts. What would an assistant need to know before inviting a family to attend?",
     "skip": "Skip to content",
     "nav": {
@@ -355,8 +355,8 @@
     },
     "article": {
       "kicker": "AI in daily work",
-      "title": "Where I would start with AI",
-      "lead": "A parent writes to a sports school. “My son is eight and has never skated. Can we come on Saturday?” It makes for a good AI demo. I would pause over the word “can”."
+      "title": "Choosing a first task for AI",
+      "lead": "A parent asks a sports school whether an eight-year-old who has never skated can come on Saturday. The timetable tells the family when the class starts. An invitation requires a few more checks."
     },
     "aside": {
       "label": "About this article",
@@ -371,32 +371,32 @@
     },
     "toc": {
       "label": "Contents",
-      "task": "What did we promise?",
+      "task": "Why the timetable is only part of the answer",
       "context": "What the administrator sees",
       "result": "How much checking is left?",
-      "pilot": "How I would test it"
+      "pilot": "Testing the first version"
     },
     "section": {
       "task": {
-        "title": "What did we promise?",
+        "title": "Why the timetable is only part of the answer",
         "p1": "Suppose the timetable lists a group for seven to nine year olds at ten on Saturday. The assistant finds both details and suggests coming at ten.",
         "p2": "You arrive with your child and discover the group is in its second year. Beginners need a separate booking. The age and time were correct. The family has wasted a morning.",
-        "p3": "I would start by drafting a reply for the administrator. They can check admissions and suggest another session while the family is still at home."
+        "p3": "A useful first version could find suitable groups and draft a reply. The administrator can invite the family once they confirm there is space and the class accepts beginners."
       },
       "context": {
         "title": "What the administrator sees",
-        "p1": "I want the draft to show the timetable, the policy for beginners and whether there is a place available. Those facts come from different sources. If bookings happen by phone, the timetable cannot establish availability.",
-        "p2": "In September 2025 OpenAI described how scoring language models on correct answers can reward guessing. Here I would also count the occasions when the assistant correctly asked for clarification."
+        "p1": "The timetable shows the start time. The course description might explain who can enrol. The administrator may keep a separate list of free places. If bookings happen by phone, the assistant may have access to only some of that information.",
+        "p2": "In September 2025 OpenAI described how scoring language models on correct answers can reward guessing. A school should also test whether the assistant recognises when it lacks the information to confirm a place."
       },
       "result": {
         "title": "How much checking is left?",
         "p1": "Watch the administrator use the draft. If they open the timetable, look up the class and call the coach, which part did we make easier?",
-        "p2": "A direct link to the class record, enrolment conditions and the coach’s contact details might help more. I am happy to leave polishing the prose for later."
+        "p2": "A direct link to the class record, admission rules and the coach’s contact details could save more time. The team can measure time to a usable reply with this simpler version."
       },
       "pilot": {
-        "title": "How I would test it",
-        "p1": "I would take closed enquiries covering a beginner, a cancellation and a full class. I would remove personal details and give the assistant only information available at the time.",
-        "p2": "Then I would measure time to a usable reply. If it confirms a place without a booking even once, a person keeps control of sending. The group search could still be useful straight away."
+        "title": "Testing the first version",
+        "p1": "Take closed enquiries covering a beginner, a cancellation and a full class. Remove personal details and give the assistant only information available at the time.",
+        "p2": "Measure time to a usable reply, including review. If the assistant promises a place without confirmation even once, keep sending in human hands. The group search can still be useful if it shortens response times."
       }
     },
     "sources": {
@@ -412,7 +412,7 @@
       "preview": "More articles",
       "agents": {
         "type": "AI in daily work",
-        "title": "What I would let an AI agent do",
+        "title": "What can an AI agent do on its own?",
         "excerpt": "Rescheduling a lesson shows where an agent can help and when the customer needs to confirm."
       },
       "cost": {

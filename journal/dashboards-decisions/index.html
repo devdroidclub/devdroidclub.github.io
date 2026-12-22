@@ -8,18 +8,18 @@
   <meta property="article:modified_time" content="2026-12-22">
   <meta property="article:published_time" content="2026-12-03">
   <meta name="theme-color" content="#f2f0e9">
-  <title>Что делать, если на графике стало меньше заявок — DDC</title>
+  <title>Заявок стало меньше. Что проверить в отчёте? — DDC</title>
   <link rel="canonical" href="https://devdroidclub.site/journal/dashboards-decisions/">
-  <meta name="description" content="Как отличить падение спроса от нехватки свободных мест и какой показатель добавить в отчёт.">
+  <meta name="description" content="Как отличить падение спроса от нехватки свободных мест и какие показатели помогут принять решение.">
   <meta property="og:url" content="https://devdroidclub.site/journal/dashboards-decisions/">
   <meta property="og:site_name" content="DDC">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Что делать, если на графике стало меньше заявок — DDC">
-  <meta property="og:description" content="Как отличить падение спроса от нехватки свободных мест и какой показатель добавить в отчёт.">
+  <meta property="og:title" content="Заявок стало меньше. Что проверить в отчёте? — DDC">
+  <meta property="og:description" content="Как отличить падение спроса от нехватки свободных мест и какие показатели помогут принять решение.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Что делать, если на графике стало меньше заявок — DDC">
-  <meta name="twitter:description" content="Как отличить падение спроса от нехватки свободных мест и какой показатель добавить в отчёт.">
+  <meta name="twitter:title" content="Заявок стало меньше. Что проверить в отчёте? — DDC">
+  <meta name="twitter:description" content="Как отличить падение спроса от нехватки свободных мест и какие показатели помогут принять решение.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../journal.css?v=20261218m">
   <script type="application/ld+json">
@@ -29,8 +29,8 @@
     {
       "@type": "BlogPosting",
       "@id": "https://devdroidclub.site/journal/dashboards-decisions/#article",
-      "headline": "Что делать, если на графике стало меньше заявок",
-      "description": "Как отличить падение спроса от нехватки свободных мест и какой показатель добавить в отчёт.",
+      "headline": "Заявок стало меньше. Что проверить в отчёте?",
+      "description": "Как отличить падение спроса от нехватки свободных мест и какие показатели помогут принять решение.",
       "datePublished": "2026-12-03",
       "dateModified": "2026-12-22",
       "inLanguage": "ru-RU",
@@ -65,7 +65,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Что делать, если на графике стало меньше заявок"
+          "name": "Заявок стало меньше. Что проверить в отчёте?"
         }
       ]
     }
@@ -116,8 +116,8 @@
         <div class="article-heading">
           <div class="article-title-group reveal">
             <p class="eyebrow signal" data-i18n="article.kicker">Знания и данные</p>
-            <h1 data-i18n="article.title">Что делать, если на графике стало меньше заявок</h1>
-            <p class="article-lead" data-i18n="article.lead">В понедельник руководитель видит, что за неделю заявок стало меньше. Коллеги предлагают увеличить рекламный бюджет. Я бы сначала открыл расписание.</p>
+            <h1 data-i18n="article.title">Заявок стало меньше. Что проверить в отчёте?</h1>
+            <p class="article-lead" data-i18n="article.lead">В понедельник руководитель спортивной школы видит спад заявок на пробные занятия. Коллеги предлагают увеличить рекламный бюджет. Для начала стоит открыть расписание.</p>
           </div>
           <figure class="article-visual reveal">
             <img src="cover.svg" width="800" height="480" alt="" fetchpriority="high">
@@ -139,36 +139,36 @@
           <aside class="article-toc reveal" aria-label="Содержание статьи">
             <p class="meta" data-i18n="toc.label">Содержание</p>
             <ol>
-              <li><a href="#question" data-i18n="toc.question">Одно число, два решения</a></li>
-              <li><a href="#trust" data-i18n="toc.trust">Что я попрошу добавить</a></li>
-              <li><a href="#sql" data-i18n="toc.sql">Сначала сверим одну группу</a></li>
-              <li><a href="#decision" data-i18n="toc.decision">Что изменится в понедельник</a></li>
+              <li><a href="#question" data-i18n="toc.question">Сорок заявок на прошлой неделе, двадцать четыре на этой</a></li>
+              <li><a href="#trust" data-i18n="toc.trust">Как увидеть спрос, который не попал в заявки</a></li>
+              <li><a href="#sql" data-i18n="toc.sql">Почему цифры расходятся</a></li>
+              <li><a href="#decision" data-i18n="toc.decision">Какое решение принять в понедельник</a></li>
             </ol>
           </aside>
 
           <div class="prose reveal-group">
             <section id="question">
-              <h2 data-i18n="section.question.title">Одно число, два решения</h2>
-              <p data-i18n="section.question.p1">Представим спортивную школу. На прошлой неделе родители оставили 40 заявок на пробное занятие. На этой неделе 24. Если смотреть только на эти два числа, повод заняться рекламой действительно есть.</p>
-              <p data-i18n="section.question.p2">Но на прошлой неделе школа предложила 80 мест, а на этой всего 24. Допустим, каждую заявку подтвердили и на каждое место записали одного ребёнка. Тогда сейчас заняты все места. Дополнительная реклама приведёт родителей на страницу, где уже нечего выбрать.</p>
+              <h2 data-i18n="section.question.title">Сорок заявок на прошлой неделе, двадцать четыре на этой</h2>
+              <p data-i18n="section.question.p1">В условном примере число заявок упало на 40%. Если судить по одному графику, есть повод проверить рекламу.</p>
+              <p data-i18n="section.question.p2">Добавим к отчёту число доступных мест. На прошлой неделе школа предложила 80 мест, на этой — 24. Допустим, каждую заявку подтвердили и на каждое место записали одного ребёнка. Получается, неделю назад группа была заполнена наполовину, а сегодня мест нет. Дополнительная реклама приведёт родителей на страницу, где уже нечего выбрать.</p>
             </section>
 
             <section id="trust">
-              <h2 data-i18n="section.trust.title">Что я попрошу добавить</h2>
-              <p data-i18n="section.trust.p1">Мне нужна разбивка по площадкам, возрасту и времени занятий. В среду днём может быть сколько угодно мест, а родители первоклассников ищут субботнее утро. В общем итоге мы этого не увидим.</p>
-              <p data-i18n="section.trust.p2">Если есть возможность, я бы ещё посчитал, сколько человек дошли до выбора времени и увидели пустое расписание. Часть спроса в принципе не попадает в заявки. Человек закрыл страницу раньше, чем появилась форма.</p>
+              <h2 data-i18n="section.trust.title">Как увидеть спрос, который не попал в заявки</h2>
+              <p data-i18n="section.trust.p1">Разделите занятия по площадкам, возрасту и времени. В среду днём могут оставаться свободные места, а родители первоклассников ищут субботнее утро. Общий итог скрывает эту разницу.</p>
+              <p data-i18n="section.trust.p2">Посчитайте, сколько посетителей дошли до выбора времени и увидели пустое расписание. Если форма открывается только после выбора занятия, эти родители в отчёт по заявкам вообще не попадут.</p>
             </section>
 
             <section id="sql">
-              <h2 data-i18n="section.sql.title">Сначала сверим одну группу</h2>
-              <p data-i18n="section.sql.p1">У администратора «место занято» может означать, что родитель подтвердил визит по телефону. На сайте место могли временно убрать из расписания сразу после отправки формы. Тогда два отчёта расходятся по вполне понятной причине.</p>
-              <p data-i18n="section.sql.p2">Беру конкретное занятие и прошу показать список у администратора. Какое место освободилось после отмены? Когда оно снова появилось на сайте? Так проще договориться, что мы считаем доступным местом и на какой момент.</p>
+              <h2 data-i18n="section.sql.title">Почему цифры расходятся</h2>
+              <p data-i18n="section.sql.p1">Для администратора место может считаться занятым после подтверждения по телефону. Сайт при этом временно убирает его из расписания сразу после отправки формы. Оба отчёта следуют своим правилам.</p>
+              <p data-i18n="section.sql.p2">Возьмите одно занятие и сравните список у администратора с тем, что видят родители. Когда освободилось место после отмены? Когда оно появилось на сайте? Ответы помогут договориться, что считать доступным местом и на какой момент.</p>
             </section>
 
             <section id="decision">
-              <h2 data-i18n="section.decision.title">Что изменится в понедельник</h2>
-              <p data-i18n="section.decision.p1">В руководстве GOV.UK по метрикам сервиса есть полезная рекомендация начинать с назначения самого сервиса. В нашем примере я бы сформулировал его так. Родитель должен найти подходящее время и записать ребёнка.</p>
-              <p data-i18n="section.decision.p2">При полной группе и отказах из-за расписания я пойду обсуждать с тренером дополнительное занятие. При свободных местах посмотрю, сколько родителей видят предложение и где прерывают запись. Для этих решений мне вполне хватит одной таблицы.</p>
+              <h2 data-i18n="section.decision.title">Какое решение принять в понедельник</h2>
+              <p data-i18n="section.decision.p1">Руководство GOV.UK по метрикам предлагает начать с назначения сервиса. В примере со школой родитель должен найти подходящее время и записать ребёнка.</p>
+              <p data-i18n="section.decision.p2">Если группа заполнена, а семьи по-прежнему ищут это время, есть смысл обсудить с тренером дополнительное занятие. Если места свободны, проверьте, сколько родителей видят предложение и где прерывают запись. Для выбора между этими действиями достаточно одной таблицы.</p>
             </section>
 
             <section class="sources" id="sources">
@@ -196,13 +196,13 @@
         <div class="related-grid reveal-group">
           <a class="related-card" href="../prototype-to-product/">
             <p class="story-type" data-i18n="related.production.type">Продукт и разработка</p>
-            <h3 data-i18n="related.production.title">Когда прототип можно отдавать клиентам</h3>
-            <p data-i18n="related.production.excerpt">Что произойдёт при повторной отправке, кто подхватит обращение и как проверить обе стороны сервиса до запуска.</p>
+            <h3 data-i18n="related.production.title">Когда прототип готов к запуску</h3>
+            <p data-i18n="related.production.excerpt">Как проверить запись на пробное занятие с обеих сторон и обнаружить потерянные заявки до запуска.</p>
           </a>
           <a class="related-card" href="../manual-work-time/">
             <p class="story-type" data-i18n="related.time.type">Автоматизация</p>
             <h3 data-i18n="related.time.title">Сколько времени уходит на ручную работу</h3>
-            <p data-i18n="related.time.excerpt">Почему мы убрали из калькулятора вопрос о будущей экономии и что можно посчитать до начала разработки.</p>
+            <p data-i18n="related.time.excerpt">Как посчитать время на обработку заявок и выделить ту часть работы, которую действительно можно передать программе.</p>
           </a>
         </div>
       </div>
@@ -234,8 +234,8 @@
   <script type="application/json" id="journal-copy">
 {
   "ru": {
-    "title": "Что делать, если на графике стало меньше заявок — DDC",
-    "description": "Как отличить падение спроса от нехватки свободных мест и какой показатель добавить в отчёт.",
+    "title": "Заявок стало меньше. Что проверить в отчёте? — DDC",
+    "description": "Как отличить падение спроса от нехватки свободных мест и какие показатели помогут принять решение.",
     "skip": "Перейти к содержанию",
     "nav": {
       "work": "Кейсы",
@@ -258,8 +258,8 @@
     },
     "article": {
       "kicker": "Знания и данные",
-      "title": "Что делать, если на графике стало меньше заявок",
-      "lead": "В понедельник руководитель видит, что за неделю заявок стало меньше. Коллеги предлагают увеличить рекламный бюджет. Я бы сначала открыл расписание."
+      "title": "Заявок стало меньше. Что проверить в отчёте?",
+      "lead": "В понедельник руководитель спортивной школы видит спад заявок на пробные занятия. Коллеги предлагают увеличить рекламный бюджет. Для начала стоит открыть расписание."
     },
     "aside": {
       "label": "О статье",
@@ -274,31 +274,31 @@
     },
     "toc": {
       "label": "Содержание",
-      "question": "Одно число, два решения",
-      "trust": "Что я попрошу добавить",
-      "sql": "Сначала сверим одну группу",
-      "decision": "Что изменится в понедельник"
+      "question": "Сорок заявок на прошлой неделе, двадцать четыре на этой",
+      "trust": "Как увидеть спрос, который не попал в заявки",
+      "sql": "Почему цифры расходятся",
+      "decision": "Какое решение принять в понедельник"
     },
     "section": {
       "question": {
-        "title": "Одно число, два решения",
-        "p1": "Представим спортивную школу. На прошлой неделе родители оставили 40 заявок на пробное занятие. На этой неделе 24. Если смотреть только на эти два числа, повод заняться рекламой действительно есть.",
-        "p2": "Но на прошлой неделе школа предложила 80 мест, а на этой всего 24. Допустим, каждую заявку подтвердили и на каждое место записали одного ребёнка. Тогда сейчас заняты все места. Дополнительная реклама приведёт родителей на страницу, где уже нечего выбрать."
+        "title": "Сорок заявок на прошлой неделе, двадцать четыре на этой",
+        "p1": "В условном примере число заявок упало на 40%. Если судить по одному графику, есть повод проверить рекламу.",
+        "p2": "Добавим к отчёту число доступных мест. На прошлой неделе школа предложила 80 мест, на этой — 24. Допустим, каждую заявку подтвердили и на каждое место записали одного ребёнка. Получается, неделю назад группа была заполнена наполовину, а сегодня мест нет. Дополнительная реклама приведёт родителей на страницу, где уже нечего выбрать."
       },
       "trust": {
-        "title": "Что я попрошу добавить",
-        "p1": "Мне нужна разбивка по площадкам, возрасту и времени занятий. В среду днём может быть сколько угодно мест, а родители первоклассников ищут субботнее утро. В общем итоге мы этого не увидим.",
-        "p2": "Если есть возможность, я бы ещё посчитал, сколько человек дошли до выбора времени и увидели пустое расписание. Часть спроса в принципе не попадает в заявки. Человек закрыл страницу раньше, чем появилась форма."
+        "title": "Как увидеть спрос, который не попал в заявки",
+        "p1": "Разделите занятия по площадкам, возрасту и времени. В среду днём могут оставаться свободные места, а родители первоклассников ищут субботнее утро. Общий итог скрывает эту разницу.",
+        "p2": "Посчитайте, сколько посетителей дошли до выбора времени и увидели пустое расписание. Если форма открывается только после выбора занятия, эти родители в отчёт по заявкам вообще не попадут."
       },
       "sql": {
-        "title": "Сначала сверим одну группу",
-        "p1": "У администратора «место занято» может означать, что родитель подтвердил визит по телефону. На сайте место могли временно убрать из расписания сразу после отправки формы. Тогда два отчёта расходятся по вполне понятной причине.",
-        "p2": "Беру конкретное занятие и прошу показать список у администратора. Какое место освободилось после отмены? Когда оно снова появилось на сайте? Так проще договориться, что мы считаем доступным местом и на какой момент."
+        "title": "Почему цифры расходятся",
+        "p1": "Для администратора место может считаться занятым после подтверждения по телефону. Сайт при этом временно убирает его из расписания сразу после отправки формы. Оба отчёта следуют своим правилам.",
+        "p2": "Возьмите одно занятие и сравните список у администратора с тем, что видят родители. Когда освободилось место после отмены? Когда оно появилось на сайте? Ответы помогут договориться, что считать доступным местом и на какой момент."
       },
       "decision": {
-        "title": "Что изменится в понедельник",
-        "p1": "В руководстве GOV.UK по метрикам сервиса есть полезная рекомендация начинать с назначения самого сервиса. В нашем примере я бы сформулировал его так. Родитель должен найти подходящее время и записать ребёнка.",
-        "p2": "При полной группе и отказах из-за расписания я пойду обсуждать с тренером дополнительное занятие. При свободных местах посмотрю, сколько родителей видят предложение и где прерывают запись. Для этих решений мне вполне хватит одной таблицы."
+        "title": "Какое решение принять в понедельник",
+        "p1": "Руководство GOV.UK по метрикам предлагает начать с назначения сервиса. В примере со школой родитель должен найти подходящее время и записать ребёнка.",
+        "p2": "Если группа заполнена, а семьи по-прежнему ищут это время, есть смысл обсудить с тренером дополнительное занятие. Если места свободны, проверьте, сколько родителей видят предложение и где прерывают запись. Для выбора между этими действиями достаточно одной таблицы."
       }
     },
     "sources": {
@@ -314,13 +314,13 @@
       "preview": "Ещё статьи",
       "production": {
         "type": "Продукт и разработка",
-        "title": "Когда прототип можно отдавать клиентам",
-        "excerpt": "Что произойдёт при повторной отправке, кто подхватит обращение и как проверить обе стороны сервиса до запуска."
+        "title": "Когда прототип готов к запуску",
+        "excerpt": "Как проверить запись на пробное занятие с обеих сторон и обнаружить потерянные заявки до запуска."
       },
       "time": {
         "type": "Автоматизация",
         "title": "Сколько времени уходит на ручную работу",
-        "excerpt": "Почему мы убрали из калькулятора вопрос о будущей экономии и что можно посчитать до начала разработки."
+        "excerpt": "Как посчитать время на обработку заявок и выделить ту часть работы, которую действительно можно передать программе."
       }
     },
     "footer": {
@@ -329,7 +329,7 @@
     }
   },
   "en": {
-    "title": "What to do when bookings fall — DDC",
+    "title": "Fewer enquiries? Check the timetable — DDC",
     "description": "How to distinguish weaker demand from a shortage of places and what to add to the report.",
     "skip": "Skip to content",
     "nav": {
@@ -353,8 +353,8 @@
     },
     "article": {
       "kicker": "Knowledge and data",
-      "title": "What to do when bookings fall",
-      "lead": "On Monday the manager sees fewer requests for trial lessons. Someone suggests spending more on advertising. I would open the timetable first."
+      "title": "Fewer enquiries? Check the timetable",
+      "lead": "On Monday the manager of a sports school sees fewer requests for trial lessons. Someone suggests increasing the advertising budget. First, check how many places the school offered."
     },
     "aside": {
       "label": "About this article",
@@ -370,30 +370,30 @@
     "toc": {
       "label": "Contents",
       "question": "One number, two decisions",
-      "trust": "What I would add",
+      "trust": "Demand missing from the count",
       "sql": "Reconcile one class first",
       "decision": "What changes on Monday?"
     },
     "section": {
       "question": {
         "title": "One number, two decisions",
-        "p1": "Imagine a sports school that received 40 trial lesson requests last week and 24 this week. Those two figures alone make marketing worth a look.",
+        "p1": "In a hypothetical example, requests fell from 40 last week to 24 this week. A drop of 40% is reason enough to look at the advertising figures.",
         "p2": "Last week the school offered 80 places. This week it offered just 24. Suppose all requests were confirmed and each child took one place. Every place is now taken. Extra advertising would send parents to a page with nothing left to choose."
       },
       "trust": {
-        "title": "What I would add",
-        "p1": "I want a breakdown by venue, age and time. There may be plenty of space on Wednesday afternoons while families with children starting school want Saturday mornings. The total hides that.",
-        "p2": "Where possible I would count people who reached the time selection screen and found an empty schedule. Some demand never makes it into the enquiry count. The parent leaves before the form appears."
+        "title": "Demand missing from the count",
+        "p1": "Break the figures down by venue, age and time. There may be plenty of space on Wednesday afternoons while families with children starting school want Saturday mornings. The total hides that.",
+        "p2": "Count people who reach the time selection screen and find an empty schedule. If the form only appears after a time is selected, those families never enter the enquiry count."
       },
       "sql": {
         "title": "Reconcile one class first",
         "p1": "To the administrator a place may count as taken once a parent confirms by phone. The website may temporarily remove it as soon as the form arrives. That gives us two different figures for a perfectly understandable reason.",
-        "p2": "I pick one session and ask to see the administrator’s list. Which place became free after a cancellation? When did it reappear online? Now we can agree what availability means and when to measure it."
+        "p2": "Pick one session and compare the administrator’s list with the public timetable. When did a cancellation free up a place? When did it reappear online? Agree what availability means and when to measure it."
       },
       "decision": {
         "title": "What changes on Monday?",
         "p1": "The GOV.UK Service Manual recommends starting with the purpose of the service. In our example a parent needs to find a suitable time and book a child in.",
-        "p2": "If the group is full and parents leave because of the timetable, I will discuss an extra session with the coach. If places are available, I will check how many people see the offer and where they leave. A single table can support those decisions."
+        "p2": "If the group is full and families are still looking for that time, discuss an extra session with the coach. If places are available, check how many people see the offer and where they leave. A single table can support those decisions."
       }
     },
     "sources": {
@@ -415,7 +415,7 @@
       "time": {
         "type": "Automation",
         "title": "How much time goes into manual work?",
-        "excerpt": "Why we removed a field from our calculator and what a team can measure before development starts."
+        "excerpt": "How to measure the time spent processing enquiries and identify the part a programme could handle."
       }
     },
     "footer": {

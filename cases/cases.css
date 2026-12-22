@@ -383,7 +383,43 @@ html.js .reveal.is-visible {
   mix-blend-mode: screen;
 }
 
-.case-cover--vokrug { background: #f4f2ec; }
+/* Let the final mark lead the branding case. */
+.case-index-item--vokrug .case-index-visual img { padding: 8%; }
+.case-hero--identity .case-heading {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(26px, 4vw, 64px);
+}
+.brand-plate {
+  display: grid;
+  padding: clamp(18px, 2.4vw, 36px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.brand-plate img { width: 90%; height: auto; margin: clamp(22px, 4vw, 62px) auto; }
+.brand-plate figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-strong);
+  font: 500 11px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.case-hero--identity .case-facts { grid-column: 1 / -1; }
+.case-hero--identity .case-facts dl { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 16px; }
+.case-hero--identity .case-facts dl > div { grid-template-columns: 1fr; align-content: start; gap: 6px; border: 0; }
+@media (max-width: 960px) {
+  .case-hero--identity .case-heading { grid-template-columns: minmax(0,1fr); }
+  .case-hero--identity .case-facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 18px; }
+}
+@media (max-width: 520px) {
+  .case-hero--identity .case-facts dl { grid-template-columns: 1fr; }
+  .case-hero--identity .case-facts dl > div { grid-template-columns: 34% minmax(0,1fr); }
+  .brand-plate img { width: 100%; }
+}
 
 .case-cover::after {
   content: "";
@@ -1128,7 +1164,6 @@ html.js .reveal.is-visible {
 
 @media (max-width: 360px) {
   .topbar-inner { gap: 8px; }
-  .brand img { width: 94px; }
   .top-actions { gap: 8px; }
   .language button { width: 32px; }
   .menu-button { padding-inline: 10px; }

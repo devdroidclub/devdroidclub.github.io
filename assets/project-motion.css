@@ -12,7 +12,18 @@
 [data-drawing] .puck-face { transform-origin: 0 0; }
 [data-drawing] .scan-line { transform: translateY(114px); }
 [data-drawing] .scan-frame { opacity: 0; }
-[data-drawing] .identity-logo { filter: invert(1); }
+[data-drawing="identity"] { position: relative; }
+[data-drawing="identity"] svg { display: block; width: 100%; height: 100%; }
+/* Use an HTML image for reliable inversion of the external SVG in WebKit. */
+[data-drawing] .identity-logo {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 88.46%;
+  height: 73.23%;
+  object-fit: contain;
+  filter: invert(1);
+}
 [data-replay][hidden] { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {

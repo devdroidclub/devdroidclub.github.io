@@ -16,6 +16,7 @@ the same page. Canonical public URL: https://devdroidclub.site/
 - [Vokrug Doma case](https://devdroidclub.site/cases/vokrug-doma/): a hand-drawn logo and visual identity for a manufacturer of gates, fences and canopies, applied to a responsive landing page prototype.
 - [Start a project](https://devdroidclub.site/project/): two choices lead to a practical first step, an example and follow-up options. Notes and a team assignment are optional. No account is needed.
 - [Journal](https://devdroidclub.site/journal/): practical articles about digital products, AI and data.
+- [A product detail](https://devdroidclub.site/details/): DDC’s short-video series about the decisions inside familiar products. Four episodes — Shazam, the first webcam, QR codes and the GitHub Arctic archive — with sources, product lessons and links to further reading, case studies and the project planner.
 - [How much time goes into manual work?](https://devdroidclub.site/journal/manual-work-time/): How to measure the time spent processing enquiries and identify the part a programme could handle.
 - [Choosing a first task for AI](https://devdroidclub.site/journal/first-ai-workflow/): A timetable tells you when a class starts. What would an assistant need to know before inviting a family to attend?
 - [When is a prototype ready for customers?](https://devdroidclub.site/journal/prototype-to-product/): What happens when someone submits twice, who picks up the request and how to test both sides before launch.
